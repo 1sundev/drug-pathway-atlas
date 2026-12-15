@@ -85,7 +85,7 @@ body {
   background-color: var(--site-bg);
   color: var(--site-fg);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size:calc(15px * var(--site-type, 1));
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -193,7 +193,7 @@ svg {
 
 .brand-copy strong {
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size:calc(19px * var(--site-type, 1));
   font-weight: 650;
   letter-spacing: 0.01em;
 }
@@ -202,7 +202,7 @@ svg {
   margin-top: 5px;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -216,7 +216,7 @@ svg {
 .header-nav-link {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.08em;
   text-decoration: none;
   transition: color calc(180ms * var(--site-motion, 1));
@@ -238,7 +238,7 @@ svg {
   border: 1px solid var(--site-border);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: color calc(180ms * var(--site-motion, 1)), background-color calc(180ms * var(--site-motion, 1)), border-color calc(180ms * var(--site-motion, 1));
@@ -272,7 +272,7 @@ svg {
 .header-edition {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -286,7 +286,7 @@ svg {
   background: rgba(232, 238, 230, 0.7);
   border: 1px solid rgba(85, 115, 92, 0.18);
   border-radius: 999px;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   letter-spacing: 0.03em;
 }
 
@@ -317,7 +317,7 @@ svg {
   margin: 0;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -363,7 +363,7 @@ svg {
   max-width: 520px;
   margin: 0;
   color: var(--ink-soft);
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
   line-height: 1.8;
 }
 
@@ -381,14 +381,14 @@ svg {
   padding-top: 3px;
   color: var(--site-accent);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.12em;
 }
 
 .principle-note p {
   margin: 0;
   color: #5a655e;
-  font-size: 13.5px;
+  font-size:calc(13.5px * var(--site-type, 1));
   line-height: 1.82;
 }
 
@@ -399,7 +399,7 @@ svg {
   margin-top: 28px;
   color: #8b918b;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -442,27 +442,27 @@ svg {
   margin: 0;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size:calc(9.5px * var(--site-type, 1));
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
 .index-head > span {
   color: var(--site-muted);
-  font-size: 10.5px;
+  font-size:calc(10.5px * var(--site-type, 1));
 }
 
 .index-head strong {
   color: var(--site-fg);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   font-weight: 600;
 }
 
 .index-panel h2 {
   margin: 12px 0 21px;
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size:calc(28px * var(--site-type, 1));
   font-weight: 550;
   letter-spacing: -0.035em;
 }
@@ -471,7 +471,7 @@ svg {
   display: block;
   margin-bottom: 8px;
   color: var(--site-muted);
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
 }
 
 .search-row {
@@ -519,7 +519,7 @@ svg {
   background: transparent;
   border: 0;
   outline: 0;
-  font-size: 14px;
+  font-size:calc(14px * var(--site-type, 1));
 }
 
 .input-shell input::placeholder {
@@ -537,7 +537,7 @@ svg {
   background: var(--site-accent);
   border: 1px solid var(--site-accent);
   border-radius: calc(var(--site-radius) * 0.56);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   font-weight: 600;
   transition: background-color calc(180ms * var(--site-motion, 1)), transform calc(180ms * var(--site-motion, 1));
 }
@@ -558,7 +558,7 @@ svg {
 .search-hint,
 .search-error {
   margin: 8px 0 0;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.55;
 }
 
@@ -580,12 +580,12 @@ svg {
   justify-content: space-between;
   margin: 0 0 7px;
   color: var(--site-muted);
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
 }
 
 .quick-label span {
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size:calc(8.5px * var(--site-type, 1));
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -646,21 +646,21 @@ svg {
 }
 
 .quick-copy strong {
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   font-weight: 600;
 }
 
 .quick-copy small {
   margin-top: 4px;
   color: #818881;
-  font-size: 9.5px;
+  font-size:calc(9.5px * var(--site-type, 1));
   letter-spacing: 0.02em;
 }
 
 .quick-index {
   color: #a8aca6;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
 }
 
 .quick-card[aria-pressed="true"] .quick-index {
@@ -675,7 +675,7 @@ svg {
   padding-top: 15px;
   color: #7d857e;
   border-top: 1px solid #e7e2d8;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -709,7 +709,7 @@ svg {
 .section-bar h2 {
   margin: 7px 0 0;
   font-family: var(--font-serif);
-  font-size: 29px;
+  font-size:calc(29px * var(--site-type, 1));
   font-weight: 550;
   letter-spacing: -0.035em;
 }
@@ -718,7 +718,7 @@ svg {
   margin-left: 7px;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   font-weight: 400;
   letter-spacing: 0.05em;
   vertical-align: middle;
@@ -775,7 +775,7 @@ svg {
   background: rgba(232, 238, 230, 0.62);
   border: 1px solid rgba(82, 105, 91, 0.15);
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size:calc(10.5px * var(--site-type, 1));
   font-weight: 500;
   line-height: 1.35;
   text-align: right;
@@ -793,7 +793,7 @@ svg {
   display: block;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -811,7 +811,7 @@ svg {
   margin: 0;
   color: #8c918b;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.055em;
 }
 
@@ -827,7 +827,7 @@ svg {
   border: 1px solid #ded8c8;
   border-radius: 50%;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.08em;
   place-items: center;
 }
@@ -853,7 +853,7 @@ svg {
   gap: 7px;
   flex: 0 0 auto;
   color: var(--site-muted);
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
 }
 
 .enzyme-chip {
@@ -866,7 +866,7 @@ svg {
   border: 1px solid var(--tone-line, #d2e3d9);
   border-radius: 7px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.025em;
   line-height: 1.25;
@@ -920,7 +920,7 @@ svg {
   min-width: 88px;
   justify-content: center;
   min-height: 31px;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
 }
 
 .sub-line {
@@ -980,7 +980,7 @@ svg {
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 9px;
   box-shadow: 0 14px 35px rgba(36, 49, 43, 0.18);
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
   line-height: 1.7;
   opacity: 0;
   pointer-events: none;
@@ -1021,7 +1021,7 @@ svg {
 
 .subsection-head h4 {
   margin: 0;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.015em;
 }
@@ -1029,7 +1029,7 @@ svg {
 .subsection-head > span {
   color: #959a94;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1056,21 +1056,21 @@ svg {
 .product-index {
   color: #a0a59f;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
 .product-name {
   min-width: 0;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 500;
   line-height: 1.45;
 }
 
 .product-alias {
   color: #90958f;
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 400;
 }
 
@@ -1079,7 +1079,7 @@ svg {
   padding-top: 7px;
   color: #8b908a;
   border-top: 1px dashed #e6e1d7;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -1090,7 +1090,7 @@ svg {
   background: #f0eee7;
   border: 1px solid #e2ded3;
   border-radius: 999px;
-  font-size: 8.5px;
+  font-size:calc(8.5px * var(--site-type, 1));
   line-height: 1.45;
   text-align: right;
 }
@@ -1123,7 +1123,7 @@ svg {
 .role-block p {
   margin: 7px 0 0;
   color: var(--ink-soft);
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
   line-height: 1.75;
 }
 
@@ -1139,7 +1139,7 @@ svg {
   background: #edf1e9;
   border-left: 2px solid #8a9f8b;
   border-radius: 0 8px 8px 0;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.75;
 }
 
@@ -1165,7 +1165,7 @@ svg {
   position: relative;
   padding-left: 16px;
   color: #6f5548;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.75;
 }
 
@@ -1176,7 +1176,7 @@ svg {
   color: #b47c66;
   content: "→";
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
 }
 
 .pathway-panel {
@@ -1195,7 +1195,7 @@ svg {
 .pathway-head h3 {
   margin: 7px 0 0;
   font-family: var(--font-serif);
-  font-size: 29px;
+  font-size:calc(29px * var(--site-type, 1));
   font-weight: 550;
   letter-spacing: -0.04em;
 }
@@ -1213,7 +1213,7 @@ svg {
   align-items: center;
   gap: 8px;
   color: var(--site-muted);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   line-height: 1;
   white-space: nowrap;
 }
@@ -1332,14 +1332,14 @@ svg {
 }
 
 .state-title > span {
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
   font-weight: 600;
 }
 
 .state-title small {
   color: #929891;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.04em;
 }
 
@@ -1363,7 +1363,7 @@ svg {
   background: transparent;
   border: 1px solid transparent;
   border-radius: 6px;
-  font-size: 10.5px;
+  font-size:calc(10.5px * var(--site-type, 1));
   line-height: 1;
   white-space: nowrap;
   transition: color calc(180ms * var(--site-motion, 1)), background-color calc(180ms * var(--site-motion, 1)), box-shadow calc(180ms * var(--site-motion, 1));
@@ -1444,7 +1444,7 @@ svg {
   padding: 1px 2px 4px;
   color: #9b9f99;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.035em;
 }
 
@@ -1495,8 +1495,26 @@ svg {
   pointer-events: none;
 }
 
+/* 课堂模式：默认藏起所有答案（含药物角色、主次酶、底物/影响者、图内产物名）；
+ * 点图表底部「揭晓答案」后 body 挂 .is-answer-revealed 恢复，再点「再藏起来」重新隐藏 */
+body.is-classroom:not(.is-answer-revealed) .study-answer {
+  opacity: 0;
+  filter: blur(6px);
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+body.is-classroom.is-answer-revealed .study-answer {
+  opacity: 1;
+  filter: none;
+  user-select: auto;
+  -webkit-user-select: auto;
+  pointer-events: auto;
+}
+
 .study-answer {
-  transition: filter calc(160ms * var(--site-motion, 1));
+  transition: opacity calc(180ms * var(--site-motion, 1)), filter calc(160ms * var(--site-motion, 1));
 }
 
 .diagram-loading {
@@ -1509,7 +1527,7 @@ svg {
   gap: 10px;
   color: #8a918a;
   background: #f9fdfb;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
 }
 
 .loading-orbit {
@@ -1529,14 +1547,14 @@ svg {
 
 .diagram-fallback strong {
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size:calc(18px * var(--site-type, 1));
   font-weight: 550;
 }
 
 .diagram-fallback p {
   margin: 8px 0 15px;
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.7;
 }
 
@@ -1546,7 +1564,7 @@ svg {
   background: transparent;
   border: 1px solid var(--site-border);
   border-radius: 7px;
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
 }
 
 .diagram-stage.is-redrawing .pathway-canvas {
@@ -1572,7 +1590,7 @@ svg {
   flex: 1;
   margin: 0;
   color: #70786f;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.5;
 }
 
@@ -1583,7 +1601,7 @@ svg {
   background: #fcfffd;
   border: 1px solid #cec8ba;
   border-radius: 6px;
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
 }
 
 .self-test-tools.is-revealed {
@@ -1612,7 +1630,7 @@ svg {
 }
 
 .state-note-title strong {
-  font-size: 10.5px;
+  font-size:calc(10.5px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -1626,7 +1644,7 @@ svg {
 .state-note p {
   margin: 0;
   color: #626b64;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -1688,13 +1706,13 @@ svg {
   border: 1px solid rgba(244, 241, 231, 0.18);
   border-radius: 50%;
   font-family: var(--font-serif);
-  font-size: 15px;
+  font-size:calc(15px * var(--site-type, 1));
   place-items: center;
 }
 
 .conclusion-card p {
   margin: 0;
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
   line-height: 1.75;
 }
 
@@ -1703,7 +1721,7 @@ svg {
   margin-bottom: 2px;
   color: rgba(244, 241, 231, 0.48);
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size:calc(7.5px * var(--site-type, 1));
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1726,7 +1744,7 @@ svg {
 .reading-note {
   margin: 12px 0 0;
   color: #949a93;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -1734,7 +1752,7 @@ svg {
   margin-right: 5px;
   color: #7b837b;
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size:calc(7.5px * var(--site-type, 1));
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -1755,7 +1773,7 @@ svg {
 .key-head h2 {
   margin: 8px 0 0;
   font-family: var(--font-serif);
-  font-size: 32px;
+  font-size:calc(32px * var(--site-type, 1));
   font-weight: 550;
   letter-spacing: -0.04em;
 }
@@ -1764,7 +1782,7 @@ svg {
   max-width: 505px;
   margin: 0 0 2px auto;
   color: var(--site-muted);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.8;
 }
 
@@ -1803,7 +1821,7 @@ svg {
   gap: 9px;
   color: var(--key-ink);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -1819,20 +1837,20 @@ svg {
   margin-left: auto;
   color: color-mix(in srgb, var(--key-ink) 45%, transparent);
   font-style: normal;
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
 }
 
 .key-card > p {
   margin: 14px 0 18px;
   color: #4d5951;
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
   line-height: 1.75;
 }
 
 .key-tone {
   color: color-mix(in srgb, var(--key-ink) 68%, var(--site-muted));
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.04em;
 }
 
@@ -1850,7 +1868,7 @@ svg {
   background: rgba(32, 42, 36, 0.975);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -1861,7 +1879,7 @@ svg {
   border: 1px solid rgba(224, 216, 189, 0.28);
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.08em;
   line-height: 1.7;
 }
@@ -1889,7 +1907,7 @@ svg {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   box-shadow: 0 12px 30px rgba(36, 49, 43, 0.2);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   line-height: 1.6;
   animation: toast-in calc(220ms * var(--site-motion, 1)) ease both;
 }
@@ -2262,7 +2280,7 @@ svg {
   color: #33604d;
   background: linear-gradient(180deg, #eaf5ee, #e3f1e9);
   border-bottom: 1px solid #d3e6da;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   font-weight: 600;
   line-height: 1.5;
   text-align: center;
@@ -2285,7 +2303,7 @@ svg {
 .summary-entry h3 {
   margin: 3px 0 10px;
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size:calc(21px * var(--site-type, 1));
   font-weight: 550;
   letter-spacing: -0.02em;
 }
@@ -2296,7 +2314,7 @@ svg {
   margin: 0;
   padding-left: 18px;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
 }
 
 .knowledge-tags {
@@ -2314,7 +2332,7 @@ svg {
   background: #e8ece6;
   border: 1px solid #d8dfd5;
   border-radius: 999px;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   line-height: 1.5;
 }
 
@@ -2335,12 +2353,12 @@ svg {
 
 .glossary-heading h3 {
   margin-bottom: 0;
-  font-size: 17px;
+  font-size:calc(17px * var(--site-type, 1));
 }
 
 .glossary-heading > span {
   color: var(--site-muted);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
 }
 
 .glossary-list {
@@ -2357,7 +2375,7 @@ svg {
   border: 0;
   border-bottom: 1px dashed #8b9a8f;
   border-radius: 3px 3px 0 0;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -2374,7 +2392,7 @@ svg {
   padding-top: 12px;
   color: var(--site-muted);
   border-top: 1px solid #eeeae1;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
 }
 
 .diagram-legend > span {
@@ -2429,6 +2447,25 @@ svg {
   border-left-color: var(--arrow-minor);
 }
 
+/* 蓝色箭头：药物进入代谢酶的入口通路 */
+.legend-arrow-entry {
+  width: 26px;
+  height: 0;
+  border-radius: 0;
+  border-top: 3.2px solid var(--arrow-secondary);
+  position: relative;
+}
+
+.legend-arrow-entry::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -5px;
+  border-left: 9px solid var(--arrow-secondary);
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+}
+
 .diagram-legend > span:focus-visible {
   outline: 2px solid var(--site-accent);
   outline-offset: 3px;
@@ -2470,7 +2507,7 @@ svg {
 
 .learning-tools-head > span {
   color: var(--site-muted);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
 }
 
 .quiz-list {
@@ -2489,7 +2526,7 @@ svg {
 
 .quiz-list p {
   margin: 0;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
 }
 
 .quiz-list details {
@@ -2499,7 +2536,7 @@ svg {
 .quiz-list summary {
   width: fit-content;
   color: #3d8468;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   cursor: pointer;
 }
 
@@ -2509,7 +2546,7 @@ svg {
   color: #4d5b51;
   background: #f4f6f1;
   border-radius: 8px;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .primary-button,
@@ -2517,7 +2554,7 @@ svg {
   min-height: 38px;
   padding: 8px 15px;
   border-radius: calc(var(--site-radius) * 0.45);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -2540,7 +2577,7 @@ svg {
 .summary-entry > p:not(.kicker):not(.teaching-small-print) {
   margin: 0 0 18px;
   color: var(--site-muted);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
 }
 
 .inhibition-note {
@@ -2549,13 +2586,13 @@ svg {
   color: #667067;
   background: #f1f3ef;
   border-radius: 8px;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .teaching-small-print {
   margin: 14px 0 0;
   color: #8a8f89;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .source-footer {
@@ -2569,7 +2606,7 @@ svg {
   padding-top: 14px;
   color: #93a89d;
   border-top: 1px solid var(--site-border);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   text-align: center;
 }
 
@@ -2583,7 +2620,7 @@ svg {
   background: none;
   border: 0;
   border-bottom: 1px dashed #a9b5ab;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
 }
 
 .term-dialog,
@@ -2614,7 +2651,7 @@ svg {
 .dialog-heading h3 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size:calc(24px * var(--site-type, 1));
   font-weight: 550;
 }
 
@@ -2627,20 +2664,20 @@ svg {
   background: #eff6f2;
   border: 0;
   border-radius: 50%;
-  font-size: 22px;
+  font-size:calc(22px * var(--site-type, 1));
   line-height: 1;
 }
 
 .term-dialog > p {
   margin: 18px 0 0;
   color: var(--ink-soft);
-  font-size: 14px;
+  font-size:calc(14px * var(--site-type, 1));
 }
 
 .summary-content h4 {
   margin: 22px 0 12px;
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size:calc(28px * var(--site-type, 1));
   font-weight: 550;
 }
 
@@ -2649,7 +2686,7 @@ svg {
   grid-template-columns: 88px minmax(0, 1fr);
   gap: 10px 14px;
   margin: 0;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .summary-content dt {
@@ -2666,7 +2703,7 @@ svg {
   padding-top: 12px;
   color: #8a8f89;
   border-top: 1px solid var(--site-border);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .summary-actions {
@@ -2854,11 +2891,11 @@ svg {
   }
 
   .brand-copy strong {
-    font-size: 17px;
+    font-size:calc(17px * var(--site-type, 1));
   }
 
   .brand-copy small {
-    font-size: 8px;
+    font-size:calc(8px * var(--site-type, 1));
   }
 
   .header-edition {
@@ -2867,13 +2904,13 @@ svg {
 
   .verified-pill {
     padding: 6px 9px;
-    font-size: 9px;
+    font-size:calc(9px * var(--site-type, 1));
   }
 
   .refresh-button {
     min-height: 30px;
     padding: 0 8px;
-    font-size: 8.5px;
+    font-size:calc(8.5px * var(--site-type, 1));
   }
 
   .hero {
@@ -2893,7 +2930,7 @@ svg {
   }
 
   .hero-lede {
-    font-size: 14px;
+    font-size:calc(14px * var(--site-type, 1));
   }
 
   .principle-note {
@@ -2905,7 +2942,7 @@ svg {
   .hero-foot {
     flex-wrap: wrap;
     margin-top: 22px;
-    font-size: 8px;
+    font-size:calc(8px * var(--site-type, 1));
   }
 
   .index-panel {
@@ -2918,7 +2955,7 @@ svg {
   }
 
   .index-panel h2 {
-    font-size: 25px;
+    font-size:calc(25px * var(--site-type, 1));
   }
 
   .quick-card {
@@ -2933,7 +2970,7 @@ svg {
   }
 
   .section-bar h2 {
-    font-size: 26px;
+    font-size:calc(26px * var(--site-type, 1));
   }
 
   .drug-panel,
@@ -2948,7 +2985,7 @@ svg {
 
   .role-pill {
     max-width: 68%;
-    font-size: 9.5px;
+    font-size:calc(9.5px * var(--site-type, 1));
   }
 
   .drug-title-row h3 {
@@ -2958,7 +2995,7 @@ svg {
   .drug-monogram {
     width: 50px;
     height: 50px;
-    font-size: 9px;
+    font-size:calc(9px * var(--site-type, 1));
   }
 
   .pathway-head {
@@ -2973,7 +3010,7 @@ svg {
   }
 
   .pathway-head h3 {
-    font-size: 27px;
+    font-size:calc(27px * var(--site-type, 1));
   }
 
   .state-toolbar {
@@ -2989,7 +3026,7 @@ svg {
   .state-tab {
     flex: 1;
     padding: 0 7px;
-    font-size: 9.5px;
+    font-size:calc(9.5px * var(--site-type, 1));
   }
 
   .diagram-stage {
@@ -3000,7 +3037,7 @@ svg {
     align-items: flex-start;
     flex-direction: column;
     gap: 3px;
-    font-size: 7.5px;
+    font-size:calc(7.5px * var(--site-type, 1));
   }
 
   .self-test-tools {
@@ -3026,7 +3063,7 @@ svg {
   }
 
   .key-head h2 {
-    font-size: 28px;
+    font-size:calc(28px * var(--site-type, 1));
   }
 
   .enzyme-key {
@@ -3036,14 +3073,14 @@ svg {
   .disclaimer-bar {
     gap: 8px;
     padding: 9px 16px;
-    font-size: 12.5px;
+    font-size:calc(12.5px * var(--site-type, 1));
     line-height: 1.6;
   }
 
   .disclaimer-label {
     margin-top: 1px;
     padding: 0 5px;
-    font-size: 7px;
+    font-size:calc(7px * var(--site-type, 1));
   }
 
   .toast {
@@ -3059,7 +3096,7 @@ svg {
   }
 
   .eyebrow {
-    font-size: 8.5px;
+    font-size:calc(8.5px * var(--site-type, 1));
   }
 
   .search-row {
@@ -3075,7 +3112,7 @@ svg {
   }
 
   .self-test-toggle {
-    font-size: 10px;
+    font-size:calc(10px * var(--site-type, 1));
   }
 
   .export-button {
@@ -3111,7 +3148,7 @@ svg {
 
   .state-tab {
     gap: 4px;
-    font-size: 9px;
+    font-size:calc(9px * var(--site-type, 1));
   }
 
   .state-tab span {
@@ -3124,7 +3161,7 @@ svg {
   }
 
   .disclaimer-bar {
-    font-size: 12.5px;
+    font-size:calc(12.5px * var(--site-type, 1));
     line-height: 1.55;
   }
 }
@@ -3198,7 +3235,7 @@ svg {
   max-width: 30em;
   margin: 0 auto 6px;
   color: color-mix(in srgb, var(--site-muted) 92%, transparent);
-  font-size: 15px;
+  font-size:calc(15px * var(--site-type, 1));
   line-height: 1.95;
   letter-spacing: 0.045em;
 }
@@ -3214,7 +3251,7 @@ svg {
 .landing-search label {
   margin-bottom: 10px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size:calc(9.5px * var(--site-type, 1));
   letter-spacing: 0.1em;
   text-align: center;
   text-transform: uppercase;
@@ -3237,25 +3274,25 @@ svg {
 }
 
 .landing-search .input-shell input {
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
 }
 
 .landing-search .search-button {
   height: 62px;
   padding: 0 25px;
   border-radius: calc(var(--site-radius) * 0.7);
-  font-size: 14px;
+  font-size:calc(14px * var(--site-type, 1));
 }
 
 .landing-search .search-hint,
 .landing-search .search-error {
   margin-top: 11px;
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
   text-align: center;
 }
 
 .landing-search .search-error {
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -3309,7 +3346,7 @@ svg {
 .enzyme-strip-card strong {
   color: var(--tone-ink);
   font-family: var(--font-mono);
-  font-size: 19px;
+  font-size:calc(19px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.1;
@@ -3317,7 +3354,7 @@ svg {
 
 .enzyme-strip-card span {
   color: var(--tone-ink);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 550;
   line-height: 1.45;
   opacity: 0.76;
@@ -3338,7 +3375,7 @@ svg {
   color: var(--tone-ink);
   content: "当前";
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size:calc(7px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.08em;
   opacity: 0.55;
@@ -3350,11 +3387,11 @@ svg {
 }
 
 .home-enzyme-strip .enzyme-strip-card strong {
-  font-size: 22px;
+  font-size:calc(22px * var(--site-type, 1));
 }
 
 .home-enzyme-strip .enzyme-strip-card span {
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
 }
 
 .landing-principle {
@@ -3372,7 +3409,7 @@ svg {
   margin: 26px 0 0;
   color: #8b918b;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size:calc(8.5px * var(--site-type, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -3408,7 +3445,7 @@ svg {
   background: var(--site-surface);
   border: 1px solid var(--site-border);
   border-radius: 999px;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   font-weight: 500;
   text-decoration: none;
   transition: background-color calc(180ms * var(--site-motion, 1)), border-color calc(180ms * var(--site-motion, 1));
@@ -3423,7 +3460,7 @@ svg {
   justify-self: center;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   letter-spacing: 0.1em;
 }
 
@@ -3480,12 +3517,12 @@ svg {
   }
 
   .landing-search .input-shell input {
-    font-size: 15px;
+    font-size:calc(15px * var(--site-type, 1));
   }
 
   .landing-search .search-button {
     padding: 0 18px;
-    font-size: 12.5px;
+    font-size:calc(12.5px * var(--site-type, 1));
   }
 
   .landing-principle {
@@ -3495,7 +3532,7 @@ svg {
 
   .landing-meta {
     margin-top: 22px;
-    font-size: 7.5px;
+    font-size:calc(7.5px * var(--site-type, 1));
   }
 
   .result-workspace {
@@ -3505,7 +3542,7 @@ svg {
   .back-link {
     min-height: 32px;
     padding: 0 10px;
-    font-size: 10px;
+    font-size:calc(10px * var(--site-type, 1));
   }
 }
 
@@ -3584,12 +3621,12 @@ svg {
 
   .enzyme-strip-card strong,
   .home-enzyme-strip .enzyme-strip-card strong {
-    font-size: 16.5px;
+    font-size:calc(16.5px * var(--site-type, 1));
   }
 
   .enzyme-strip-card span,
   .home-enzyme-strip .enzyme-strip-card span {
-    font-size: 10.5px;
+    font-size:calc(10.5px * var(--site-type, 1));
   }
 
   .home-enzyme-strip .enzyme-strip-card {
@@ -3625,7 +3662,7 @@ svg {
 }
 
 .memory-hook-head .self-test-toggle {
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
 }
 
 .memory-hook-head .switch-track {
@@ -3646,7 +3683,7 @@ svg {
   display: block;
   color: #8b938c;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size:calc(8.5px * var(--site-type, 1));
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -3655,7 +3692,7 @@ svg {
   margin: 5px 0 10px;
   color: var(--site-fg);
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size:calc(22px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.35;
@@ -3681,7 +3718,7 @@ svg {
   background: #fcf0ec;
   border-left: 2px solid #b86a56;
   border-radius: 0 7px 7px 0;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 500;
   line-height: 1.55;
 }
@@ -3703,7 +3740,7 @@ svg {
 .memory-warning summary::after {
   flex: none;
   color: #a26050;
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   font-weight: 600;
   content: "展开解析";
 }
@@ -3721,7 +3758,7 @@ svg {
   padding: 0 10px 9px;
   border-top: 1px solid #efd6ce;
   color: #76574e;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -3785,7 +3822,7 @@ svg {
 .main-enzyme-display strong {
   color: var(--tone-ink, var(--neutral-ink));
   font-family: var(--font-mono);
-  font-size: 34px;
+  font-size:calc(34px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -3794,7 +3831,7 @@ svg {
 .main-enzyme-note {
   color: var(--tone-ink, var(--neutral-ink));
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   letter-spacing: 0.05em;
   opacity: 0.65;
 }
@@ -3823,7 +3860,7 @@ svg {
   padding: 10px 5px;
   border: 1px solid #e5e2da;
   border-radius: 7px;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.4;
@@ -3837,7 +3874,7 @@ svg {
   color: #b4aca0;
   content: "→";
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   transform: translateY(-50%);
 }
 
@@ -3900,7 +3937,7 @@ svg {
   color: #b4aca0;
   content: "├";
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   line-height: 1;
   transform: translateY(-50%);
 }
@@ -3959,7 +3996,7 @@ svg {
   gap: 6px;
   color: var(--site-accent);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   letter-spacing: 0.04em;
   text-decoration: none;
 }
@@ -3982,12 +4019,12 @@ svg {
 
 .drug-index-head h2 {
   margin: 0;
-  font-size: 18px;
+  font-size:calc(18px * var(--site-type, 1));
 }
 
 .drug-index-count {
   color: #8b8b8b;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .drug-index-legend {
@@ -4083,12 +4120,12 @@ svg {
 
 .drug-index-no {
   color: #9a9a9a;
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.12em;
 }
 
 .drug-index-name {
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -4097,7 +4134,7 @@ svg {
   align-items: center;
   gap: 6px;
   color: #6b7a72;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .drug-index-dot {
@@ -4154,7 +4191,7 @@ svg {
   max-width: 640px;
   margin: 0;
   color: var(--ink-soft);
-  font-size: 13.5px;
+  font-size:calc(13.5px * var(--site-type, 1));
   line-height: 1.8;
 }
 
@@ -4165,7 +4202,7 @@ svg {
   padding-bottom: 4px;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
@@ -4232,7 +4269,7 @@ svg {
   min-width: 0;
   color: var(--tone-ink, var(--neutral-ink));
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size:calc(17px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -4246,7 +4283,7 @@ svg {
   background: rgba(255, 255, 255, 0.62);
   border: 1px solid color-mix(in srgb, var(--tone-line, #d2e3d9) 34%, #fff);
   border-radius: 999px;
-  font-size: 8.5px;
+  font-size:calc(8.5px * var(--site-type, 1));
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
@@ -4264,7 +4301,7 @@ svg {
   margin-right: auto;
   color: var(--tone-ink, var(--neutral-ink));
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -4275,7 +4312,7 @@ svg {
   color: var(--tone-ink, var(--neutral-ink));
   background: rgba(255, 255, 255, 0.52);
   border-radius: 999px;
-  font-size: 9.5px;
+  font-size:calc(9.5px * var(--site-type, 1));
   line-height: 1.5;
   white-space: nowrap;
 }
@@ -4320,7 +4357,7 @@ svg {
 .compare-kicker {
   color: #969c96;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size:calc(8.5px * var(--site-type, 1));
   letter-spacing: 0.1em;
 }
 
@@ -4330,7 +4367,7 @@ svg {
   background: var(--tone-bg, var(--neutral-bg));
   border: 1px solid color-mix(in srgb, var(--tone-line, #d2e3d9) 40%, #fff);
   border-radius: 999px;
-  font-size: 9.5px;
+  font-size:calc(9.5px * var(--site-type, 1));
   font-weight: 600;
   line-height: 1.4;
 }
@@ -4345,7 +4382,7 @@ svg {
 .compare-title h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 34px;
+  font-size:calc(34px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.1;
@@ -4354,7 +4391,7 @@ svg {
 .compare-title span {
   color: #9a9f99;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size:calc(8.5px * var(--site-type, 1));
   letter-spacing: 0.055em;
 }
 
@@ -4362,7 +4399,7 @@ svg {
   margin: 10px 0 15px;
   color: var(--site-fg);
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size:calc(20px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.4;
@@ -4401,7 +4438,7 @@ svg {
   margin-top: 4px;
   color: var(--tone-ink, var(--neutral-ink));
   font-family: var(--font-mono);
-  font-size: 27px;
+  font-size:calc(27px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -4414,7 +4451,7 @@ svg {
   background: #fcf0ec;
   border-left: 2px solid #b86a56;
   border-radius: 0 7px 7px 0;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 500;
   line-height: 1.55;
 }
@@ -4428,7 +4465,7 @@ svg {
   display: block;
   color: #969b95;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size:calc(8.5px * var(--site-type, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -4442,7 +4479,7 @@ svg {
 .compare-consequence strong {
   display: block;
   color: #8a4a2f;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   font-weight: 600;
   line-height: 1.55;
 }
@@ -4450,7 +4487,7 @@ svg {
 .compare-consequence-note {
   margin: 7px 0 0;
   color: #8b908a;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -4461,7 +4498,7 @@ svg {
   gap: 6px;
   margin-top: 14px;
   color: var(--site-accent);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   text-decoration: none;
 }
 
@@ -4478,7 +4515,7 @@ svg {
   background: #f4f6f2;
   border: 1px solid #e5e9e1;
   border-radius: 12px;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.7;
   text-align: center;
 }
@@ -4497,15 +4534,15 @@ svg {
   }
 
   .compare-title h2 {
-    font-size: 29px;
+    font-size:calc(29px * var(--site-type, 1));
   }
 
   .compare-mnemonic {
-    font-size: 18px;
+    font-size:calc(18px * var(--site-type, 1));
   }
 
   .compare-enzyme strong {
-    font-size: 23px;
+    font-size:calc(23px * var(--site-type, 1));
   }
 }
 
@@ -4515,15 +4552,15 @@ svg {
   }
 
   .header-nav-link {
-    font-size: 9px;
+    font-size:calc(9px * var(--site-type, 1));
   }
 
   .memory-mnemonic {
-    font-size: 19px;
+    font-size:calc(19px * var(--site-type, 1));
   }
 
   .main-enzyme-display strong {
-    font-size: 25px;
+    font-size:calc(25px * var(--site-type, 1));
   }
 
   .clinical-chain {
@@ -4543,7 +4580,7 @@ svg {
     bottom: -17px;
     left: 50%;
     content: "↓";
-    font-size: 11px;
+    font-size:calc(11px * var(--site-type, 1));
     transform: translateX(-50%);
   }
 
@@ -4556,7 +4593,7 @@ svg {
     width: auto;
     min-height: 34px;
     padding: 8px 4px;
-    font-size: 10px;
+    font-size:calc(10px * var(--site-type, 1));
   }
 
   .clinical-chain.is-branched .clinical-step:not(:last-child)::after {
@@ -4585,12 +4622,12 @@ svg {
 
   .enzyme-strip-card strong,
   .home-enzyme-strip .enzyme-strip-card strong {
-    font-size: 16.5px;
+    font-size:calc(16.5px * var(--site-type, 1));
   }
 
   .enzyme-strip-card span,
   .home-enzyme-strip .enzyme-strip-card span {
-    font-size: 10.5px;
+    font-size:calc(10.5px * var(--site-type, 1));
   }
 
   .home-enzyme-strip .enzyme-strip-card {
@@ -4611,7 +4648,7 @@ svg {
   }
 
   .compare-hero h1 {
-    font-size: 40px;
+    font-size:calc(40px * var(--site-type, 1));
   }
 
   .role-cell {
@@ -4619,21 +4656,21 @@ svg {
   }
 
   .role-drug {
-    font-size: 14px;
+    font-size:calc(14px * var(--site-type, 1));
   }
 
   .role-badge {
     padding: 1px 5px;
-    font-size: 8px;
+    font-size:calc(8px * var(--site-type, 1));
   }
 
   .role-enzyme {
-    font-size: 9px;
+    font-size:calc(9px * var(--site-type, 1));
   }
 
   .role-metaphor {
     padding: 0 5px;
-    font-size: 9px;
+    font-size:calc(9px * var(--site-type, 1));
   }
 
   .compare-grid {
@@ -4645,19 +4682,19 @@ svg {
   }
 
   .compare-title h2 {
-    font-size: 32px;
+    font-size:calc(32px * var(--site-type, 1));
   }
 
   .compare-mnemonic {
-    font-size: 19px;
+    font-size:calc(19px * var(--site-type, 1));
   }
 
   .compare-enzyme strong {
-    font-size: 25px;
+    font-size:calc(25px * var(--site-type, 1));
   }
 
   .compare-summary {
-    font-size: 12.5px;
+    font-size:calc(12.5px * var(--site-type, 1));
     text-align: left;
   }
 
@@ -4683,7 +4720,7 @@ svg {
   }
 
   .role-drug {
-    font-size: 13px;
+    font-size:calc(13px * var(--site-type, 1));
   }
 
   .role-cell-body {
@@ -4691,7 +4728,7 @@ svg {
   }
 
   .compare-detail {
-    font-size: 12.5px;
+    font-size:calc(12.5px * var(--site-type, 1));
   }
 }
 
@@ -4726,7 +4763,7 @@ svg {
 .search-results-title {
   margin: 1px 4px 8px;
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .search-results-list {
@@ -4765,14 +4802,14 @@ svg {
 
 .search-result strong {
   font-family: var(--font-serif);
-  font-size: 15px;
+  font-size:calc(15px * var(--site-type, 1));
   line-height: 1.25;
 }
 
 .search-result small {
   overflow: hidden;
   color: var(--tone-ink);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   opacity: 0.72;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -4781,7 +4818,7 @@ svg {
 .search-result::after {
   color: var(--tone-line);
   content: "→";
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
 }
 
 /* Enzyme-grouped comparison */
@@ -4799,7 +4836,7 @@ svg {
 .compare-key > span {
   color: #8c9189;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.12em;
 }
 
@@ -4809,7 +4846,7 @@ svg {
   gap: 9px;
   color: #34463a;
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size:calc(19px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -4850,7 +4887,7 @@ svg {
 }
 
 .enzyme-group-kicker {
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.08em;
   opacity: 0.68;
@@ -4859,14 +4896,14 @@ svg {
 .enzyme-group-name {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size:calc(15px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
 
 .enzyme-group-cue {
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   line-height: 1.4;
   opacity: 0.72;
 }
@@ -4913,7 +4950,7 @@ svg {
 .compare-drug-name {
   color: var(--site-fg);
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -4927,7 +4964,7 @@ svg {
   background: var(--tone-bg);
   border: 1px solid color-mix(in srgb, var(--tone-line) 30%, #fff);
   border-radius: 999px;
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   font-weight: 600;
   line-height: 1.35;
   white-space: nowrap;
@@ -4946,7 +4983,7 @@ svg {
   overflow: hidden;
   color: #9a9e97;
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size:calc(7.5px * var(--site-type, 1));
   letter-spacing: 0.02em;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -4957,7 +4994,7 @@ svg {
   margin: 0;
   overflow: hidden;
   color: #646c64;
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   line-height: 1.45;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -4974,7 +5011,7 @@ svg {
 
 .pharmacogenomics-note {
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .pharmacogenomics-grid {
@@ -4997,7 +5034,7 @@ svg {
   margin: 0 0 5px;
   color: var(--tone-ink);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -5005,7 +5042,7 @@ svg {
 .pharmacogenomics-card h3 {
   margin: 0 0 7px;
   font-family: var(--font-serif);
-  font-size: 15px;
+  font-size:calc(15px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.35;
@@ -5014,7 +5051,7 @@ svg {
 .pharmacogenomics-card > p:not(.pharmacogenomics-enzyme) {
   margin: 4px 0 0;
   color: #59635c;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -5040,14 +5077,14 @@ svg {
   border: 1px solid #dde1d9;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   font-weight: 700;
 }
 
 .interaction-reference-note {
   margin: 0 0 10px;
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -5073,7 +5110,7 @@ svg {
   background: #f5f5f1;
   border-bottom: 1px solid var(--site-border);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: 0.06em;
   text-align: left;
@@ -5094,7 +5131,7 @@ svg {
 .interaction-table td {
   padding: 11px 13px;
   border-bottom: 1px solid #ecece6;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.55;
   vertical-align: middle;
 }
@@ -5121,7 +5158,7 @@ svg {
 
 .interaction-drug-link strong {
   font-family: inherit; /* 正文流里的药名，不用衬线 */
-  font-size: 14px;
+  font-size:calc(14px * var(--site-type, 1));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -5143,7 +5180,7 @@ svg {
   color: var(--tone-ink);
   background: var(--tone-bg);
   border-radius: 4px;
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -5158,13 +5195,13 @@ svg {
   flex: none;
   color: var(--tone-ink);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   font-weight: 700;
 }
 
 .interaction-outcome strong {
   color: var(--danger);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 700;
 }
 
@@ -5188,11 +5225,11 @@ svg {
   }
 
   .enzyme-group-name {
-    font-size: 13px;
+    font-size:calc(13px * var(--site-type, 1));
   }
 
   .enzyme-group-cue {
-    font-size: 8px;
+    font-size:calc(8px * var(--site-type, 1));
   }
 
   .compare-drug-list {
@@ -5206,16 +5243,16 @@ svg {
   }
 
   .compare-drug-name {
-    font-size: 14px;
+    font-size:calc(14px * var(--site-type, 1));
   }
 
   .compare-drug-role {
     padding: 1px 5px;
-    font-size: 7.5px;
+    font-size:calc(7.5px * var(--site-type, 1));
   }
 
   .compare-drug-mnemonic {
-    font-size: 9px;
+    font-size:calc(9px * var(--site-type, 1));
   }
 
   .pharmacogenomics-grid {
@@ -5227,7 +5264,7 @@ svg {
   }
 
   .interaction-reference-note {
-    font-size: 12.5px;
+    font-size:calc(12.5px * var(--site-type, 1));
   }
 
   .interaction-table-shell {
@@ -5282,7 +5319,7 @@ svg {
     margin-bottom: 3px;
     color: #8a9089;
     font-family: var(--font-mono);
-    font-size: 7.5px;
+    font-size:calc(7.5px * var(--site-type, 1));
     font-weight: 700;
     letter-spacing: 0.05em;
     content: attr(data-label);
@@ -5325,11 +5362,11 @@ svg {
   }
 
   .compare-hero h1 {
-    font-size: 34px;
+    font-size:calc(34px * var(--site-type, 1));
   }
 
   .compare-hero .lede {
-    font-size: 12px;
+    font-size:calc(12px * var(--site-type, 1));
   }
 
   .enzyme-group {
@@ -5372,11 +5409,11 @@ svg {
   }
 
   .compare-drug-name {
-    font-size: 15px;
+    font-size:calc(15px * var(--site-type, 1));
   }
 
   .compare-drug-mnemonic {
-    font-size: 10px;
+    font-size:calc(10px * var(--site-type, 1));
   }
 }
 
@@ -5409,7 +5446,7 @@ svg {
 .scenario-lab-head h2 {
   margin: 3px 0 0;
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size:calc(24px * var(--site-type, 1));
   font-weight: 550;
   letter-spacing: -0.035em;
 }
@@ -5417,14 +5454,14 @@ svg {
 .compare-section-head > p {
   margin: 0;
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .kicker {
   margin: 0;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -5464,7 +5501,7 @@ svg {
   border: 1px solid #e4bcae;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -5472,7 +5509,7 @@ svg {
 .scenario-lab-intro {
   margin: 10px 0 13px;
   color: #7d6259;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -5518,7 +5555,7 @@ svg {
   gap: 10px;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size:calc(7.5px * var(--site-type, 1));
   letter-spacing: 0.08em;
 }
 
@@ -5529,14 +5566,14 @@ svg {
 
 .scenario-button-title {
   font-family: inherit; /* 按钮标签属于 UI 正文 */
-  font-size: 15px;
+  font-size:calc(15px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .scenario-button-outcome {
   color: #8a4636;
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -5555,7 +5592,7 @@ svg {
   margin: 0 0 4px;
   color: #9a6a5b;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.08em;
 }
 
@@ -5563,7 +5600,7 @@ svg {
   margin: 0;
   color: #4d2d25;
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size:calc(22px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: -0.035em;
 }
@@ -5576,7 +5613,7 @@ svg {
   color: #8a4636;
   background: #f8e5dc;
   border-radius: 999px;
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   white-space: nowrap;
 }
 
@@ -5621,7 +5658,7 @@ svg {
   color: #7d4436;
   background: #f6dfd5;
   border-radius: 999px;
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   font-weight: 700;
 }
 
@@ -5632,7 +5669,7 @@ svg {
 
 .actor-name {
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -5642,7 +5679,7 @@ svg {
   color: #6f5a52;
   background: rgba(255, 255, 255, 0.72);
   border-radius: 7px;
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   line-height: 1.5;
 }
 
@@ -5656,13 +5693,13 @@ svg {
 }
 
 .interaction-arrow-label {
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   font-weight: 700;
   white-space: nowrap;
 }
 
 .interaction-arrow-line {
-  font-size: 23px;
+  font-size:calc(23px * var(--site-type, 1));
   line-height: 1;
 }
 
@@ -5678,20 +5715,20 @@ svg {
 
 .interaction-enzyme-label {
   margin-bottom: 4px;
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   opacity: 0.72;
 }
 
 .interaction-enzyme-name {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
   letter-spacing: -0.03em;
 }
 
 .interaction-enzyme-status {
   margin-top: 5px;
   color: var(--danger);
-  font-size: 9px;
+  font-size:calc(9px * var(--site-type, 1));
   font-weight: 700;
 }
 
@@ -5713,26 +5750,26 @@ svg {
 .scenario-result-label {
   color: #9a6a5b;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.08em;
 }
 
 .scenario-outcome {
   color: #8a4636;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .scenario-result-text {
   margin: 7px 0 0;
   color: #4f403b;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.7;
 }
 
 .scenario-caution {
   margin: 6px 0 0;
   color: #9a6a5b;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .scenario-error {
@@ -5744,12 +5781,12 @@ svg {
 }
 
 .scenario-error strong {
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
 }
 
 .scenario-error p {
   margin: 5px 0 0;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -5808,7 +5845,7 @@ svg {
   }
 
   .scenario-detail-title {
-    font-size: 21px;
+    font-size:calc(21px * var(--site-type, 1));
   }
 }
 
@@ -5826,7 +5863,7 @@ svg {
 @media (max-width: 720px) {
   .teaching-banner {
     padding: 9px 16px;
-    font-size: 12.5px;
+    font-size:calc(12.5px * var(--site-type, 1));
   }
 
   .result-enzyme-strip .enzyme-strip-card {
@@ -5836,11 +5873,11 @@ svg {
   }
 
   .result-enzyme-strip .enzyme-strip-card strong {
-    font-size: 16.5px;
+    font-size:calc(16.5px * var(--site-type, 1));
   }
 
   .result-enzyme-strip .enzyme-strip-card span {
-    font-size: 10.5px;
+    font-size:calc(10.5px * var(--site-type, 1));
     line-height: 1.5;
   }
 
@@ -5949,7 +5986,7 @@ svg {
 .selection-logic-head > p {
   margin: 0;
   color: var(--site-muted);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.8;
 }
 
@@ -5976,7 +6013,7 @@ svg {
   flex: none;
   color: #718171;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 700;
   line-height: 1.8;
 }
@@ -5984,7 +6021,7 @@ svg {
 .selection-rule-list strong {
   display: block;
   color: var(--site-fg);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   font-weight: 650;
   line-height: 1.6;
 }
@@ -5992,7 +6029,7 @@ svg {
 .selection-rule-list p {
   margin: 4px 0 0;
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.7;
 }
 
@@ -6009,14 +6046,14 @@ svg {
 
 .selection-model-note strong {
   color: #50664f;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   font-weight: 700;
 }
 
 .selection-model-note p {
   margin: 0;
   color: #59675a;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.75;
 }
 
@@ -6083,14 +6120,14 @@ svg {
 .clinical-tier-head > span {
   color: var(--tier-color);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 700;
 }
 
 .clinical-tier-head h3 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size:calc(19px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.4;
@@ -6110,7 +6147,7 @@ svg {
   gap: 10px;
   padding: 10px 0;
   border-top: 1px solid #eeeae2;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -6137,7 +6174,7 @@ svg {
 .audience-heading h3 {
   margin: 4px 0 0;
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size:calc(24px * var(--site-type, 1));
   font-weight: 550;
   letter-spacing: -0.03em;
 }
@@ -6159,7 +6196,7 @@ svg {
   display: inline-block;
   margin-bottom: 7px;
   color: #607365;
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -6167,7 +6204,7 @@ svg {
 .audience-grid p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -6175,7 +6212,7 @@ svg {
   display: block;
   margin-top: 4px;
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .audience-grid .audience-excluded {
@@ -6212,14 +6249,14 @@ svg {
   align-self: center;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size:calc(8px * var(--site-type, 1));
   letter-spacing: 0.04em;
 }
 
 .clinical-status strong {
   justify-self: end;
   color: #506853;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   font-weight: 700;
 }
 
@@ -6235,7 +6272,7 @@ svg {
   grid-column: 1 / -1;
   margin: 2px 0 0;
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -6372,7 +6409,7 @@ svg {
 .next-up-head h3 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size:calc(24px * var(--site-type, 1));
   font-weight: 550;
   letter-spacing: -0.03em;
 }
@@ -6405,13 +6442,13 @@ svg {
 }
 
 .next-up-name {
-  font-size: 13.5px;
+  font-size:calc(13.5px * var(--site-type, 1));
   font-weight: 650;
 }
 
 .next-up-role {
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   white-space: nowrap;
 }
 
@@ -6464,7 +6501,7 @@ svg {
 }
 
 .drug-strip-card strong {
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.2;
@@ -6472,7 +6509,7 @@ svg {
 }
 
 .drug-strip-card span {
-  font-size: 9.5px;
+  font-size:calc(9.5px * var(--site-type, 1));
   font-weight: 550;
   line-height: 1.35;
   opacity: 0.72;
@@ -6605,14 +6642,14 @@ svg {
 .pathway-module-head h3 {
   margin: 2px 0 0;
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size:calc(21px * var(--site-type, 1));
   letter-spacing: -0.02em;
 }
 
 .pathway-module-note {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   letter-spacing: 0.04em;
 }
 
@@ -6636,7 +6673,7 @@ svg {
 .module-tag {
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -6667,12 +6704,12 @@ svg {
 
 .module-fact dt {
   color: var(--site-muted);
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
 }
 
 .module-fact dd {
   margin: 0;
-  font-size: 13.5px;
+  font-size:calc(13.5px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -6684,7 +6721,7 @@ svg {
 .module-section h4 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
   letter-spacing: -0.01em;
 }
 
@@ -6716,7 +6753,7 @@ svg {
   border: 1px solid color-mix(in srgb, var(--tone-line) 45%, #fff);
   border-radius: 7px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -6730,7 +6767,7 @@ svg {
   align-items: center;
   padding: 2px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -6776,7 +6813,7 @@ svg {
   background: #f4f2ec;
   border: 1px solid #e4e0d5;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size:calc(10.5px * var(--site-type, 1));
 }
 
 .dual-badge {
@@ -6790,14 +6827,14 @@ svg {
   gap: 3px;
   margin: 9px 0 0;
   padding-left: 18px;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.6;
 }
 
 .module-relation-note {
   margin: 9px 0 0;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.65;
 }
 
@@ -6805,7 +6842,7 @@ svg {
   margin: 9px 0 0;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .module-relation-source a {
@@ -6818,14 +6855,14 @@ svg {
   background: #f8fcfa;
   border: 1px dashed #dcd7c9;
   border-radius: 9px;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .module-relation-alt strong {
   display: block;
   margin-bottom: 3px;
   color: var(--site-muted);
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
 }
 
 .module-relation-alt p {
@@ -6836,7 +6873,7 @@ svg {
 .module-chain-note {
   margin: 0;
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .module-chain-steps {
@@ -6869,13 +6906,13 @@ svg {
 .chain-step-no {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size:calc(10.5px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.06em;
 }
 
 .chain-step-flow {
-  font-size: 14px;
+  font-size:calc(14px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -6883,7 +6920,7 @@ svg {
   margin-left: auto;
   padding: 2px 9px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -6905,7 +6942,7 @@ svg {
 .chain-step-activity {
   margin: 6px 0 0;
   color: var(--site-muted);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .chain-contributions {
@@ -6940,14 +6977,14 @@ svg {
 .chain-percent {
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   font-weight: 600;
 }
 
 .chain-note {
   flex: 1 1 240px;
   color: var(--site-muted);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.55;
 }
 
@@ -6994,7 +7031,7 @@ svg {
 .entry-card-kicker {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.1em;
 }
@@ -7002,14 +7039,14 @@ svg {
 .entry-card h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size:calc(19px * var(--site-type, 1));
   letter-spacing: -0.02em;
 }
 
 .entry-card p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -7017,7 +7054,7 @@ svg {
   margin-top: auto;
   padding-top: 10px;
   color: var(--site-muted);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.55;
   border-top: 1px dashed #e3dfd3;
 }
@@ -7044,7 +7081,7 @@ svg {
 .browse-hero h1 {
   margin: 6px 0 10px;
   font-family: var(--font-serif);
-  font-size: 34px;
+  font-size:calc(34px * var(--site-type, 1));
   letter-spacing: -0.03em;
   line-height: 1.2;
 }
@@ -7053,7 +7090,7 @@ svg {
   max-width: 760px;
   margin: 0;
   color: var(--ink-soft);
-  font-size: 14.5px;
+  font-size:calc(14.5px * var(--site-type, 1));
   line-height: 1.75;
 }
 
@@ -7070,7 +7107,7 @@ svg {
   background: var(--site-surface);
   border: 1px solid var(--site-border);
   border-radius: 999px;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -7097,14 +7134,14 @@ svg {
   background: color-mix(in srgb, var(--tone-bg) 55%, var(--site-surface));
   border: 1px solid color-mix(in srgb, var(--tone-line) 34%, var(--site-border));
   border-radius: 10px;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   font-weight: 600;
 }
 
 .browse-node-button small {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   font-weight: 500;
 }
 
@@ -7131,20 +7168,20 @@ svg {
 .browse-panel-head h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 23px;
+  font-size:calc(23px * var(--site-type, 1));
   letter-spacing: -0.02em;
 }
 
 .browse-panel-head p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 13.5px;
+  font-size:calc(13.5px * var(--site-type, 1));
   line-height: 1.7;
 }
 
 .browse-grade-note {
   color: var(--site-muted);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .browse-block {
@@ -7156,7 +7193,7 @@ svg {
 .browse-block h3 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 16.5px;
+  font-size:calc(16.5px * var(--site-type, 1));
   letter-spacing: -0.01em;
 }
 
@@ -7164,7 +7201,7 @@ svg {
   margin-left: 8px;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   font-weight: 500;
 }
 
@@ -7176,7 +7213,7 @@ svg {
 .browse-strength-label {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -7210,19 +7247,19 @@ svg {
 
 .browse-drug-top strong {
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
   letter-spacing: -0.01em;
 }
 
 .browse-drug-role {
   color: var(--site-muted);
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
 }
 
 .browse-drug-note {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -7230,13 +7267,13 @@ svg {
   margin: 0;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .browse-empty {
   margin: 0;
   color: var(--site-muted);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
 }
 
 .browse-table-shell {
@@ -7250,7 +7287,7 @@ svg {
   width: 100%;
   min-width: 640px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
 }
 
 .browse-table th,
@@ -7264,7 +7301,7 @@ svg {
 .browse-table th {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-weight: 600;
   letter-spacing: 0.05em;
   background: #faf9f5;
@@ -7277,7 +7314,7 @@ svg {
 .browse-table a {
   color: inherit;
   font-family: inherit; /* 表格是数据正文，跟着表格走 sans */
-  font-size: 15px;
+  font-size:calc(15px * var(--site-type, 1));
   font-weight: 600;
   text-decoration: none;
 }
@@ -7294,14 +7331,14 @@ svg {
   background: var(--tone-bg, #ecf4ee);
   border: 1px solid color-mix(in srgb, var(--tone-line, #dfeae3) 40%, #fff);
   border-radius: 999px;
-  font-size: 11px;
+  font-size:calc(11px * var(--site-type, 1));
 }
 
 .browse-heterogeneity {
   margin: 12px 0 0;
   padding: 11px 14px;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.7;
   background: #f8fcfa;
   border: 1px solid #e5efe8;
@@ -7317,7 +7354,7 @@ svg {
 .browse-source-note {
   margin: 16px 0 0;
   color: var(--site-muted);
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -7336,7 +7373,7 @@ svg {
   }
 
   .browse-hero h1 {
-    font-size: 27px;
+    font-size:calc(27px * var(--site-type, 1));
   }
 }
 
@@ -7355,7 +7392,7 @@ svg {
 
 .metabolism-depth h2 {
   margin: 14px 0 12px;
-  font-size: 25px;
+  font-size:calc(25px * var(--site-type, 1));
   line-height: 1.4;
 }
 
@@ -7363,7 +7400,7 @@ svg {
 .depth-boundary,
 .depth-sources {
   color: var(--site-muted);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.8;
 }
 
@@ -7382,7 +7419,7 @@ svg {
   background: var(--site-surface);
   color: var(--site-fg);
   font: inherit;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   cursor: pointer;
 }
 
@@ -7416,7 +7453,7 @@ svg {
   border: 1px solid var(--site-border);
   border-radius: 12px;
   background: var(--neutral-bg);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.7;
 }
 
@@ -7448,12 +7485,12 @@ svg {
 .depth-label {
   margin: 0;
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .depth-card h3 {
   margin: 9px 0 16px;
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -7466,7 +7503,7 @@ svg {
 .depth-reaction,
 .depth-molecule {
   display: block;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.7;
 }
 
@@ -7487,7 +7524,7 @@ svg {
 .depth-notes,
 .depth-takeaway {
   margin: 12px 0;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.8;
 }
 
@@ -7519,7 +7556,7 @@ svg {
 
 .depth-drug-links a {
   color: var(--site-accent);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 2;
   text-underline-offset: 3px;
 }
@@ -7588,14 +7625,14 @@ svg {
   margin: 0;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .quiz-question {
   margin: 0;
-  font-size: 14px;
+  font-size:calc(14px * var(--site-type, 1));
   font-weight: 600;
   line-height: 1.7;
 }
@@ -7617,7 +7654,7 @@ svg {
   border-radius: 999px;
   color: var(--site-fg);
   font: inherit;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   cursor: pointer;
   transition: border-color calc(160ms * var(--site-motion, 1)), color calc(160ms * var(--site-motion, 1)), background calc(160ms * var(--site-motion, 1));
 }
@@ -7673,7 +7710,7 @@ svg {
   gap: 5px;
   padding: 11px 13px;
   border-radius: 11px;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.75;
 }
 
@@ -7694,7 +7731,7 @@ svg {
 }
 
 .quiz-feedback-title {
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
 }
 
 .quiz-feedback-text {
@@ -7708,7 +7745,7 @@ svg {
   border: none;
   color: inherit;
   font: inherit;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -7753,12 +7790,12 @@ svg {
   border-radius: 50%;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
 }
 
 .order-step-text {
   flex: 1;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -7774,7 +7811,7 @@ svg {
   border: 1px solid var(--site-border);
   border-radius: 8px;
   color: var(--site-muted);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1;
   cursor: pointer;
 }
@@ -7804,7 +7841,7 @@ svg {
   border-radius: 999px;
   color: var(--site-on-accent);
   font: inherit;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   cursor: pointer;
 }
 
@@ -7827,7 +7864,7 @@ svg {
   border-radius: 999px;
   color: var(--site-muted);
   font: inherit;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   cursor: pointer;
 }
 
@@ -7846,7 +7883,7 @@ svg {
 
 .quiz-notebook-link {
   color: var(--site-accent);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   text-underline-offset: 3px;
 }
 
@@ -7874,7 +7911,7 @@ svg {
 .case-import h2,
 .mistake-notebook h2 {
   margin: 14px 0 12px;
-  font-size: 25px;
+  font-size:calc(25px * var(--site-type, 1));
   line-height: 1.4;
 }
 
@@ -7882,7 +7919,7 @@ svg {
 .notebook-note {
   max-width: 68ch;
   color: var(--site-muted);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.8;
 }
 
@@ -7908,27 +7945,27 @@ svg {
   margin: 0;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.12em;
 }
 
 .case-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size:calc(18px * var(--site-type, 1));
   font-weight: 550;
   line-height: 1.45;
 }
 
 .case-narrative {
   margin: 0;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.85;
 }
 
 .case-question {
   margin: 0;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   font-weight: 600;
   line-height: 1.7;
 }
@@ -7946,7 +7983,7 @@ svg {
   background: var(--site-bg);
   border: 1px solid var(--site-border);
   border-radius: 11px;
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.65;
   cursor: pointer;
   transition: border-color calc(160ms * var(--site-motion, 1)), background calc(160ms * var(--site-motion, 1));
@@ -7984,7 +8021,7 @@ svg {
 
 .case-links a {
   color: inherit;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   text-underline-offset: 3px;
 }
 
@@ -8014,7 +8051,7 @@ svg {
   border-radius: 999px;
   color: var(--site-on-accent);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .notebook-clear {
@@ -8025,7 +8062,7 @@ svg {
   border-radius: 999px;
   color: var(--danger);
   font: inherit;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   cursor: pointer;
 }
 
@@ -8063,12 +8100,12 @@ svg {
   border-radius: 999px;
   color: var(--danger);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.08em;
 }
 
 .notebook-context {
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   font-weight: 600;
 }
 
@@ -8076,12 +8113,12 @@ svg {
   margin-left: auto;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
 }
 
 .notebook-question {
   margin: 0;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.75;
 }
 
@@ -8089,7 +8126,7 @@ svg {
   display: grid;
   gap: 3px;
   margin: 0;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.7;
 }
 
@@ -8104,7 +8141,7 @@ svg {
 .notebook-explain {
   margin: 0;
   color: var(--site-muted);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.75;
 }
 
@@ -8117,7 +8154,7 @@ svg {
 
 .notebook-review {
   color: var(--site-accent);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   text-underline-offset: 3px;
 }
 
@@ -8127,7 +8164,7 @@ svg {
   border: none;
   color: var(--site-muted);
   font: inherit;
-  font-size: 11.5px;
+  font-size:calc(11.5px * var(--site-type, 1));
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -8143,17 +8180,23 @@ svg {
   border: 1px dashed var(--site-border);
   border-radius: 14px;
   color: var(--site-muted);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.8;
   text-align: center;
 }
 
-/* 课堂模式：大字号 + 隐藏次要信息（不用 zoom，避免影响通路图宽度测量） */
+/* 课堂模式：大字号 + 隐藏次要信息（不用 zoom / transform:scale，避免影响通路图宽度测量） */
 
 body.is-classroom {
   --site-type: 1.22;
-  font-size: 17px;
+  font-size:calc(17px * var(--site-type, 1));
 }
+
+/* 课堂字号三档：teach.js 在 body.is-classroom 上挂 data-zoom="1|2|3"
+ * 只用 --site-type 变量放大字号，仍然禁用 zoom / transform:scale（会干扰通路图宽度测量） */
+body.is-classroom[data-zoom="1"]{ --site-type:1.22; }
+body.is-classroom[data-zoom="2"]{ --site-type:1.34; }
+body.is-classroom[data-zoom="3"]{ --site-type:1.46; }
 
 body.is-classroom .header-edition,
 body.is-classroom .verified-pill,
@@ -8175,21 +8218,21 @@ body.is-classroom .learning-tools {
 }
 
 body.is-classroom .memory-mnemonic {
-  font-size: 23px;
+  font-size:calc(23px * var(--site-type, 1));
 }
 
 body.is-classroom .drug-title-row h3 {
-  font-size: 32px;
+  font-size:calc(32px * var(--site-type, 1));
 }
 
 body.is-classroom .state-note-copy p,
 body.is-classroom .conclusion-card p {
-  font-size: 17px;
+  font-size:calc(17px * var(--site-type, 1));
 }
 
 body.is-classroom .quiz-question,
 body.is-classroom .case-question {
-  font-size: 17px;
+  font-size:calc(17px * var(--site-type, 1));
 }
 
 body.is-classroom .quiz-option,
@@ -8197,35 +8240,35 @@ body.is-classroom .order-step-text,
 body.is-classroom .case-option,
 body.is-classroom .case-narrative,
 body.is-classroom .notebook-question {
-  font-size: 15.5px;
+  font-size:calc(15.5px * var(--site-type, 1));
 }
 
 body.is-classroom .quiz-feedback,
 body.is-classroom .notebook-answers,
 body.is-classroom .notebook-explain {
-  font-size: 14.5px;
+  font-size:calc(14.5px * var(--site-type, 1));
 }
 
 body.is-classroom .quiz-feedback-title {
-  font-size: 15.5px;
+  font-size:calc(15.5px * var(--site-type, 1));
 }
 
 body.is-classroom .interaction-table th,
 body.is-classroom .interaction-table td {
-  font-size: 14.5px;
+  font-size:calc(14.5px * var(--site-type, 1));
 }
 
 body.is-classroom .scenario-result-text,
 body.is-classroom .scenario-outcome,
 body.is-classroom .scenario-caution {
-  font-size: 16px;
+  font-size:calc(16px * var(--site-type, 1));
 }
 
 body.is-classroom .case-import-intro,
 body.is-classroom .notebook-note,
 body.is-classroom .depth-intro,
 body.is-classroom .depth-boundary {
-  font-size: 15.5px;
+  font-size:calc(15.5px * var(--site-type, 1));
 }
 
 @media (max-width: 980px) {
@@ -8269,7 +8312,7 @@ body.is-classroom .depth-boundary {
 /* 合并版补充：详情页互动自测入口 */
 .quiz-notebook-link-wrap {
   margin: 10px 0 4px;
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
 }
 
 /* =========================================================================
@@ -8317,9 +8360,9 @@ body.is-classroom .depth-boundary {
   color:color-mix(in srgb, var(--mb) 86%, #14211c);
 }
 .mode-btn .mb-icon svg{ width:22px; height:22px; }
-.mode-btn .mb-text b{ display:block; font-size:17px; font-weight:600; letter-spacing:.02em; line-height:1.2; }
-.mode-btn .mb-text small{ display:block; margin-top:5px; font-size:12.5px; line-height:1.4; color:var(--site-muted); font-weight:400; }
-.mode-btn .mb-arrow{ font-size:15px; color:var(--mb); opacity:.55; }
+.mode-btn .mb-text b{ display:block; font-size:calc(17px * var(--site-type, 1)); font-weight:600; letter-spacing:.02em; line-height:1.2; }
+.mode-btn .mb-text small{ display:block; margin-top:5px; font-size:calc(12.5px * var(--site-type, 1)); line-height:1.4; color:var(--site-muted); font-weight:400; }
+.mode-btn .mb-arrow{ font-size:calc(15px * var(--site-type, 1)); color:var(--mb); opacity:.55; }
 .mode-btn:hover{
   transform:translateY(-2px);
   border-color:color-mix(in srgb, var(--mb) 42%, var(--site-border));
@@ -8377,21 +8420,21 @@ body.is-classroom .depth-boundary {
   margin: 0;
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .mode-panel-head h2 {
   margin: 0;
-  font-size: 19px;
+  font-size:calc(19px * var(--site-type, 1));
   line-height: 1.35;
 }
 
 .mode-panel-head > p:last-child {
   margin: 0;
   color: var(--site-muted);
-  font-size: 13px;
+  font-size:calc(13px * var(--site-type, 1));
   line-height: 1.7;
 }
 
@@ -8408,7 +8451,7 @@ body.is-classroom .depth-boundary {
 .mode-panel-toolbar-label {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -8416,7 +8459,7 @@ body.is-classroom .depth-boundary {
 
 .mode-panel-toolbar-note {
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
 }
 
 .mode-panel-count {
@@ -8426,7 +8469,7 @@ body.is-classroom .depth-boundary {
   border-radius: 999px;
   background: var(--site-bg);
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -8477,7 +8520,7 @@ body.is-classroom .depth-boundary {
   background: var(--tone-bg, var(--site-bg));
   color: var(--tone-ink, var(--site-fg));
   font: inherit;
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   cursor: pointer;
   transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
 }
@@ -8515,21 +8558,21 @@ body.is-classroom .depth-boundary {
 
 .mode-group-head h3 {
   margin: 0;
-  font-size: 14px;
+  font-size:calc(14px * var(--site-type, 1));
   line-height: 1.4;
 }
 
 .mode-group-head span {
   color: var(--site-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size:calc(10px * var(--site-type, 1));
   white-space: nowrap;
 }
 
 .mode-group-note {
   margin: 0;
   color: var(--site-muted);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   line-height: 1.6;
 }
 
@@ -8548,7 +8591,7 @@ body.is-classroom .depth-boundary {
   border-radius: 999px;
   background: var(--tone-bg, var(--site-bg));
   color: var(--tone-ink, var(--site-fg));
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
@@ -8566,7 +8609,7 @@ body.is-classroom .depth-boundary {
 .mode-empty {
   margin: 0;
   color: var(--site-muted);
-  font-size: 12px;
+  font-size:calc(12px * var(--site-type, 1));
 }
 
 .mode-footnote {
@@ -8576,7 +8619,7 @@ body.is-classroom .depth-boundary {
   border-top: 1px dashed var(--site-border);
   text-align: left;
   color: var(--site-muted);
-  font-size: 12.5px;
+  font-size:calc(12.5px * var(--site-type, 1));
   line-height: 1.7;
 }
 
@@ -8594,7 +8637,7 @@ body.is-classroom .depth-boundary {
   .browse-table {
     display: block;
     min-width: 0;
-    font-size: 13px;
+    font-size:calc(13px * var(--site-type, 1));
   }
 
   .browse-table thead {
@@ -8630,12 +8673,12 @@ body.is-classroom .depth-boundary {
     margin-bottom: 4px;
     color: var(--site-muted);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size:calc(10px * var(--site-type, 1));
     letter-spacing: 0.08em;
   }
 
   .browse-table a {
-    font-size: 16px;
+    font-size:calc(16px * var(--site-type, 1));
   }
 
   .browse-table tbody tr:last-child td {
@@ -8645,7 +8688,7 @@ body.is-classroom .depth-boundary {
 
 /* ===== 清晰度兜底：字号地板 + 数字对齐 + 手机断点 ===== */
 .page {
-  font-size: 15px;
+  font-size:calc(15px * var(--site-type, 1));
 }
 
 p,
@@ -8683,7 +8726,7 @@ table,
   .browse-table td,
   .depth-panel p,
   .case-import p {
-    font-size: 13.5px;
+    font-size:calc(13.5px * var(--site-type, 1));
     line-height: 1.75;
   }
 }
@@ -8747,7 +8790,7 @@ table,
   .header-edition,
   .verified-pill{ display:none; }
   /* 底部免责条在 390px 上占掉近 1/3 屏，改成两行内可读的紧凑版 */
-  .disclaimer-bar{ font-size:11px; line-height:1.6; padding:8px 14px; }
+  .disclaimer-bar{ font-size:calc(11px * var(--site-type, 1)); line-height:1.6; padding:8px 14px; }
   .disclaimer-bar p{ margin:0; }
 }
 
@@ -8809,10 +8852,10 @@ table,
   border-top:1px solid var(--site-border);
   border-bottom:1px solid var(--site-border);
 }
-.stat-strip span{ font-size:12.5px; color:var(--site-muted); letter-spacing:.04em; }
+.stat-strip span{ font-size:calc(12.5px * var(--site-type, 1)); color:var(--site-muted); letter-spacing:.04em; }
 .stat-strip b{
   display:block; font-family:var(--font-serif);
-  font-size:38px; font-weight:300; line-height:1.1;
+  font-size:calc(38px * var(--site-type, 1)); font-weight:300; line-height:1.1;
   color:var(--site-fg); letter-spacing:.01em;
 }
 
@@ -8821,8 +8864,8 @@ table,
  * ========================================================================= */
 
 .pathway-teaser{
-  display:block; width:min(calc(100% - 96px),880px); margin:16px auto 0;
-  padding:22px 24px; border:1px solid var(--site-border); border-radius:18px;
+  display:block; width:min(calc(100% - 96px),880px); margin:12px auto 0;
+  padding:9px 18px; border:1px solid var(--site-border); border-radius:18px;
   background:linear-gradient(160deg,#fff,#f6fbf8);
   text-decoration:none; color:inherit;
   transition:border-color .18s ease, box-shadow .18s ease;
@@ -8830,35 +8873,35 @@ table,
 .pathway-teaser:hover{ border-color:color-mix(in srgb,var(--site-accent) 40%,var(--site-border));
   box-shadow:0 12px 28px rgba(29,49,41,.07); }
 .pt-head{ display:flex; justify-content:space-between; align-items:center;
-  margin-bottom:18px; font-size:10.5px; letter-spacing:.14em;
+  margin-bottom:4px; font-size:calc(10px * var(--site-type, 1)); line-height:1.1; letter-spacing:.14em;
   text-transform:uppercase; color:var(--site-muted); }
 .pt-head span:last-child{ color:var(--site-accent); opacity:.8; }
-/* 2026-12-14：通路示意改为纵向大箭头（约 84px），给卡片之间留足高度 */
+/* 2026-12-15：纵向结构保留，箭头与上下留白收紧，整块压回 260px 以内 */
 .pt-flow{ display:flex; flex-direction:column; align-items:center; gap:0; }
-.pt-col{ display:flex; flex-direction:column; gap:8px; width:min(100%,560px); }
-.pt-node{ padding:12px 14px; border-radius:12px; border:1px solid var(--site-border);
+.pt-col{ display:flex; flex-direction:column; gap:4px; width:min(100%,560px); }
+.pt-node{ padding:3px 12px; border-radius:12px; border:1px solid var(--site-border);
   background:#fff; }
-.pt-node b{ display:block; font-size:13.5px; font-weight:600; line-height:1.3; }
-.pt-node small{ display:block; margin-top:3px; font-size:11px; color:var(--site-muted); }
+.pt-node b{ display:block; font-size:calc(12.5px * var(--site-type, 1)); font-weight:600; line-height:1.2; }
+.pt-node small{ display:block; margin-top:1px; font-size:calc(10px * var(--site-type, 1)); line-height:1.2; color:var(--site-muted); }
 .pt-drug{ width:min(100%,460px); text-align:center; border-color:var(--site-accent);
   background:color-mix(in srgb,var(--site-accent) 6%,#fff); }
 .pt-node.tone-c2c9{ background:var(--c2c9-bg); border-color:var(--c2c9-line); }
 .pt-node.tone-c2c9 b{ color:var(--c2c9-ink); }
 .pt-node.tone-c1a2{ background:var(--c1a2-bg); border-color:var(--c1a2-line); }
 .pt-node.tone-c1a2 b{ color:var(--c1a2-ink); }
-.pt-arrow{ display:flex; flex-direction:column; align-items:center; gap:14px;
-  margin:22px 0; flex:0 0 auto; }
-.pt-enzyme{ font-family:var(--font-mono); font-size:18px; font-weight:700;
-  letter-spacing:.04em; color:#222; padding:5px 18px; border-radius:999px;
-  border:2px solid #8E98A8; background:#fff; }
-.pt-big-arrow{ display:block; width:84px; height:84px; overflow:visible; }
+.pt-arrow{ display:flex; flex-direction:column; align-items:center; gap:4px;
+  margin:14px 0; flex:0 0 auto; }
+.pt-enzyme{ font-family:var(--font-mono); font-size:calc(13px * var(--site-type, 1)); font-weight:700; line-height:1.15;
+  letter-spacing:.04em; color:#222; padding:2px 12px; border-radius:999px;
+  border:1.5px solid #8E98A8; background:#fff; }
+.pt-big-arrow{ display:block; width:56px; height:56px; overflow:visible; }
 .pt-big-arrow path{ stroke:var(--arrow-color,#E65100);
   filter:drop-shadow(0 3px 3px rgba(0,0,0,.28)); }
 @media (max-width:760px){
-  .pathway-teaser{ width:calc(100% - 32px); padding:18px; }
+  .pathway-teaser{ width:calc(100% - 32px); padding:10px 14px; }
   .pt-flow{ flex-direction:column; align-items:center; }
-  .pt-arrow{ flex-direction:column; gap:10px; margin:14px 0 18px; }
-  .pt-enzyme{ font-size:16px; padding:4px 14px; }
+  .pt-arrow{ flex-direction:column; gap:6px; margin:12px 0; }
+  .pt-enzyme{ font-size:calc(12.5px * var(--site-type, 1)); padding:2px 11px; }
   .pt-big-arrow{ width:56px; height:56px; }
 }
 
@@ -8869,7 +8912,7 @@ table,
 .crumb{
   display:flex; align-items:center; gap:8px;
   width:min(calc(100% - 96px),1320px); margin:14px auto 0;
-  font-size:11.5px; letter-spacing:.04em; color:var(--site-muted);
+  font-size:calc(11.5px * var(--site-type, 1)); letter-spacing:.04em; color:var(--site-muted);
 }
 .crumb a{ color:var(--site-muted); text-decoration:none; }
 .crumb a:hover{ color:var(--site-accent); }
@@ -8890,7 +8933,7 @@ table,
 @media (max-width:760px){
   .disclaimer-bar{
     display:flex; align-items:center; gap:10px;
-    padding:9px 14px; font-size:11px; line-height:1.5;
+    padding:9px 14px; font-size:calc(11px * var(--site-type, 1)); line-height:1.5;
   }
   /* 文本块必须是可收缩的 flex 项，否则按钮被挤出屏幕 */
   .disclaimer-bar .disclaimer-text{
@@ -8912,7 +8955,7 @@ table,
   .disclaimer-toggle{
     display:inline-block;
     flex:0 0 auto; margin-left:auto; padding:3px 10px;
-    font-size:11px; border:1px solid var(--site-border); border-radius:99px;
+    font-size:calc(11px * var(--site-type, 1)); border:1px solid var(--site-border); border-radius:99px;
     background:transparent; color:inherit; cursor:pointer;
   }
 }
@@ -8985,7 +9028,7 @@ table,
 .fold > summary::after{
   content:"展开";
   grid-row:1 / span 2; grid-column:3; justify-self:end; align-self:center;
-  font-size:11px; letter-spacing:.1em;
+  font-size:calc(11px * var(--site-type, 1)); letter-spacing:.1em;
   color:var(--site-accent);
   padding:4px 12px; border-radius:99px;
   border:1px solid color-mix(in srgb, var(--site-accent) 26%, var(--site-border));
@@ -9001,11 +9044,11 @@ table,
   background:color-mix(in srgb, var(--site-accent) 10%, #fff);
 }
 .fold-kicker{
-  grid-column:1; font-family:var(--font-mono); font-size:10px;
+  grid-column:1; font-family:var(--font-mono); font-size:calc(10px * var(--site-type, 1));
   letter-spacing:.12em; color:var(--site-muted); text-transform:uppercase;
 }
-.fold-title{ grid-column:2; font-size:16px; font-weight:600; letter-spacing:.02em; }
-.fold-desc{ grid-column:2; font-size:12px; color:var(--site-muted); }
+.fold-title{ grid-column:2; font-size:calc(16px * var(--site-type, 1)); font-weight:600; letter-spacing:.02em; }
+.fold-desc{ grid-column:2; font-size:calc(12px * var(--site-type, 1)); color:var(--site-muted); }
 .fold-body{ padding:4px 22px 26px; }
 
 /* 原来这三块各自带 32~54px 的上边距与上边框、以及（selection-logic 的）
@@ -9032,10 +9075,10 @@ table,
 .fold-index a:hover{ border-color:var(--site-accent);
   background:color-mix(in srgb,var(--site-accent) 5%,#fff); }
 .fold-index b{
-  font-family:var(--font-mono); font-size:10px; letter-spacing:.1em;
+  font-family:var(--font-mono); font-size:calc(10px * var(--site-type, 1)); letter-spacing:.1em;
   color:var(--site-accent); opacity:.75;
 }
-.fold-index span{ font-size:13px; }
+.fold-index span{ font-size:calc(13px * var(--site-type, 1)); }
 
 @media (max-width:760px){
   .fold-index{ grid-template-columns:minmax(0,1fr); }
@@ -9048,10 +9091,10 @@ table,
 .node-stats{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
 .ns{
   display:inline-flex; align-items:baseline; gap:3px;
-  padding:2px 8px; border-radius:99px; font-size:10.5px;
+  padding:2px 8px; border-radius:99px; font-size:calc(10.5px * var(--site-type, 1));
   letter-spacing:.02em; border:1px solid transparent;
 }
-.ns b{ font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; }
+.ns b{ font-size:calc(12px * var(--site-type, 1)); font-weight:600; font-variant-numeric:tabular-nums; }
 .ns.is-substrate{ background:#e9f2f5; color:#33626f; border-color:#cfe0e6; }
 .ns.is-inhibitor{ background:#f8efe3; color:#8a5a2b; border-color:#ecd9c1; }
 .ns.is-inducer  { background:#f1ecf6; color:#64487a; border-color:#e0d3ea; }
@@ -9081,21 +9124,21 @@ table,
 .browse-drug:has(.relation-badge.is-inhibitor){ --rb:#b07a45; }
 .browse-drug:has(.relation-badge.is-inducer)  { --rb:#7d5f96; }
 
-.browse-drug-top strong{ font-size:15.5px; font-weight:600; letter-spacing:.02em; }
+.browse-drug-top strong{ font-size:calc(15.5px * var(--site-type, 1)); font-weight:600; letter-spacing:.02em; }
 .relation-badge{
-  padding:2px 8px; border-radius:99px; font-size:10.5px; font-weight:500;
+  padding:2px 8px; border-radius:99px; font-size:calc(10.5px * var(--site-type, 1)); font-weight:500;
   letter-spacing:.04em; border:1px solid transparent;
 }
 .relation-badge.is-substrate{ background:#e9f2f5; color:#33626f; border-color:#cfe0e6; }
 .relation-badge.is-inhibitor{ background:#f8efe3; color:#8a5a2b; border-color:#ecd9c1; }
 .relation-badge.is-inducer  { background:#f1ecf6; color:#64487a; border-color:#e0d3ea; }
-.strength-badge{ padding:2px 7px; border-radius:99px; font-size:10px;
+.strength-badge{ padding:2px 7px; border-radius:99px; font-size:calc(10px * var(--site-type, 1));
   background:#f4f7f4; color:var(--ink-3); border:1px solid var(--site-border); }
-.browse-drug-role{ font-size:10.5px; color:var(--ink-3); }
-.browse-drug-note{ margin:7px 0 0; font-size:12.5px; line-height:1.7; color:var(--ink-2); }
+.browse-drug-role{ font-size:calc(10.5px * var(--site-type, 1)); color:var(--ink-3); }
+.browse-drug-note{ margin:7px 0 0; font-size:calc(12.5px * var(--site-type, 1)); line-height:1.7; color:var(--ink-2); }
 /* 来源 + FDA 降到最弱，排成一行 */
 .browse-drug-meta{
-  margin:6px 0 0; font-size:10.5px; line-height:1.6; color:var(--ink-4);
+  margin:6px 0 0; font-size:calc(10.5px * var(--site-type, 1)); line-height:1.6; color:var(--ink-4);
   display:flex; gap:14px; flex-wrap:wrap; align-items:baseline;
 }
 .browse-drug-meta a{ color:#7fa294; text-decoration:none; border-bottom:1px dotted #bfd4c9; }
@@ -9202,4 +9245,303 @@ table{ font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce){
   .mode-btn:active::after{ animation:none; }
   .drug-index-card:hover{ transform:none; box-shadow:none; }
+}
+
+/* =========================================================================
+ * 纯投影模式（is-stage，叠加在 body.is-classroom 之上）
+ * 只保留：药名、通路图、一句临床结论
+ * ========================================================================= */
+
+body.is-stage {
+  padding-bottom: 0;
+  overflow-x: hidden;
+  background: var(--site-bg);
+}
+
+/* 需求指定的隐藏项 */
+body.is-stage .site-header,
+body.is-stage .crumb,
+body.is-stage .diagram-legend,
+body.is-stage .source-footer,
+body.is-stage .disclaimer-bar,
+body.is-stage .teaching-banner,
+body.is-stage .drug-strip {
+  display: none;
+}
+
+body.is-stage .page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 32px;
+}
+
+/* 其余页面内容全部收起，仅留通路面板里的图表舞台 */
+body.is-stage .result-workspace > :not(.case-layout),
+body.is-stage .case-layout > :not(.pathway-panel),
+body.is-stage .pathway-panel > :not(.diagram-stage),
+body.is-stage .learning-overview,
+body.is-stage .glossary-panel,
+body.is-stage .drug-panel,
+body.is-stage .learning-tools,
+body.is-stage .pathway-module,
+body.is-stage .export-card,
+body.is-stage .pathway-head,
+body.is-stage .state-toolbar,
+body.is-stage .state-note,
+body.is-stage .conclusion-card,
+body.is-stage .reading-note,
+body.is-stage .diagram-meta,
+body.is-stage .step-controls {
+  display: none !important;
+}
+
+body.is-stage .result-main,
+body.is-stage .result-workspace,
+body.is-stage .case-layout,
+body.is-stage .pathway-panel {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.is-stage .diagram-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(10px, 1.6vh, 20px);
+  min-height: calc(100dvh - 48px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+body.is-stage .diagram-stage::before,
+body.is-stage .diagram-stage::after {
+  display: none;
+}
+
+body.is-stage .diagram-viewport {
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+}
+
+body.is-stage .pathway-canvas {
+  padding: 0;
+}
+
+body.is-stage .pathway-canvas svg {
+  max-height: calc(100dvh - 210px);
+}
+
+/* 投影态专属文字：药名 + 一句临床结论 */
+.stage-drug-name,
+.stage-clinical {
+  display: none;
+}
+
+body.is-stage .stage-drug-name {
+  display: block;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.9vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--site-fg);
+}
+
+body.is-stage .stage-clinical {
+  display: block;
+  width: 100%;
+  max-width: min(100%, 1080px);
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(15px, 1.45vw, 21px);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--site-fg);
+}
+
+body.is-stage .stage-clinical:empty {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  body.is-stage .page {
+    padding: 16px 18px;
+  }
+
+  body.is-stage .diagram-stage {
+    min-height: calc(100dvh - 32px);
+  }
+
+  body.is-stage .pathway-canvas svg {
+    max-height: calc(100dvh - 230px);
+  }
+}
+
+/* =========================================================================
+ * 课堂「揭晓答案」按钮：由 teach.js 插在 .diagram-stage 图表底部
+ * 默认（非课堂）display:none；课堂态可见，纯投影态（is-stage）仍保留可点
+ * ========================================================================= */
+.answer-reveal-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 14px auto 2px;
+  padding: 9px 26px;
+  color: var(--site-on-accent);
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+  font-size: calc(13px * var(--site-type, 1));
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+body.is-classroom .answer-reveal-btn {
+  display: flex;
+}
+
+.answer-reveal-btn:hover:not(:disabled) {
+  color: var(--site-on-accent);
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+  filter: brightness(0.93);
+}
+
+.answer-reveal-btn[aria-pressed="true"] {
+  color: var(--site-fg);
+  background: var(--site-surface);
+  border-color: var(--site-border);
+}
+
+.answer-reveal-btn[aria-pressed="true"]:hover:not(:disabled) {
+  color: var(--site-accent);
+  background: var(--site-surface);
+  border-color: var(--site-accent);
+  filter: none;
+}
+
+/* 纯投影态：flex 纵排居中，按钮落在图表与临床结论之间 */
+body.is-stage .answer-reveal-btn {
+  align-self: center;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .answer-reveal-btn {
+    margin-top: 10px;
+    padding: 9px 20px;
+  }
+}
+
+
+/* =========================================================================
+ * 打印样式（@media print）：详情页直接 Ctrl+P → A4 一页，通路图不被切断
+ * ========================================================================= */
+@media print {
+  body { background:#fff; }
+  .site-header, .crumb, .disclaimer-bar, .teaching-banner,
+  .quiz-panel, .notebook, .next-up, .drug-strip { display:none; }
+  .diagram-stage { break-inside:avoid; page-break-inside:avoid; }
+  .drug-panel, .diagram-stage { box-shadow:none; border:1px solid #ccc; }
+  @page { size:A4; margin:14mm; }
+
+  /* —— 让详情页落在一页 A4：只保留「药物面板 + 通路图 + 结论」 —— */
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html, body { height:auto !important; min-height:0 !important; overflow:visible !important; background:#fff !important; }
+  body, body.is-classroom[data-zoom] { --site-type:0.8 !important; }
+  /* 课堂态可能正遮着答案/分步：打印时一律还原为完整内容 */
+  body.is-classroom .study-answer { opacity:1 !important; filter:none !important; pointer-events:auto !important; user-select:auto !important; -webkit-user-select:auto !important; }
+  body.is-classroom .diagram-stage.is-stepped .pathway-svg [data-step] { opacity:1 !important; }
+
+  .page { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+  .result-main, .result-workspace, .workspace { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; display:block !important; min-height:0 !important; }
+
+  /* 非打印区块：导航、学习目标、术语、处置通路、自测、总结、页脚、导出卡、交互控件 */
+  .learning-overview,
+  .glossary-panel,
+  .pathway-module,
+  .learning-tools,
+  .next-up,
+  .source-footer,
+  .export-card,
+  .step-controls,
+  .answer-reveal-btn,
+  .lesson-nav,
+  .drug-struct-hero,
+  .self-test-toggle,
+  .self-test-tools,
+  .info-wrap,
+  .tooltip,
+  .pathway-head,
+  .state-toolbar,
+  .reading-note,
+  dialog,
+  .toast,
+  .sr-only { display:none !important; }
+
+  /* 顶部只留一行小标题 */
+  .section-bar { margin:0 0 6px !important; padding:0 !important; min-height:0 !important; border:0 !important; }
+  .section-bar h2 { font-size:calc(15px * var(--site-type, 1)) !important; }
+  .section-bar .eyebrow { margin:0 0 2px !important; font-size:calc(8px * var(--site-type, 1)) !important; }
+
+  /* 两栏：左药物面板，右通路图 */
+  .case-layout { display:grid !important; grid-template-columns:minmax(0, 0.92fr) minmax(0, 1.08fr) !important; gap:10px !important; align-items:stretch !important; }
+  .drug-panel, .pathway-panel { min-width:0 !important; margin:0 !important; padding:10px 12px !important; border:1px solid #ccc !important; border-radius:6px !important; box-shadow:none !important; background:#fff !important; break-inside:avoid; page-break-inside:avoid; }
+  .drug-panel::before { display:none !important; }
+
+  /* 药物面板：逐项收紧 */
+  .drug-panel > * { margin-top:0 !important; margin-bottom:5px !important; }
+  .drug-panel > *:last-child { margin-bottom:0 !important; }
+  .panel-topline { margin-bottom:2px !important; }
+  .drug-title-row { margin-top:2px !important; gap:8px !important; align-items:center !important; }
+  .drug-title-row h3 { font-size:calc(21px * var(--site-type, 1)) !important; }
+  .drug-monogram { display:none !important; }
+  .clinical-status { margin-top:0 !important; padding:5px 8px !important; gap:2px 8px !important; border-radius:6px !important; }
+  .memory-hook { margin-top:0 !important; padding:5px 0 !important; }
+  .memory-mnemonic { margin:2px 0 4px !important; font-size:calc(14px * var(--site-type, 1)) !important; }
+  .memory-warning { font-size:calc(9px * var(--site-type, 1)) !important; line-height:1.4 !important; }
+  .memory-warning summary { padding:3px 6px !important; }
+  .enzyme-matrix { margin-top:0 !important; border-top:1px solid #ddd !important; }
+  .main-enzyme-card { padding:5px 8px !important; border-radius:6px !important; }
+  .main-enzyme-display strong { font-size:calc(16px * var(--site-type, 1)) !important; }
+  .enzyme-line { min-height:0 !important; padding:4px 0 !important; gap:8px !important; }
+  .profile-section { margin-top:0 !important; padding-top:4px !important; }
+  .product-item { padding:3px 0 !important; grid-template-columns:34px minmax(0, 1fr) auto !important; gap:4px !important; }
+  .dual-role { margin-top:0 !important; padding-top:5px !important; gap:8px !important; border-top:1px solid #ddd !important; }
+  .clinical-meaning { margin-top:0 !important; padding-top:5px !important; }
+  .clinical-chain { margin-top:3px !important; gap:5px !important; }
+  .clinical-step { padding:4px 6px !important; }
+  .case-box { margin-top:0 !important; padding-top:5px !important; border-top:1px solid #ddd !important; }
+  .case-box ul { gap:3px !important; }
+
+  /* 通路图栏 */
+  .diagram-stage { margin-top:0 !important; padding:6px 8px 5px !important; border:1px solid #ccc !important; border-radius:6px !important; background:#fff !important; }
+  .diagram-stage::before, .diagram-stage::after { display:none !important; }
+  .diagram-meta { padding:0 0 2px !important; font-size:calc(7px * var(--site-type, 1)) !important; line-height:1.3 !important; }
+  .diagram-viewport { max-height:none !important; padding:0 !important; overflow:visible !important; }
+  .pathway-canvas { padding:0 !important; }
+  .pathway-canvas svg { width:100% !important; height:auto !important; max-height:290px !important; }
+  .state-note { margin-top:6px !important; padding:5px 8px !important; gap:3px !important; }
+  .state-note-title strong { font-size:calc(11px * var(--site-type, 1)) !important; }
+  .state-note-copy p { margin:0 !important; font-size:calc(10px * var(--site-type, 1)) !important; line-height:1.5 !important; }
+  .conclusion-card { margin-top:5px !important; padding:5px 8px !important; }
+  .conclusion-card p { margin:0 !important; font-size:calc(10px * var(--site-type, 1)) !important; line-height:1.5 !important; }
+
+  a { color:inherit !important; text-decoration:none !important; }
 }

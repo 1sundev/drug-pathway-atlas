@@ -4,7 +4,24 @@
 
   const MISTAKE_KEY = "studyhack-mistakes-v1";
   const CLASSROOM_KEY = "studyhack-classroom-v1";
+  const CLASSROOM_ZOOM_KEY = "classroom-zoom";
+  const ZOOM_LEVELS = [1, 2, 3];
+  const ZOOM_PERCENT = { 1: 122, 2: 134, 3: 146 };
   const ENZYME_ORDER = ["CYP2C9", "CYP2C19", "CYP3A4", "CYP2D6", "CYP1A2"];
+
+  /* 课程序列（按讲课顺序）：课堂顶部「上一课 / 第 3/8 课 / 下一课」按它走。
+   * 注：示例里的「克拉霉素」不在 drugMeta 中，这里第 5 课用同属 CYP3A4 强抑制剂的「酮康唑」；
+   * 下方 lessonList() 会再按 drugMeta 过滤一遍，防止名单里混入不存在的药。 */
+  const LESSON = [
+    "华法林",   // CYP2C9 底物
+    "氟康唑",   // CYP2C9 抑制剂
+    "利福平",   // CYP3A4 诱导剂
+    "辛伐他汀", // CYP3A4 底物
+    "酮康唑",   // CYP3A4 强抑制剂
+    "奥美拉唑", // CYP2C19 抑制剂
+    "氯吡格雷", // CYP2C19 前药
+    "可待因"    // CYP2D6 底物 / 前药
+  ];
 
   let storageOk = true;
   let memoryMistakes = [];
@@ -108,21 +125,476 @@
     return `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
   }
 
+  /* ---------- 课堂字号三档（body.is-classroom[data-zoom="1|2|3"]，仅改 --site-type） ---------- */
+  /* 注意：绝不能用 zoom / transform:scale 放大页面，否则会干扰通路图宽度测量；只切 data-zoom 让 CSS 改字号变量 */
+  let zoomLevel = 1;
+  let zoomButton = null;
+
+  function parseZoomLevel(raw) {
+    const level = parseInt(raw, 10);
+    return ZOOM_LEVELS.indexOf(level) !== -1 ? level : 1;
+  }
+
+  function loadZoomLevel() {
+    return parseZoomLevel(readStore(CLASSROOM_ZOOM_KEY));
+  }
+
+  function applyZoom() {
+    const body = document.body;
+    if (body.classList.contains("is-classroom")) body.dataset.zoom = String(zoomLevel);
+    else body.removeAttribute("data-zoom");
+    syncZoomButton();
+  }
+
+  function syncZoomButton() {
+    if (!zoomButton) return;
+    const percent = ZOOM_PERCENT[zoomLevel] || 122;
+    zoomButton.textContent = `字号 ${zoomLevel}/3`;
+    zoomButton.dataset.zoom = String(zoomLevel);
+    zoomButton.setAttribute("aria-label", `课堂字号第 ${zoomLevel} 档，共 3 档，当前 ${percent}%，点击切换下一档`);
+    zoomButton.title = `课堂字号第 ${zoomLevel} 档（${percent}%）：每点一次 1→2→3 循环，仅放大字号、不缩放通路图`;
+  }
+
+  function setZoomLevel(level, speak) {
+    zoomLevel = parseZoomLevel(level);
+    writeStore(CLASSROOM_ZOOM_KEY, String(zoomLevel));
+    applyZoom();
+    if (speak) announce(`课堂字号已切换到第 ${zoomLevel} 档（${ZOOM_PERCENT[zoomLevel]}%）。`);
+  }
+
+  function cycleZoom() {
+    const index = ZOOM_LEVELS.indexOf(zoomLevel);
+    const next = ZOOM_LEVELS[(index + 1) % ZOOM_LEVELS.length];
+    setZoomLevel(next, true);
+  }
+
+  function ensureZoomButton() {
+    if (zoomButton && document.body.contains(zoomButton)) return zoomButton;
+    const controls = document.querySelector(".diagram-stage .step-controls");
+    if (!controls) return null;
+    zoomButton = document.createElement("button");
+    zoomButton.type = "button";
+    zoomButton.className = "step-btn step-zoom";
+    zoomButton.addEventListener("click", cycleZoom);
+    controls.appendChild(zoomButton);
+    syncZoomButton();
+    return zoomButton;
+  }
+
+  /* ---------- 课堂「揭晓答案」：默认隐藏所有 .study-answer，按钮切换显示 / 再藏起来 ---------- */
+  let answerRevealed = false;
+  let answerRevealButton = null;
+
+  function ensureAnswerRevealButton() {
+    if (answerRevealButton && document.body.contains(answerRevealButton)) return answerRevealButton;
+    const stage = document.querySelector(".diagram-stage");
+    if (!stage) return null;
+    answerRevealButton = document.createElement("button");
+    answerRevealButton.type = "button";
+    answerRevealButton.className = "step-btn answer-reveal-btn";
+    answerRevealButton.addEventListener("click", toggleClassroomAnswer);
+    const viewport = stage.querySelector(".diagram-viewport");
+    if (viewport) viewport.insertAdjacentElement("afterend", answerRevealButton);
+    else stage.appendChild(answerRevealButton);
+    syncAnswerRevealButton();
+    return answerRevealButton;
+  }
+
+  function syncAnswerRevealButton() {
+    if (!answerRevealButton) return;
+    answerRevealButton.setAttribute("aria-pressed", String(answerRevealed));
+    answerRevealButton.textContent = answerRevealed ? "再藏起来" : "揭晓答案";
+    answerRevealButton.title = answerRevealed
+      ? "重新隐藏药物角色、主次酶与结论，课堂投屏只留通路图"
+      : "显示药物角色、主次代谢酶与结论，再点一次可重新隐藏";
+  }
+
+  function applyClassroomAnswer() {
+    const classroom = document.body.classList.contains("is-classroom");
+    if (!classroom) answerRevealed = false;
+    document.body.classList.toggle("is-answer-revealed", classroom && answerRevealed);
+    syncAnswerRevealButton();
+  }
+
+  function toggleClassroomAnswer() {
+    if (!document.body.classList.contains("is-classroom")) return;
+    answerRevealed = !answerRevealed;
+    applyClassroomAnswer();
+    announce(answerRevealed ? "答案已揭晓：药物角色、主次代谢酶与结论已显示。" : "答案已重新隐藏：课堂投屏只保留通路图。");
+  }
+
+  /* ---------- 课堂「随机抽题」：Object.keys(drugMeta) 随机抽一个药 → result.html?drug=<名字>&quiz=1 ---------- */
+  let randomButton = null;
+
+  function drugNamePool() {
+    if (typeof drugMeta === "undefined" || !drugMeta) return [];
+    return Object.keys(drugMeta);
+  }
+
+  function currentPageDrug() {
+    const pool = drugNamePool();
+    // 先看地址栏：详情页静态 HTML 里的 #drug-name 是占位药名，app.js 渲染前不可信
+    const match = /[?&]drug=([^&]*)/.exec(window.location.search || "");
+    if (match) {
+      try {
+        const decoded = decodeURIComponent(match[1].replace(/\+/g, " ")).trim();
+        if (pool.indexOf(decoded) !== -1) return decoded;
+      } catch (error) {
+        /* 忽略：退回 DOM 判断 */
+      }
+    }
+    const title = document.getElementById("drug-name");
+    const fromDom = title ? title.textContent.trim() : "";
+    return fromDom && pool.indexOf(fromDom) !== -1 ? fromDom : "";
+  }
+
+  function randomIndex(length) {
+    if (length <= 0) return 0;
+    try {
+      if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+        const buffer = new Uint32Array(1);
+        window.crypto.getRandomValues(buffer);
+        return buffer[0] % length;
+      }
+    } catch (error) {
+      /* 忽略：退回 Math.random */
+    }
+    return Math.floor(Math.random() * length);
+  }
+
+  function pickRandomQuizDrug() {
+    const pool = drugNamePool();
+    if (!pool.length) return "";
+    const current = currentPageDrug();
+    // 点一下换一个药：排除当前页正在看的药，保证每次都抽到不同的药
+    const candidates = pool.length > 1 ? pool.filter((name) => name !== current) : pool;
+    return candidates[randomIndex(candidates.length)] || "";
+  }
+
+  function openRandomQuiz() {
+    const name = pickRandomQuizDrug();
+    if (!name) {
+      announce("没有可抽取的药物数据。");
+      return;
+    }
+    announce(`随机抽题：${name}，正在打开三问自测。`);
+    window.location.href = `result.html?drug=${encodeURIComponent(name)}&quiz=1`;
+  }
+
+  function syncRandomButton() {
+    if (!randomButton) return;
+    // 头部兜底按钮（首页等没有图表舞台的页面）只在课堂模式显示；按钮组内的由 CSS 控制显隐
+    if (randomButton.classList.contains("classroom-random")) {
+      const on = document.body.classList.contains("is-classroom");
+      randomButton.style.display = on ? "" : "none";
+    }
+  }
+
+  function ensureRandomButton() {
+    if (randomButton && document.body.contains(randomButton)) {
+      syncRandomButton();
+      return randomButton;
+    }
+    const stage = document.querySelector(".diagram-stage");
+    if (stage) {
+      // 详情页：放进课堂步进按钮组；按钮组由 app.js 稍后创建，没建好就返回 null 等重试
+      const controls = stage.querySelector(".step-controls");
+      if (!controls) return null;
+      randomButton = document.createElement("button");
+      randomButton.type = "button";
+      randomButton.className = "step-btn step-random";
+      randomButton.textContent = "随机抽题";
+      randomButton.title = "从全部药物里随机抽一个，跳到它的三问自测并展开第一题（快捷键 R）";
+      randomButton.addEventListener("click", openRandomQuiz);
+      controls.appendChild(randomButton);
+      syncRandomButton();
+      return randomButton;
+    }
+    // 首页等没有步进按钮组的页面：挂在头部「课堂模式」旁边，仅课堂态显示
+    const toggle = document.querySelector("[data-classroom-toggle]");
+    if (!toggle || !toggle.parentNode) return null;
+    randomButton = document.createElement("button");
+    randomButton.type = "button";
+    randomButton.className = "refresh-button classroom-random";
+    randomButton.title = "从全部药物里随机抽一个，跳到它的三问自测并展开第一题（快捷键 R）";
+    const label = document.createElement("span");
+    label.textContent = "随机抽题";
+    randomButton.appendChild(label);
+    randomButton.addEventListener("click", openRandomQuiz);
+    toggle.insertAdjacentElement("afterend", randomButton);
+    syncRandomButton();
+    return randomButton;
+  }
+
+  /* ---------- 随机抽题落地：URL 带 quiz=1 时滚动到「三问自测」区并展开第一题 ---------- */
+  function hasQuizLandingParam() {
+    const search = window.location.search || "";
+    try {
+      return new URLSearchParams(search).get("quiz") === "1";
+    } catch (error) {
+      return /(?:^\?|&)quiz=1(?:&|$)/.test(search);
+    }
+  }
+
+  let quizLandingStarted = false;
+
+  function ensureQuizActiveStyle() {
+    if (document.getElementById("teach-quiz-active-style")) return;
+    const style = document.createElement("style");
+    style.id = "teach-quiz-active-style";
+    style.textContent = [
+      ".quiz-item.is-quiz-active{",
+      "  border-color:var(--site-accent);",
+      "  background:color-mix(in srgb, var(--site-accent) 5%, var(--site-bg));",
+      "  box-shadow:0 0 0 2px color-mix(in srgb, var(--site-accent) 30%, transparent), 0 14px 28px -20px color-mix(in srgb, var(--site-accent) 60%, transparent);",
+      "}",
+      ".quiz-item.is-quiz-active:focus{ outline:none; }",
+      ".quiz-item.is-quiz-active .quiz-item-kicker{ color:var(--site-accent); }",
+      ".quiz-item.is-quiz-active .quiz-item-kicker::after{ content:' · 当前题目'; letter-spacing:.08em; }"
+    ].join("");
+    document.head.appendChild(style);
+  }
+
+  function expandFirstQuizQuestion() {
+    const host = document.getElementById("teach-quiz");
+    const first = host ? host.querySelector(".quiz-item") : null;
+    if (!first) return null;
+    ensureQuizActiveStyle();
+    Array.prototype.forEach.call(host.querySelectorAll(".quiz-item.is-quiz-active"), (item) => {
+      if (item === first) return;
+      item.classList.remove("is-quiz-active");
+      item.removeAttribute("tabindex");
+    });
+    first.classList.add("is-quiz-active");
+    first.setAttribute("tabindex", "-1");
+    try {
+      first.focus({ preventScroll: true });
+    } catch (error) {
+      first.focus();
+    }
+    return first;
+  }
+
+  function scrollToQuizArea() {
+    const first = document.querySelector("#teach-quiz .quiz-item");
+    const card = document.querySelector(".learning-tools .quiz-card") || document.querySelector(".learning-tools");
+    const target = card || first;
+    if (!target) return false;
+    const reduced = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const behavior = reduced ? "auto" : "smooth";
+    // 先让「三问自测」区滚到视野顶部（留一点呼吸位，并让开课堂顶部吸顶的课程序列条）
+    const navBar = document.querySelector(".lesson-nav");
+    const navOffset = navBar && document.body.classList.contains("is-classroom") ? navBar.offsetHeight : 0;
+    const top = target.getBoundingClientRect().top + window.pageYOffset - navOffset - 14;
+    window.scrollTo({ top: Math.max(0, top), behavior });
+    if (first) {
+      // 若第一题被挤到视口外（窄屏），再把它滚到视野中间
+      window.setTimeout(() => {
+        const rect = first.getBoundingClientRect();
+        const viewport = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < 16 || rect.bottom > viewport - 16) {
+          first.scrollIntoView({ behavior, block: "center" });
+        }
+      }, 420);
+    }
+    return true;
+  }
+
+  function initQuizLanding() {
+    if (quizLandingStarted || !hasQuizLandingParam()) return;
+    quizLandingStarted = true;
+    let attempts = 0;
+    let userMoved = false;
+    const markMoved = () => { userMoved = true; };
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => {
+      window.addEventListener(type, markMoved, { passive: true, once: true });
+    });
+    const tryRun = () => {
+      attempts += 1;
+      // dataset.ready 在 renderQuiz 之前就置位了，所以还要等第一题真正渲染出来
+      const first = document.querySelector("#teach-quiz .quiz-item");
+      if (first) {
+        expandFirstQuizQuestion();
+        scrollToQuizArea();
+        // 字体/图片加载完布局可能轻微下沉：用户没手动滚过就再校准一次
+        window.setTimeout(() => {
+          if (!userMoved) scrollToQuizArea();
+        }, 420);
+        const nameEl = document.getElementById("drug-name");
+        const name = nameEl ? nameEl.textContent.trim() : "本题";
+        announce(`随机抽题：${name}。已滚动到三问自测并展开第一题。`);
+        return;
+      }
+      if (attempts < 50) window.setTimeout(tryRun, 120);
+    };
+    tryRun();
+  }
+
+  /* ---------- 课堂课程序列：顶部「上一课 / 第 3/8 课 / 下一课」 ---------- */
+  let lessonNav = null;
+  let lessonPrev = null;
+  let lessonNext = null;
+  let lessonStatus = null;
+  let lessonNameObserver = null;
+
+  function lessonList() {
+    if (typeof drugMeta === "undefined" || !drugMeta) return [];
+    return LESSON.filter((name) => Object.prototype.hasOwnProperty.call(drugMeta, name));
+  }
+
+  function hasClassroomParam() {
+    const search = window.location.search || "";
+    try {
+      return new URLSearchParams(search).get("classroom") === "1";
+    } catch (error) {
+      return /(?:^\?|&)classroom=1(?:&|$)/.test(search);
+    }
+  }
+
+  function stripClassroomParam() {
+    if (!window.history || typeof window.history.replaceState !== "function") return;
+    const search = window.location.search || "";
+    if (!/(?:^\?|&)classroom=1(?:&|$)/.test(search)) return;
+    const parts = search.replace(/^\?/, "").split("&").filter((part) => part && part !== "classroom=1");
+    const next = window.location.pathname + (parts.length ? `?${parts.join("&")}` : "") + window.location.hash;
+    try {
+      window.history.replaceState(null, "", next);
+    } catch (error) {
+      /* 忽略：file:// 等环境下 replaceState 可能不可用 */
+    }
+  }
+
+  function lessonTarget(offset) {
+    const list = lessonList();
+    if (!list.length) return "";
+    const idx = list.indexOf(currentPageDrug());
+    if (idx === -1) return offset > 0 ? list[0] : "";
+    const next = idx + offset;
+    if (next < 0 || next >= list.length) return "";
+    return list[next];
+  }
+
+  function goLesson(offset) {
+    const list = lessonList();
+    const name = lessonTarget(offset);
+    if (!name) {
+      announce(offset > 0 ? "已经是最后一课。" : "已经是第一课。");
+      return;
+    }
+    announce(`切换到第 ${list.indexOf(name) + 1}/${list.length} 课：${name}。`);
+    window.location.href = `result.html?drug=${encodeURIComponent(name)}&classroom=1`;
+  }
+
+  function ensureLessonNavStyle() {
+    if (document.getElementById("lesson-nav-style")) return;
+    const style = document.createElement("style");
+    style.id = "lesson-nav-style";
+    style.textContent = [
+      ".lesson-nav{display:none;}",
+      "body.is-classroom .lesson-nav{",
+      "  display:block; position:sticky; top:0; z-index:70;",
+      "  padding:8px 16px; background:var(--site-surface);",
+      "  border-bottom:1px solid var(--site-border);",
+      "  font-family:var(--font-mono);",
+      "}",
+      "body.is-classroom.is-stage .lesson-nav{ display:none; }",
+      ".lesson-nav-inner{ display:flex; align-items:center; justify-content:center; gap:12px; max-width:1320px; margin:0 auto; }",
+      ".lesson-nav-status{ min-width:86px; text-align:center; color:var(--site-fg); font-size:calc(12px * var(--site-type, 1)); font-weight:600; letter-spacing:.06em; }",
+      ".lesson-nav-status b{ color:var(--site-accent); font-weight:700; }",
+      ".lesson-nav .step-btn[disabled]{ opacity:.35; cursor:not-allowed; transform:none; }"
+    ].join("");
+    document.head.appendChild(style);
+  }
+
+  function syncLessonNav() {
+    if (!lessonNav) return;
+    const list = lessonList();
+    const total = list.length;
+    const idx = list.indexOf(currentPageDrug());
+    lessonStatus.replaceChildren(document.createTextNode("第 "));
+    const num = document.createElement("b");
+    num.textContent = idx === -1 ? "–" : String(idx + 1);
+    lessonStatus.appendChild(num);
+    lessonStatus.appendChild(document.createTextNode(`/${total} 课`));
+    lessonStatus.title = idx === -1
+      ? "当前药物不在预设课程序列中，点「下一课」从第 1 课开始"
+      : `当前是第 ${idx + 1} 课（共 ${total} 课）：${list[idx]}`;
+    const prevName = idx === -1 ? "" : list[idx - 1];
+    const nextName = idx === -1 ? list[0] : list[idx + 1];
+    lessonPrev.disabled = !prevName;
+    lessonPrev.title = prevName ? `上一课：${prevName}` : "已经是第一课";
+    lessonNext.disabled = !nextName;
+    lessonNext.title = nextName ? `下一课：${nextName}` : "已经是最后一课";
+  }
+
+  function ensureLessonNav() {
+    if (lessonNav && document.body.contains(lessonNav)) {
+      syncLessonNav();
+      return lessonNav;
+    }
+    ensureLessonNavStyle();
+    lessonNav = document.createElement("nav");
+    lessonNav.className = "lesson-nav";
+    lessonNav.setAttribute("aria-label", "课堂课程序列");
+    const inner = document.createElement("div");
+    inner.className = "lesson-nav-inner";
+    lessonPrev = document.createElement("button");
+    lessonPrev.type = "button";
+    lessonPrev.className = "step-btn lesson-nav-prev";
+    lessonPrev.textContent = "上一课";
+    lessonPrev.addEventListener("click", () => goLesson(-1));
+    lessonStatus = document.createElement("span");
+    lessonStatus.className = "lesson-nav-status";
+    lessonStatus.setAttribute("aria-live", "polite");
+    lessonNext = document.createElement("button");
+    lessonNext.type = "button";
+    lessonNext.className = "step-btn lesson-nav-next";
+    lessonNext.textContent = "下一课";
+    lessonNext.addEventListener("click", () => goLesson(1));
+    inner.append(lessonPrev, lessonStatus, lessonNext);
+    lessonNav.appendChild(inner);
+    document.body.insertBefore(lessonNav, document.body.firstChild);
+    // app.js 渲染完真实药名后（占位名被替换）自动重新对齐课次
+    if (!lessonNameObserver && typeof MutationObserver === "function") {
+      const title = document.getElementById("drug-name");
+      if (title) {
+        lessonNameObserver = new MutationObserver(() => syncLessonNav());
+        lessonNameObserver.observe(title, { childList: true, characterData: true, subtree: true });
+      }
+    }
+    syncLessonNav();
+    return lessonNav;
+  }
+
   /* ---------- 课堂模式 ---------- */
 
   function initClassroom() {
     const buttons = Array.from(document.querySelectorAll("[data-classroom-toggle]"));
     if (!buttons.length) return;
-    let on = readStore(CLASSROOM_KEY) === "1";
+    const forced = hasClassroomParam();
+    let on = forced || readStore(CLASSROOM_KEY) === "1";
+    if (forced) writeStore(CLASSROOM_KEY, "1");
+    zoomLevel = loadZoomLevel();
+    answerRevealed = false;
 
     const apply = () => {
       document.body.classList.toggle("is-classroom", on);
+      if (!on) document.body.classList.remove("is-stage");
+      applyZoom();
+      applyClassroomAnswer();
       buttons.forEach((button) => {
         button.setAttribute("aria-pressed", String(on));
         const label = button.querySelector("span");
         if (label) label.textContent = on ? "退出课堂" : "课堂模式";
         button.title = on ? "退出课堂模式，恢复常规字号与全部信息" : "课堂模式：大字号、隐藏次要信息，适合投屏讲课";
       });
+      ensureStageButton();
+      syncStageButton();
+      ensureZoomButton();
+      ensureAnswerRevealButton();
+      ensureRandomButton();
+      syncRandomButton();
+      ensureLessonNav();
     };
 
     buttons.forEach((button) => {
@@ -134,6 +606,8 @@
       });
     });
     apply();
+    // classroom=1 已完成使命（已写入 localStorage），从地址栏去掉，避免退出课堂后刷新又被强制打开
+    if (forced) stripClassroomParam();
   }
 
   /* ---------- 自测反馈公共件 ---------- */
@@ -644,11 +1118,213 @@
     renderNotebook();
   }
 
+  /* ---------- 课堂键盘（翻页笔 / 快捷键） ---------- */
+
+  /* ---------- 纯投影模式（is-stage，叠加在 is-classroom 之上） ---------- */
+
+  let stageButton = null;
+  let stageDrugEl = null;
+  let stageConclusionEl = null;
+  let stageObserver = null;
+
+  function ensureStageView() {
+    const stage = document.querySelector(".diagram-stage");
+    if (!stage) return false;
+    const viewport = stage.querySelector(".diagram-viewport");
+    if (!stageDrugEl || !stage.contains(stageDrugEl)) {
+      stageDrugEl = document.createElement("p");
+      stageDrugEl.className = "stage-drug-name";
+      if (viewport) viewport.parentNode.insertBefore(stageDrugEl, viewport);
+      else stage.appendChild(stageDrugEl);
+    }
+    if (!stageConclusionEl || !stage.contains(stageConclusionEl)) {
+      stageConclusionEl = document.createElement("p");
+      stageConclusionEl.className = "stage-clinical";
+      if (viewport) viewport.insertAdjacentElement("afterend", stageConclusionEl);
+      else stage.appendChild(stageConclusionEl);
+    }
+    if (!stageObserver && typeof MutationObserver === "function") {
+      const drugName = document.getElementById("drug-name");
+      const exportMeaning = document.getElementById("export-clinical-meaning");
+      if (drugName || exportMeaning) {
+        stageObserver = new MutationObserver(() => syncStageContent());
+        if (drugName) stageObserver.observe(drugName, { childList: true, characterData: true, subtree: true });
+        if (exportMeaning) stageObserver.observe(exportMeaning, { childList: true, characterData: true, subtree: true });
+      }
+    }
+    syncStageContent();
+    return true;
+  }
+
+  function syncStageContent() {
+    const drugName = document.getElementById("drug-name");
+    const exportMeaning = document.getElementById("export-clinical-meaning");
+    if (stageDrugEl) stageDrugEl.textContent = drugName ? drugName.textContent.trim() : "";
+    if (stageConclusionEl) stageConclusionEl.textContent = exportMeaning ? exportMeaning.textContent.trim() : "";
+  }
+
+  function ensureStageButton() {
+    if (stageButton && document.body.contains(stageButton)) return stageButton;
+    const controls = document.querySelector(".diagram-stage .step-controls");
+    if (!controls) return null;
+    stageButton = document.createElement("button");
+    stageButton.type = "button";
+    stageButton.className = "step-btn step-stage";
+    stageButton.setAttribute("aria-pressed", "false");
+    stageButton.title = "纯投影模式：只保留药名、通路图与一句临床结论（快捷键 P）";
+    stageButton.textContent = "投影";
+    stageButton.addEventListener("click", () => setStage(!document.body.classList.contains("is-stage")));
+    controls.appendChild(stageButton);
+    syncStageButton();
+    return stageButton;
+  }
+
+  function syncStageButton() {
+    if (!stageButton) return;
+    const on = document.body.classList.contains("is-stage");
+    stageButton.setAttribute("aria-pressed", String(on));
+    stageButton.textContent = on ? "退出投影" : "投影";
+  }
+
+  function setStage(on) {
+    if (!document.body.classList.contains("is-classroom")) {
+      document.body.classList.remove("is-stage");
+      syncStageButton();
+      return false;
+    }
+    if (on) {
+      if (!ensureStageView()) return false;
+      // 投影时默认展示完整通路图（步进仍可用键盘/按钮继续操作）
+      if (typeof setPathwayStep === "function" && typeof STEP_TOTAL === "number") {
+        setPathwayStep(STEP_TOTAL);
+      }
+      document.body.classList.add("is-stage");
+      syncStageContent();
+      announce("纯投影模式已开启：只保留药名、通路图与临床结论，按 P 或 Esc 退出。");
+    } else {
+      document.body.classList.remove("is-stage");
+      announce("已退出投影模式。");
+    }
+    syncStageButton();
+    return document.body.classList.contains("is-stage");
+  }
+
+  function toggleProjection() {
+    return setStage(!document.body.classList.contains("is-stage"));
+  }
+
+  function isTypingTarget(el) {
+    if (!el) return false;
+    const tag = (el.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return true;
+    if (el.isContentEditable) return true;
+    return Boolean(el.closest && el.closest("[contenteditable='true']"));
+  }
+
+  function hasOpenDialog() {
+    return Boolean(document.querySelector("dialog[open]"));
+  }
+
+  /* 分步控制器定义在 app.js（详情页），这里按全局名调用；没有该页时自动忽略 */
+  function adjustStep(delta) {
+    if (typeof setPathwayStep !== "function") return;
+    const total = typeof STEP_TOTAL === "number" ? STEP_TOTAL : 3;
+    const current = typeof currentStep === "number" ? currentStep : total;
+    setPathwayStep(current + delta);
+  }
+
+  function enterPageFullscreen() {
+    if (document.fullscreenElement) return;
+    const root = document.documentElement;
+    if (!root || typeof root.requestFullscreen !== "function") return;
+    try {
+      const result = root.requestFullscreen();
+      if (result && typeof result.catch === "function") {
+        result.catch(() => announce("当前浏览器不允许全屏。"));
+      }
+    } catch (error) {
+      announce("当前浏览器不允许全屏。");
+    }
+  }
+
+  function exitPageFullscreen() {
+    if (!document.fullscreenElement || typeof document.exitFullscreen !== "function") return;
+    try {
+      const result = document.exitFullscreen();
+      if (result && typeof result.catch === "function") result.catch(() => {});
+    } catch (error) {
+      /* 忽略：浏览器未处于全屏时无需处理 */
+    }
+  }
+
+  function initStageUi() {
+    ensureStageView();
+    ensureStageButton();
+    ensureZoomButton();
+    ensureAnswerRevealButton();
+    ensureRandomButton();
+    if (!ensureStageButton() || !ensureZoomButton() || !ensureAnswerRevealButton() || !ensureRandomButton()) {
+      window.setTimeout(() => { ensureStageButton(); ensureZoomButton(); ensureAnswerRevealButton(); ensureRandomButton(); }, 60);
+      window.setTimeout(() => { ensureStageView(); ensureStageButton(); ensureZoomButton(); ensureAnswerRevealButton(); ensureRandomButton(); }, 320);
+    }
+  }
+
+  function initClassroomKeyboard() {
+    initStageUi();
+    document.addEventListener("keydown", (event) => {
+      if (!document.body.classList.contains("is-classroom")) return;
+      if (event.defaultPrevented || event.isComposing) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isTypingTarget(document.activeElement)) return;
+      if (hasOpenDialog()) return;
+
+      const key = event.key;
+      if (key === " " || key === "Spacebar" || key === "ArrowRight" || key === "PageDown") {
+        event.preventDefault();
+        adjustStep(1);
+        return;
+      }
+      if (key === "ArrowLeft" || key === "PageUp") {
+        event.preventDefault();
+        adjustStep(-1);
+        return;
+      }
+      if (key === "f" || key === "F") {
+        event.preventDefault();
+        enterPageFullscreen();
+        return;
+      }
+      if (key === "Escape") {
+        if (document.body.classList.contains("is-stage")) {
+          event.preventDefault();
+          setStage(false);
+          return;
+        }
+        if (document.fullscreenElement) {
+          event.preventDefault();
+          exitPageFullscreen();
+        }
+        return;
+      }
+      if (key === "p" || key === "P") {
+        event.preventDefault();
+        toggleProjection();
+        return;
+      }
+      if (key === "r" || key === "R") {
+        event.preventDefault();
+        openRandomQuiz();
+      }
+    });
+  }
+
   /* ---------- 启动 ---------- */
 
   window.StudyTeach = { renderQuiz, loadMistakes };
 
   initClassroom();
+  initClassroomKeyboard();
+  initQuizLanding();
   renderCases();
   initNotebook();
 })();

@@ -182,6 +182,7 @@ function bindEvents() {
   });
 
   dom.diagramRetry.addEventListener("click", renderPathway);
+  initPathwayStepper();
 
   /* 主题切换后按新的箭头配色重绘通路图 */
   document.addEventListener("site-theme-change", () => {
@@ -1052,6 +1053,90 @@ function syncExportMetadata() {
   syncStateControls();
 }
 
+/* 课堂分步讲解：药名(1) → 代谢酶(2) → 产物(3)
+ * 分步态由 .diagram-stage.is-stepped + data-reveal 控制，逐级点亮 [data-step] 元素 */
+const STEP_TOTAL = 3;
+const STEP_TEXT = { 1: "药名", 2: "代谢酶", 3: "代谢产物" };
+let currentStep = STEP_TOTAL;
+let classroomWasOn = null;
+let stepControls = null;
+let stepPrevButton = null;
+let stepNextButton = null;
+let stepProgress = null;
+
+function initPathwayStepper() {
+  const stage = dom.diagramStage;
+  if (!stage) return;
+  stepControls = document.createElement("div");
+  stepControls.className = "step-controls";
+  stepControls.setAttribute("role", "group");
+  stepControls.setAttribute("aria-label", "分步讲解");
+  stepPrevButton = document.createElement("button");
+  stepPrevButton.type = "button";
+  stepPrevButton.className = "step-btn step-prev";
+  stepPrevButton.textContent = "上一步";
+  stepNextButton = document.createElement("button");
+  stepNextButton.type = "button";
+  stepNextButton.className = "step-btn step-next";
+  stepNextButton.textContent = "下一步";
+  stepProgress = document.createElement("span");
+  stepProgress.className = "step-progress";
+  stepProgress.setAttribute("aria-live", "polite");
+  stepControls.append(stepPrevButton, stepProgress, stepNextButton);
+
+  const meta = stage.querySelector(".diagram-meta");
+  if (meta) meta.insertAdjacentElement("afterend", stepControls);
+  else stage.insertBefore(stepControls, stage.firstChild);
+
+  stepPrevButton.addEventListener("click", () => setPathwayStep(currentStep - 1));
+  stepNextButton.addEventListener("click", () => setPathwayStep(currentStep + 1));
+
+  classroomWasOn = document.body.classList.contains("is-classroom");
+  currentStep = classroomWasOn ? 1 : STEP_TOTAL;
+  syncPathwayStep();
+
+  /* 课堂模式由 teach.js 切 body.is-classroom，这里监听它的开关 */
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(() => {
+      const on = document.body.classList.contains("is-classroom");
+      if (on === classroomWasOn) return;
+      classroomWasOn = on;
+      currentStep = on ? 1 : STEP_TOTAL;
+      syncPathwayStep();
+      if (dom.liveStatus) {
+        dom.liveStatus.textContent = on
+          ? "课堂分步讲解：第 1 步，药名。"
+          : "已退出课堂模式，通路图全部显示。";
+      }
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+}
+
+function setPathwayStep(next) {
+  const target = Math.min(STEP_TOTAL, Math.max(1, next));
+  if (target === currentStep) return;
+  currentStep = target;
+  syncPathwayStep();
+  if (dom.liveStatus) dom.liveStatus.textContent = `第 ${currentStep} 步：${STEP_TEXT[currentStep]}`;
+}
+
+function syncPathwayStep() {
+  const stage = dom.diagramStage;
+  if (!stage || !stepControls) return;
+  const classroom = document.body.classList.contains("is-classroom");
+  if (classroom) {
+    stage.classList.add("is-stepped");
+    stage.dataset.reveal = String(currentStep);
+  } else {
+    stage.classList.remove("is-stepped");
+    stage.removeAttribute("data-reveal");
+  }
+  stepControls.hidden = !classroom;
+  stepPrevButton.disabled = !classroom || currentStep <= 1;
+  stepNextButton.disabled = !classroom || currentStep >= STEP_TOTAL;
+  stepProgress.innerHTML = `<b>${currentStep}</b> / ${STEP_TOTAL}`;
+}
+
 function renderPathway() {
   lastRenderSucceeded = false;
   dom.diagramLoading.hidden = false;
@@ -1143,10 +1228,14 @@ function dedupeEdges(edges) {
   });
 }
 
+/* 箭头尖端与节点边框保留 6px 间距，避免压住节点内文字与「代谢/生成」标签 */
+const ARROW_TIP_GAP = 6;
+
 /* 单条箭头：可聚焦、带方向描述，便于键盘与读屏用户辨识 */
-function buildArrowPath(className, d, dash, title) {
+function buildArrowPath(className, d, dash, title, step) {
   const safeTitle = escapeXml(title);
-  return `<path class="arrow ${className}" d="${d}"${dash || ""} tabindex="0" role="img" aria-label="${safeTitle}"><title>${safeTitle}</title></path>`;
+  const stepAttr = step ? ` data-step="${step}"` : "";
+  return `<path class="arrow ${className}" d="${d}"${dash || ""}${stepAttr} tabindex="0" role="img" aria-label="${safeTitle}"><title>${safeTitle}</title></path>`;
 }
 
 function buildPathwaySvg(compact) {
@@ -1230,13 +1319,13 @@ function buildPathwaySvg(compact) {
 
   const defs = `
     <defs>
-      <marker id="${uid}-neutral" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <marker id="${uid}-neutral" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
         <path d="M0 0 10 5 0 10Z" fill="${palette.arrowSecondary}"/>
       </marker>
-      <marker id="${uid}-main" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="28" markerHeight="28" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <marker id="${uid}-main" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
         <path d="M0 0 10 5 0 10Z" fill="${palette.arrowMain}"/>
       </marker>
-      <marker id="${uid}-minor" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <marker id="${uid}-minor" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
         <path d="M0 0 10 5 0 10Z" fill="${palette.arrowMinor}"/>
       </marker>
     </defs>
@@ -1362,19 +1451,19 @@ function buildWidePathway(palette, data, stateStyle, config) {
     const stateColor = branch.isPrimary ? stateStyle.nodeStateColor : palette.muted;
 
     if (branchCount === 1) {
-      edges.push(buildArrowPath(entryClass, `M${drugX + drugWidth} ${center} H${enzymeX}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`));
+      edges.push(buildArrowPath(entryClass, `M${drugX + drugWidth} ${center} H${enzymeX - ARROW_TIP_GAP}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`, 2));
     } else {
-      edges.push(buildArrowPath(entryClass, `M${drugX + drugWidth} ${drugCenter} C${drugX + drugWidth + 26} ${drugCenter} ${enzymeX - 26} ${center} ${enzymeX} ${center}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`));
+      edges.push(buildArrowPath(entryClass, `M${drugX + drugWidth} ${drugCenter} C${drugX + drugWidth + 26} ${drugCenter} ${enzymeX - 26} ${center} ${enzymeX - ARROW_TIP_GAP} ${center}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`, 2));
     }
 
-    edges.push(buildArrowPath(edgeClass, `M${enzymeX + enzymeWidth} ${center} H${productX}`, branch.isPrimary ? stateStyle.dash : "", `${branch.via} 生成 ${branch.product.name}（${branch.isPrimary ? "主要通路" : "次要通路"}）`));
-    edges.push(`<text class="edge-label${branch.isPrimary ? " edge-label-state" : ""}" x="${(enzymeX + enzymeWidth + productX) / 2}" y="${center - 12}" text-anchor="middle">${escapeXml(branch.isPrimary ? stateStyle.edgeLabel : "生成")}</text>`);
+    edges.push(buildArrowPath(edgeClass, `M${enzymeX + enzymeWidth} ${center} H${productX - ARROW_TIP_GAP}`, branch.isPrimary ? stateStyle.dash : "", `${branch.via} 生成 ${branch.product.name}（${branch.isPrimary ? "主要通路" : "次要通路"}）`, 3));
+    edges.push(`<text class="edge-label${branch.isPrimary ? " edge-label-state" : ""}" data-step="3" x="${(enzymeX + enzymeWidth + productX) / 2}" y="${center - 12}" text-anchor="middle">${escapeXml(branch.isPrimary ? stateStyle.edgeLabel : "生成")}</text>`);
 
     const top = center - productHeight / 2;
     const nodeState = branch.isPrimary
       ? stateStyle.nodeState
       : (currentState === "inhibited" ? "替代通路" : "次要通路");
-    enzymeNodes.push(`<g class="node node-enzyme"${branch.isPrimary ? ' id="main-enzyme-node"' : ""}>
+    enzymeNodes.push(`<g class="node node-enzyme" data-step="2"${branch.isPrimary ? ' id="main-enzyme-node"' : ""}>
       <rect class="node-enzyme-bg" x="${enzymeX}" y="${top}" width="${enzymeWidth}" height="${productHeight}" rx="24" style="fill:${tone.bg};stroke:${tone.line}"${branch.isPrimary ? "" : ' stroke-dasharray="5 5"'}/>
       <text class="enzyme-kicker" x="${enzymeX + enzymeWidth / 2}" y="${top + 24}" text-anchor="middle" style="fill:${tone.ink}">${getBranchKicker(branch, data)}</text>
       <text class="enzyme-name" x="${enzymeX + enzymeWidth / 2}" y="${top + productHeight * 0.57}" text-anchor="middle" style="fill:${tone.ink};font-size:${getBranchEnzymeFontSize(branch, false)}px">${buildEnzymeNameMarkup(branch, palette, tone)}</text>
@@ -1394,7 +1483,7 @@ function buildWidePathway(palette, data, stateStyle, config) {
          <text class="status-pill-text" x="${productX + 20 + pillWidth / 2}" y="${statusY}" text-anchor="middle">${escapeXml(status)}</text>`
       : `<text class="product-status" x="${productX + 20}" y="${statusY}">${escapeXml(status)}</text>`;
 
-    productNodes.push(`<g class="node-product${isActive ? " node-product-active" : ""}">
+    productNodes.push(`<g class="node node-product${isActive ? " node-product-active" : ""}" data-step="3">
       <rect class="node-product-bg" x="${productX}" y="${top}" width="${productWidth}" height="${productHeight}" rx="15"/>
       ${isActive ? `<rect class="active-bar" x="${productX + 1}" y="${top + 16}" width="4" height="${productHeight - 32}" rx="2"/>` : ""}
       <text class="product-code" x="${productX + 20}" y="${headY}">${escapeXml(productLabel)}${index + 1}</text>
@@ -1407,7 +1496,7 @@ function buildWidePathway(palette, data, stateStyle, config) {
 
   const body = `
     <g class="flow">${dedupeEdges(edges).join("")}</g>
-    <g class="node node-drug">
+    <g class="node node-drug" data-step="1">
       <rect class="node-drug-bg" x="${drugX}" y="${drugCenter - 42}" width="${drugWidth}" height="84" rx="18"/>
       <text class="drug-kicker" x="${drugX + 22}" y="${drugCenter - 18}">DRUG</text>
       <text class="drug-name" x="${drugX + 22}" y="${drugCenter + 8}">${escapeXml(data.name)}</text>
@@ -1415,7 +1504,7 @@ function buildWidePathway(palette, data, stateStyle, config) {
     </g>
     ${enzymeNodes.join("")}
     ${productNodes.join("")}
-    <text class="state-meta" x="852" y="${height - 12}" text-anchor="end">${escapeXml(stateLabel.toUpperCase())}</text>
+    <text class="state-meta" data-step="3" x="852" y="${height - 12}" text-anchor="end">${escapeXml(stateLabel.toUpperCase())}</text>
   `;
 
   return { viewBox: `0 0 880 ${height}`, body };
@@ -1449,21 +1538,23 @@ function buildCompactPathway(palette, data, stateStyle, config) {
     const exitClass = branch.isPrimary ? "edge-main" : "edge-minor";
 
     if (branchCount === 1) {
-      edges.push(buildArrowPath(entryClass, `M220 80 V${enzymeTop}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`));
+      edges.push(buildArrowPath(entryClass, `M220 80 V${enzymeTop - ARROW_TIP_GAP}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`, 2));
     } else if (index === 0) {
-      edges.push(buildArrowPath(entryClass, `M220 80 V96 H${center} V${enzymeTop}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`));
+      // 主酶通路：从卡片右下角出发，先下后左的折线
+      edges.push(buildArrowPath(entryClass, `M340 80 V90 H${center} V${enzymeTop - ARROW_TIP_GAP}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`, 2));
     } else {
-      edges.push(buildArrowPath(entryClass, `M220 96 H${center} V${enzymeTop}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`));
+      // 次要通路：从卡片底部中点下移后再向右，与主线错开高度
+      edges.push(buildArrowPath(entryClass, `M220 80 V98 H${center} V${enzymeTop - ARROW_TIP_GAP}`, "", `${data.name} 进入 ${branch.via}（${branch.isPrimary ? "主要通路" : "次要通路"}）`, 2));
     }
 
-    edges.push(buildArrowPath(exitClass, `M${center} ${enzymeTop + enzymeHeight} V${productTop}`, branch.isPrimary ? stateStyle.dash : "", `${branch.via} 生成 ${branch.product.name}（${branch.isPrimary ? "主要通路" : "次要通路"}）`));
-    edges.push(`<text class="edge-label${branch.isPrimary ? " edge-label-state" : ""}" x="${center + 8}" y="${enzymeTop + enzymeHeight + 17}" text-anchor="start">${escapeXml(branch.isPrimary ? stateStyle.edgeLabel : "生成")}</text>`);
+    edges.push(buildArrowPath(exitClass, `M${center} ${enzymeTop + enzymeHeight} V${productTop - ARROW_TIP_GAP}`, branch.isPrimary ? stateStyle.dash : "", `${branch.via} 生成 ${branch.product.name}（${branch.isPrimary ? "主要通路" : "次要通路"}）`, 3));
+    edges.push(`<text class="edge-label${branch.isPrimary ? " edge-label-state" : ""}" data-step="3" x="${center + 14}" y="${enzymeTop + enzymeHeight + 17}" text-anchor="start">${escapeXml(branch.isPrimary ? stateStyle.edgeLabel : "生成")}</text>`);
 
     const nodeState = branch.isPrimary
       ? stateStyle.nodeState
       : (currentState === "inhibited" ? "替代通路" : "次要通路");
     const stateColor = branch.isPrimary ? stateStyle.nodeStateColor : palette.muted;
-    enzymeNodes.push(`<g class="node node-enzyme"${branch.isPrimary ? ' id="main-enzyme-node"' : ""}>
+    enzymeNodes.push(`<g class="node node-enzyme" data-step="2"${branch.isPrimary ? ' id="main-enzyme-node"' : ""}>
       <rect class="node-enzyme-bg" x="${column.x}" y="${enzymeTop}" width="${column.width}" height="${enzymeHeight}" rx="22" style="fill:${tone.bg};stroke:${tone.line}"${branch.isPrimary ? "" : ' stroke-dasharray="5 5"'}/>
       <text class="enzyme-kicker" x="${center}" y="${enzymeTop + 20}" text-anchor="middle" style="fill:${tone.ink}">${getBranchKicker(branch, data)}</text>
       <text class="enzyme-name" x="${center}" y="${enzymeTop + 50}" text-anchor="middle" style="fill:${tone.ink};font-size:${getBranchEnzymeFontSize(branch, true)}px">${buildEnzymeNameMarkup(branch, palette, tone)}</text>
@@ -1486,7 +1577,7 @@ function buildCompactPathway(palette, data, stateStyle, config) {
          <text class="status-pill-text" x="${center}" y="${statusY}" text-anchor="middle">${escapeXml(status)}</text>`
       : `<text class="product-status" x="${center}" y="${statusY}" text-anchor="middle">${escapeXml(status)}</text>`;
 
-    productNodes.push(`<g class="node-product${isActive ? " node-product-active" : ""}">
+    productNodes.push(`<g class="node node-product${isActive ? " node-product-active" : ""}" data-step="3">
       <rect class="node-product-bg" x="${column.x}" y="${productTop}" width="${column.width}" height="${productHeight}" rx="16"/>
       ${isActive ? `<rect class="active-bar" x="${column.x + 1}" y="${productTop + 16}" width="4" height="${productHeight - 32}" rx="2"/>` : ""}
       <text class="product-code" x="${column.x + 14}" y="${productTop + 20}">${escapeXml(productLabel)}${index + 1}</text>
@@ -1499,7 +1590,7 @@ function buildCompactPathway(palette, data, stateStyle, config) {
 
   const body = `
     <g class="flow">${dedupeEdges(edges).join("")}</g>
-    <g class="node node-drug">
+    <g class="node node-drug" data-step="1">
       <rect class="node-drug-bg" x="100" y="14" width="240" height="66" rx="17"/>
       <text class="drug-kicker" x="122" y="36">DRUG</text>
       <text class="drug-name" x="122" y="56">${escapeXml(data.name)}</text>
@@ -1507,7 +1598,7 @@ function buildCompactPathway(palette, data, stateStyle, config) {
     </g>
     ${enzymeNodes.join("")}
     ${productNodes.join("")}
-    <text class="state-meta state-meta-compact" x="422" y="${height - 8}" text-anchor="end">${escapeXml(stateLabel.toUpperCase())}</text>
+    <text class="state-meta state-meta-compact" data-step="3" x="422" y="${height - 8}" text-anchor="end">${escapeXml(stateLabel.toUpperCase())}</text>
   `;
 
   return { viewBox: `0 0 440 ${height}`, body };

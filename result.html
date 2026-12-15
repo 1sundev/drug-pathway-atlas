@@ -43,6 +43,7 @@
         <a class="header-nav-link" href="index.html#case-import">病例导入</a>
         <a class="header-nav-link" href="index.html#mistake-notebook">错题本</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">温馨模式</span></button>
+        <button class="refresh-button classroom-toggle" type="button" data-classroom-toggle aria-pressed="false" title="课堂模式：大字号、隐藏次要信息，适合投屏讲课"><span>课堂模式</span></button>
         <button class="refresh-button" id="refresh-button" type="button" aria-label="刷新当前界面" title="刷新当前界面">
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path d="M16.2 8A6.4 6.4 0 1 0 16 13M16.2 8V3.8M16.2 8H12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -85,10 +86,11 @@
           </div>
           <div class="glossary-list" id="glossary-list"></div>
           <div class="diagram-legend" aria-label="通路图图例">
-            <span tabindex="0"><i class="legend-enzyme" aria-hidden="true"></i>颜色 = 酶家族</span>
+            <span tabindex="0"><i class="legend-enzyme" aria-hidden="true"></i>节点颜色 = 酶家族 · 箭头颜色 = 通路类型</span>
             <span tabindex="0"><i class="legend-active" aria-hidden="true"></i>暖色 = 有活性产物</span>
             <span tabindex="0"><i class="legend-arrow-main" aria-hidden="true"></i>粗实线大箭头 = 主要通路</span>
             <span tabindex="0"><i class="legend-arrow-minor" aria-hidden="true"></i>细虚线小箭头 = 次要参与</span>
+            <span tabindex="0"><i class="legend-arrow-entry" aria-hidden="true"></i>蓝色箭头 = 进入代谢酶</span>
           </div>
         </section>
 
@@ -236,7 +238,7 @@
             <div class="diagram-stage">
               <div class="diagram-meta">
                 <span id="diagram-code">PATHWAY / 01</span>
-                <span>粗实线大箭头 = 主要通路 · 细虚线小箭头 = 次要参与</span>
+                <span>蓝色箭头 = 进入代谢酶 · 粗实线大箭头 = 主要通路 · 细虚线小箭头 = 次要参与</span>
               </div>
               <div class="diagram-viewport" id="diagram-viewport">
                 <div class="diagram-loading" id="diagram-loading">

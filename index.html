@@ -22,7 +22,6 @@
   <script src="relations.js" defer></script>
   <script src="home.js" defer></script>
   <script src="teach.js" defer></script>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <meta name="theme-color" content="#f7f5ef">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -181,7 +180,8 @@
           <a href="#fold-why"><b>01</b><span>为什么是这 32 种药</span></a>
           <a href="#fold-depth"><b>02</b><span>不止 CYP：转化、运输与活化</span></a>
           <a href="#fold-case"><b>03</b><span>病例导入</span></a>
-          <a href="#mistake-notebook"><b>04</b><span>错题本</span></a>
+          <a href="#fold-classroom"><b>04</b><span>课堂模式</span></a>
+          <a href="#mistake-notebook"><b>05</b><span>错题本</span></a>
         </nav>
 
         <details class="fold" id="fold-why">
@@ -309,6 +309,35 @@
           <div class="case-grid" id="case-grid"></div>
           <noscript><p>请启用浏览器 JavaScript 阅读病例并作答；本区所有数据均在本地，无需联网。</p></noscript>
         </section>
+          </div>
+        </details>
+
+        <details class="fold" id="fold-classroom">
+          <summary>
+            <span class="fold-kicker">04 / 课堂模式</span>
+            <span class="fold-title">站在讲台上，把这张图讲完</span>
+            <span class="fold-desc">大字号 · 分步揭示 · 键盘直控 · 一键投影，投到教室大屏也看得清</span>
+          </summary>
+          <div class="fold-body">
+            <section class="selection-logic" aria-labelledby="classroom-mode-title">
+              <div class="selection-logic-head">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-rule"></span>Classroom Mode / 课堂模式<span class="eyebrow-rule"></span></p>
+                  <h2 id="classroom-mode-title">不是换皮，是把页面变成板书</h2>
+                </div>
+                <p>面向投屏讲课：字号更大、信息更少、步骤可控。关掉之后与普通模式的内容完全一致，不影响数据。</p>
+              </div>
+              <ol class="selection-rule-list">
+                <li><span>01</span><div><strong>三档字号</strong><p>后排看不清就点「字号」在 1/3、2/3、3/3 之间切换，刷新后保持。</p></div></li>
+                <li><span>02</span><div><strong>分步揭示：药 → 酶 → 产物</strong><p>点「下一步」按顺序点亮，讲一步亮一步，学生不会提前看到结论。</p></div></li>
+                <li><span>03</span><div><strong>键盘与翻页笔直控</strong><p>空格或 → 下一步，← 上一步，F 全屏，P 投影，Esc 退出，R 随机抽题。</p></div></li>
+                <li><span>04</span><div><strong>一键投影 + 揭晓答案</strong><p>投影后只剩通路图和一句结论；结论默认模糊，点「揭晓答案」才显示。</p></div></li>
+              </ol>
+              <div class="selection-model-note">
+                <strong>怎么开始</strong>
+                <p>点页面右上角的「课堂模式」按钮；讲完点「退出课堂」恢复常规字号与全部信息。要发讲义，直接在详情页按 Ctrl+P，会输出一页 A4。</p>
+              </div>
+            </section>
           </div>
         </details>
 
