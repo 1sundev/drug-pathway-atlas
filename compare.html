@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="32 种药物按主处置节点归队，并通过独立情景推演奥美拉唑、氯吡格雷、地西泮、卡马西平等药物的相互作用。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyHack · 药物代谢通路可视化助手">
+  <meta property="og:title" content="按酶对比 · 药物代谢通路可视化助手 · StudyHack">
+  <meta property="og:description" content="左侧单药按酶归队，右侧选择互作情景，直观推演抑制剂与诱导剂对底物的影响。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="按酶对比｜药物代谢通路可视化助手">
+  <meta name="twitter:description" content="左侧单药按酶归队，右侧选择互作情景，直观推演抑制剂与诱导剂对底物的影响。">
+  <meta name="theme-color" content="#f5faf7">
+  <title>按酶对比｜药物代谢通路可视化助手 · StudyHack</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2324312b'/%3E%3Ccircle cx='26' cy='32' r='12' fill='none' stroke='%23e5ddc6' stroke-width='3.6'/%3E%3Ccircle cx='26' cy='32' r='3.4' fill='%23d8c07d'/%3E%3Cpath d='M41 32h14M49.5 25.5 56 32l-6.5 6.5' fill='none' stroke='%23d8c07d' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="compare.js" defer></script>
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body class="compare-page">
+  <div class="teaching-banner" role="note">教学演示工具，仅用于课程学习与自测，不用于临床决策。</div>
+  <div class="page" id="top">
+    <header class="site-header result-header">
+      <a class="back-link" href="index.html">← 返回搜索</a>
+      <span class="result-product">按酶对比 / Enzyme Map</span>
+      <div class="header-meta">
+        <button class="refresh-button" id="refresh-button" type="button" aria-label="刷新当前界面" title="刷新当前界面">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M16.2 8A6.4 6.4 0 1 0 16 13M16.2 8V3.8M16.2 8H12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>刷新</span>
+        </button>
+        <span class="header-edition">Drug Metabolism Atlas</span>
+        <span class="verified-pill"><span class="verified-dot"></span>人工核验数据</span>
+      </div>
+    </header>
+
+    <nav class="crumb" aria-label="面包屑">
+      <a href="index.html">首页</a><i>/</i><span>按酶对比</span><i>/</i><span id="crumb-current">互作推演</span>
+    </nav>
+
+    <main class="compare-main">
+      <section class="compare-hero" aria-labelledby="compare-title">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Pharmacology / 混淆急救<span class="eyebrow-rule"></span></p>
+          <h1 id="compare-title"><span data-drug-total>32</span> 种药，<span>按节点归队</span></h1>
+          <p class="lede">上方按主代谢酶查看单药，下方选择明确的情景组合，推演抑制剂或诱导剂如何改变底物。</p>
+        </div>
+        <div class="compare-key" aria-label="对比页统计">
+          <span>MAIN NODE MAP</span>
+          <strong><span id="compare-group-count">10</span> 组 <i aria-hidden="true"></i> <span data-drug-total>32</span> 药</strong>
+        </div>
+      </section>
+
+      <section class="pharmacogenomics" aria-labelledby="pharmacogenomics-title">
+        <div class="compare-section-head pharmacogenomics-head">
+          <div>
+            <p class="kicker">Pharmacogenomics</p>
+            <h2 id="pharmacogenomics-title">基因多态性速记</h2>
+          </div>
+          <span class="pharmacogenomics-note">表型不同，同一药物的结果可能相反</span>
+        </div>
+        <div class="pharmacogenomics-grid">
+          <article class="pharmacogenomics-card c2d6">
+            <p class="pharmacogenomics-enzyme">CYP2D6 · 可待因</p>
+            <h3>代谢快慢决定镇痛与风险</h3>
+            <p><strong>超快代谢：</strong>吗啡生成过多，呼吸抑制风险升高。</p>
+            <p><strong>慢代谢：</strong>吗啡生成不足，镇痛效果减弱。</p>
+          </article>
+          <article class="pharmacogenomics-card c19">
+            <p class="pharmacogenomics-enzyme">CYP2C19 · 氯吡格雷</p>
+            <h3>活化不足，警惕抵抗</h3>
+            <p><strong>慢代谢：</strong>活性代谢物生成减少，抗血小板作用下降，需警惕氯吡格雷抵抗。</p>
+          </article>
+          <article class="pharmacogenomics-card c2c9">
+            <p class="pharmacogenomics-enzyme">CYP2C9 · 华法林</p>
+            <h3>清除减慢，剂量需下调</h3>
+            <p><strong>慢代谢：</strong>华法林清除减慢，常需减量，并结合 INR 监测调整。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="interaction-reference" aria-labelledby="interaction-reference-title">
+        <div class="compare-section-head interaction-reference-head">
+          <div>
+            <p class="kicker">Interaction index</p>
+            <h2 id="interaction-reference-title">互作速查</h2>
+          </div>
+          <span class="interaction-count" id="interaction-count">5 组</span>
+        </div>
+        <p class="interaction-reference-note">只整理现有 <span data-drug-total>32</span> 药之间的已有案例；影响方与后果均来自单药临床示例或互作情景，不新增药理判断。</p>
+        <div class="interaction-table-shell" id="interaction-table-shell" role="region" aria-label="现有药物互作速查表"></div>
+      </section>
+
+      <section class="compare-workspace" aria-label="按酶单药归队与互作推演">
+        <div class="enzyme-map-column">
+          <div class="compare-section-head">
+            <div>
+              <p class="kicker">Single-drug map</p>
+              <h2>单药归队</h2>
+            </div>
+            <p>点击药名进入单药代谢通路</p>
+          </div>
+          <section class="enzyme-groups" id="compare-groups" aria-label="收录药物按主处置节点分组"></section>
+        </div>
+
+        <aside class="scenario-lab is-interaction" id="scenario-lab" aria-labelledby="scenario-lab-title">
+          <div class="scenario-lab-head">
+            <div>
+              <p class="kicker">Interaction lab</p>
+              <h2 id="scenario-lab-title">互作推演</h2>
+            </div>
+            <span class="interaction-badge">DDI 情景</span>
+          </div>
+          <p class="scenario-lab-intro">先选组合，再看“谁影响酶、谁被影响”。这里展示的是互作机制，不是单药属性。</p>
+          <div class="scenario-list" id="scenario-list" role="tablist" aria-label="选择药物互作情景"></div>
+          <article class="scenario-detail" id="scenario-detail" role="tabpanel" aria-live="polite"></article>
+        </aside>
+      </section>
+
+      <p class="compare-summary"><strong>记忆顺序：</strong>先认酶，再辨角色。酶被抑制，底物浓度通常↑；酶被诱导，底物浓度通常↓。</p>
+    </main>
+  </div>
+
+  <footer class="disclaimer-bar" role="note" aria-label="免责声明">
+    <span class="disclaimer-label">免责声明</span>
+    <p class="disclaimer-text">本工具仅作为药学本科生学习科研辅助工具，输出内容仅供课堂、文献学习参考，不用于临床用药、诊断，不能替代药典、官方药品说明书与临床指南。<span class="scope-disclaimer">本站仅覆盖 32 种示例药物 / 5 种 CYP450 酶与 6 个 II 相酶、转运体、水解酶节点，不构成完整代谢谱系，不可用于临床或真实查询。</span></p>
+    <button class="disclaimer-toggle" type="button" aria-expanded="false">展开</button>
+  </footer>
+  <script src="disclaimer.js" defer></script>
+</body>
+</html>

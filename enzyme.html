@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script>try{if(localStorage.getItem("site-theme")==="warm")document.documentElement.className+=" warm";}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="按酶名查看底物、抑制剂与诱导剂：I相 CYP 按强 / 中 / 弱分级，II相酶与转运体按表型敏感度、基因型风险量级与双重调节剂标注。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyHack · 药物代谢通路可视化助手">
+  <meta property="og:title" content="按酶名｜药物代谢通路可视化助手 · StudyHack">
+  <meta property="og:description" content="选择一个通路节点，查看以它为中心的底物、抑制剂与诱导剂。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="按酶名｜药物代谢通路可视化助手">
+  <meta name="twitter:description" content="选择一个通路节点，查看以它为中心的底物、抑制剂与诱导剂。">
+  <meta name="theme-color" content="#f5faf7">
+  <title>按酶名｜药物代谢通路可视化助手 · StudyHack</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2324312b'/%3E%3Ccircle cx='26' cy='32' r='12' fill='none' stroke='%23e5ddc6' stroke-width='3.6'/%3E%3Ccircle cx='26' cy='32' r='3.4' fill='%23d8c07d'/%3E%3Cpath d='M41 32h14M49.5 25.5 56 32l-6.5 6.5' fill='none' stroke='%23d8c07d' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="green-polish.css">
+  <link rel="stylesheet" href="theme-warm.css">
+  <script src="data.js" defer></script>
+  <script src="relations.js" defer></script>
+  <script src="browse.js" defer></script>
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body class="browse-page" data-browse="enzyme">
+  <div class="teaching-banner" role="note">教学演示工具，仅用于课程学习与自测，不用于临床决策。</div>
+  <div class="page" id="top">
+    <header class="site-header result-header">
+      <a class="back-link" href="index.html">← 返回总览</a>
+      <span class="result-product">按酶名 / Enzyme View</span>
+      <div class="header-meta">
+        <a class="header-nav-link" href="enzyme.html">按酶名</a>
+        <a class="header-nav-link" href="class.html">按药物类别</a>
+        <a class="header-nav-link" href="role.html">按角色</a>
+        <a class="header-nav-link" href="compare.html">按酶对比</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">温馨模式</span></button>
+        <button class="refresh-button" id="refresh-button" type="button" aria-label="刷新当前界面" title="刷新当前界面">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M16.2 8A6.4 6.4 0 1 0 16 13M16.2 8V3.8M16.2 8H12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>刷新</span>
+        </button>
+        <span class="header-edition">Drug Metabolism Atlas</span>
+        <span class="verified-pill"><span class="verified-dot"></span>人工核验数据</span>
+      </div>
+    </header>
+
+    <nav class="crumb" aria-label="面包屑">
+      <a href="index.html">首页</a><i>/</i><span>按酶</span><i>/</i><span id="crumb-current">CYP3A4</span>
+    </nav>
+
+    <main class="browse-main">
+      <div class="page-ribbon" data-tone="c3a4"></div>
+      <section class="browse-hero" aria-labelledby="browse-title">
+        <p class="eyebrow"><span class="eyebrow-rule"></span>Entry 02 / 按酶名<span class="eyebrow-rule"></span></p>
+        <h1 id="browse-title">按酶名查：<span>底物 / 抑制剂 / 诱导剂</span></h1>
+        <p class="lede">选择一个通路节点，查看以它为中心的全部药物关系。I相 CYP 的抑制剂与诱导剂按 FDA 指南的强 / 中 / 弱三档分组；II相酶与转运体不套用同一套分级，改用表型敏感度、基因型风险量级，以及「同时影响 CYP3A4」的双重调节剂标注。</p>
+        <div class="browse-tabs" id="browse-tabs" role="group" aria-label="选择通路节点类别"></div>
+        <div class="browse-node-list" id="browse-nodes" role="group" aria-label="选择通路节点"></div>
+      </section>
+
+      <section class="browse-panel" id="browse-panel" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <footer class="source-footer" role="contentinfo">
+    <p>数据来源：DrugBank / FDA 指南 / CPIC 指南 / 国家药监局说明书 · v1.1 · 更新于 2026-12</p>
+  </footer>
+
+  <footer class="disclaimer-bar" role="note" aria-label="免责声明">
+    <span class="disclaimer-label">免责声明</span>
+    <p class="disclaimer-text">本工具仅作为药学本科生学习科研辅助工具，输出内容仅供课堂、文献学习参考，不用于临床用药、诊断，不能替代药典、官方药品说明书与临床指南。<span class="scope-disclaimer">本站仅覆盖 32 种示例药物 / 5 种 CYP450 酶与 6 个 II 相酶、转运体、水解酶节点，不构成完整代谢谱系，不可用于临床或真实查询。</span></p>
+    <button class="disclaimer-toggle" type="button" aria-expanded="false">展开</button>
+  </footer>
+  <script src="disclaimer.js" defer></script>
+  <script src="theme-toggle.js" defer></script>
+</body>
+</html>

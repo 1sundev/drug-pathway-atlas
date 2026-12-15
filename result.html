@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script>try{if(localStorage.getItem("site-theme")==="warm")document.documentElement.className+=" warm";}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="查看华法林、奥美拉唑、卡马西平等 32 种药物的代谢通路、主次酶分支、酶抑制与诱导推演、自测和知识卡导出。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyHack · 药物代谢通路可视化助手">
+  <meta property="og:title" content="药物代谢通路可视化助手 · StudyHack｜32 种药，11 个处置节点">
+  <meta property="og:description" content="查看华法林、奥美拉唑、卡马西平等 32 种药物的代谢通路、主次酶分支、酶抑制与诱导推演、自测和知识卡导出。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="药物代谢通路可视化助手｜32 种药，11 个处置节点">
+  <meta name="twitter:description" content="查看华法林、奥美拉唑、卡马西平等 32 种药物的代谢通路、主次酶分支、酶抑制与诱导推演、自测和知识卡导出。">
+  <meta name="theme-color" content="#f5faf7">
+  <title>药物代谢通路可视化助手｜32 种药，11 个处置节点</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2324312b'/%3E%3Ccircle cx='26' cy='32' r='12' fill='none' stroke='%23e5ddc6' stroke-width='3.6'/%3E%3Ccircle cx='26' cy='32' r='3.4' fill='%23d8c07d'/%3E%3Cpath d='M41 32h14M49.5 25.5 56 32l-6.5 6.5' fill='none' stroke='%23d8c07d' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="green-polish.css">
+  <link rel="stylesheet" href="theme-warm.css">
+  <script src="data.js" defer></script>
+  <script src="teach.js" defer></script>
+  <script src="relations.js" defer></script>
+  <script src="html-to-image.js" defer></script>
+  <script src="app.js" defer></script>
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body class="result-page" data-ready="false">
+  <div class="teaching-banner" role="note">教学演示工具，仅用于课程学习与自测，不用于临床决策。</div>
+  <div class="page" id="top">
+    <header class="site-header result-header">
+      <a class="back-link" href="index.html">← 返回总览</a>
+      <span class="result-product">药物代谢通路可视化助手</span>
+      <div class="header-meta">
+        <a class="header-nav-link" href="enzyme.html">按酶名</a>
+        <a class="header-nav-link" href="class.html">按药物类别</a>
+        <a class="header-nav-link" href="role.html">按角色</a>
+        <a class="header-nav-link" href="compare.html">按酶对比</a>
+        <a class="header-nav-link" href="index.html#metabolism-depth">代谢纵深</a>
+        <a class="header-nav-link" href="index.html#case-import">病例导入</a>
+        <a class="header-nav-link" href="index.html#mistake-notebook">错题本</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">温馨模式</span></button>
+        <button class="refresh-button" id="refresh-button" type="button" aria-label="刷新当前界面" title="刷新当前界面">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M16.2 8A6.4 6.4 0 1 0 16 13M16.2 8V3.8M16.2 8H12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>刷新</span>
+        </button>
+        <span class="header-edition">Drug Metabolism Atlas</span>
+        <span class="verified-pill"><span class="verified-dot"></span>人工核验数据</span>
+      </div>
+    </header>
+
+    <main class="result-main">
+      <section class="workspace result-workspace" id="workspace" aria-labelledby="workspace-title">
+        <div class="section-bar">
+          <div>
+            <p class="eyebrow">Case Study / 当前案例</p>
+            <h2 id="workspace-title">代谢个案 <span id="case-number">01</span></h2>
+          </div>
+          </div>
+
+        <nav class="drug-strip" id="drug-strip" aria-label="药物快速导航"></nav>
+
+        <section class="learning-overview" aria-labelledby="learning-objectives-title">
+          <div class="learning-objectives">
+            <p class="kicker">Learning Objectives</p>
+            <h3 id="learning-objectives-title">学习目标</h3>
+            <ul>
+              <li>识别该药的主要 / 次要代谢酶</li>
+              <li>说明主要途径被抑制后的情景变化</li>
+              <li>区分活性 / 失活代谢产物</li>
+            </ul>
+          </div>
+          <div class="knowledge-tags" id="knowledge-tags" aria-label="本药知识点标签"></div>
+        </section>
+
+        <section class="glossary-panel" aria-labelledby="glossary-title">
+          <div class="glossary-heading">
+            <h3 id="glossary-title">术语速查</h3>
+            <span>点击术语查看解释</span>
+          </div>
+          <div class="glossary-list" id="glossary-list"></div>
+          <div class="diagram-legend" aria-label="通路图图例">
+            <span tabindex="0"><i class="legend-enzyme" aria-hidden="true"></i>颜色 = 酶家族</span>
+            <span tabindex="0"><i class="legend-active" aria-hidden="true"></i>暖色 = 有活性产物</span>
+            <span tabindex="0"><i class="legend-arrow-main" aria-hidden="true"></i>粗实线大箭头 = 主要通路</span>
+            <span tabindex="0"><i class="legend-arrow-minor" aria-hidden="true"></i>细虚线小箭头 = 次要参与</span>
+          </div>
+        </section>
+
+        <div class="case-layout">
+          <article class="drug-panel" id="drug-panel" aria-labelledby="drug-name">
+            <div class="panel-topline">
+              <p class="kicker">Metabolism Profile</p>
+              <span class="role-pill study-answer" id="drug-role">CYP2C19 抑制剂</span>
+            </div>
+
+            <div class="drug-title-row">
+              <div>
+                <p class="field-caption">中文名 / Drug</p>
+                <h3 id="drug-name">奥美拉唑</h3>
+                <p class="drug-en" id="drug-en">Omeprazole</p>
+              </div>
+              <span class="drug-monogram" id="drug-monogram" aria-hidden="true">OMZ</span>
+            </div>
+
+            <img class="drug-struct-hero" id="drug-struct-hero" alt="" loading="lazy" decoding="async" hidden>
+
+            <div class="clinical-status" id="clinical-status" data-tier="firstLine">
+              <span>临床地位 / Teaching Context</span>
+              <strong id="clinical-status-title">临床一线</strong>
+              <p id="clinical-status-note">PPI 代表</p>
+            </div>
+
+            <div class="memory-hook">
+              <div class="memory-hook-head">
+                <span class="memory-kicker">记忆口诀 / Memory Hook</span>
+                <label class="self-test-toggle" for="self-test-toggle">
+                  <span>文字自测</span>
+                  <input type="checkbox" id="self-test-toggle" role="switch">
+                  <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+                </label>
+              </div>
+              <p class="memory-mnemonic" id="memory-mnemonic">我是受害者不是加害者</p>
+              <details class="memory-warning" id="memory-warning">
+                <summary id="memory-warning-summary">⚠易错：华法林本身既不是酶抑制剂也不是诱导剂</summary>
+                <div class="memory-warning-detail" id="memory-warning-detail">
+                  <p><strong>正确角色：</strong>CYP2C9 底物（本身非抑制剂/诱导剂）</p>
+                  <p><strong>结果推导：</strong>被抑制→代谢变慢→抗凝增强→出血风险↑；被诱导→抗凝不足→血栓风险↑</p>
+                </div>
+              </details>
+              <div class="self-test-tools" id="self-test-tools" hidden>
+                <p id="self-test-hint">左侧文字答案已遮罩，通路图保持完整。</p>
+                <button type="button" id="reveal-button">显示答案</button>
+              </div>
+            </div>
+
+            <div class="enzyme-matrix">
+              <div class="main-enzyme-card c19" id="main-enzyme-card">
+                <div class="main-enzyme-top">
+                  <span class="field-caption">主代谢酶 / Primary enzyme</span>
+                  <span class="info-wrap">
+                    <button class="info-button" type="button" aria-label="查看数据核验说明" aria-describedby="enzyme-tooltip">
+                      <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <circle cx="10" cy="10" r="7.4" fill="none" stroke="currentColor" stroke-width="1.35"/>
+                        <path d="M10 8.7v4.2M10 6.2v.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                    <span class="tooltip" id="enzyme-tooltip" role="tooltip">数据核验参照：DrugBank 数据库、官方说明书。本工具仅展示主要代谢通路，教学使用。</span>
+                  </span>
+                </div>
+                <div class="main-enzyme-display">
+                  <strong class="study-answer" id="main-enzyme">CYP2C19</strong>
+                  <span class="main-enzyme-note">核心代谢路径</span>
+                </div>
+              </div>
+              <div class="enzyme-line sub-line">
+                <span class="line-label">次要代谢酶</span>
+                <span class="enzyme-chips study-answer" id="sub-enzymes"></span>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <div class="subsection-head">
+                <h4>代谢产物</h4>
+                <span>Metabolites</span>
+              </div>
+              <ul class="products-list" id="products-list"></ul>
+              <p class="product-note" id="product-note" hidden></p>
+            </div>
+
+            <div class="dual-role">
+              <div class="role-block">
+                <span class="field-caption">作为底物 / Substrate</span>
+                <p class="study-answer" id="as-substrate">作为底物被 CYP2C19/3A4 代谢</p>
+              </div>
+              <div class="role-block">
+                <span class="field-caption">作为影响者 / Perpetrator</span>
+                <p class="study-answer" id="as-perpetrator">抑制 CYP2C19，导致合用药代谢受阻</p>
+              </div>
+            </div>
+
+            <div class="clinical-meaning">
+              <span class="field-caption">临床意义 / Clinical relevance</span>
+              <ol class="clinical-chain" id="clinical-chain" aria-label="临床意义推演链"></ol>
+            </div>
+
+            <div class="case-box">
+              <div class="subsection-head">
+                <h4>经典案例</h4>
+                <span>Interaction</span>
+              </div>
+              <ul id="clinical-examples"></ul>
+            </div>
+          </article>
+
+          <section class="pathway-panel" aria-labelledby="pathway-title">
+            <div class="pathway-head">
+              <div>
+                <p class="kicker">Pathway View</p>
+                <h3 id="pathway-title">代谢通路图</h3>
+              </div>
+              <div class="pathway-actions">
+                <button class="export-button" id="fullscreen-button" type="button" aria-label="全屏查看通路图">
+                  <svg class="export-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>全屏看图</span>
+                </button>
+                <button class="export-button" id="export-button" type="button">
+                  <svg class="export-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M10 3v8m0 0 3.2-3.2M10 11 6.8 7.8M4 12.5v2.8h12v-2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="export-label">导出图片</span>
+                  <span class="export-spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="state-toolbar">
+              <div class="state-title">
+                <span>酶视角推演</span>
+                <small id="state-enzyme-label">CYP2C19 · 活性情景</small>
+              </div>
+              <div class="state-tabs" role="group" aria-label="选择酶活性情景">
+                <button type="button" class="state-tab is-active" data-state="normal" aria-pressed="true"><span></span>正常代谢</button>
+                <button type="button" class="state-tab" data-state="inhibited" aria-pressed="false"><span></span>该酶被抑制</button>
+                <button type="button" class="state-tab" data-state="induced" aria-pressed="false"><span></span>该酶被诱导</button>
+              </div>
+            </div>
+
+            <div class="diagram-stage">
+              <div class="diagram-meta">
+                <span id="diagram-code">PATHWAY / 01</span>
+                <span>粗实线大箭头 = 主要通路 · 细虚线小箭头 = 次要参与</span>
+              </div>
+              <div class="diagram-viewport" id="diagram-viewport">
+                <div class="diagram-loading" id="diagram-loading">
+                  <span class="loading-orbit" aria-hidden="true"></span>
+                  <span>正在生成代谢通路</span>
+                </div>
+                <div class="pathway-canvas" id="diagram-container" aria-live="polite"></div>
+                <div class="diagram-fallback" id="diagram-fallback" role="status" hidden>
+                  <strong>通路图暂未生成</strong>
+                  <p id="diagram-fallback-text">请刷新页面重试；左侧药物文字数据不受影响。</p>
+                  <button type="button" id="diagram-retry">重新生成</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="state-note" id="state-note" data-state="normal" aria-live="polite">
+              <div class="state-note-title">
+                <span class="state-dot" aria-hidden="true"></span>
+                <strong id="state-note-title">正常代谢 · 基线</strong>
+              </div>
+              <div class="state-note-copy">
+                <p id="state-note-text">按主要代谢通路正常转化，作为后续推演的参照。</p>
+                <p class="state-perspective-note" id="state-perspective-note" hidden></p>
+              </div>
+            </div>
+
+            <div class="conclusion-card">
+              <span class="conclusion-mark" aria-hidden="true">↕</span>
+              <p><span class="conclusion-kicker">Enzyme logic</span><strong>结论：</strong>该酶被抑制 → 底物血药浓度<span class="rise">↑</span>；被诱导 → 血药浓度<span class="fall">↓</span></p>
+            </div>
+
+            <p class="reading-note"><span>Reading note</span>箭头只表示教学通路方向，不呈现代谢比例、半衰期与个体差异。</p>
+          </section>
+        </div>
+
+        <section class="pathway-module" id="pathway-module" aria-labelledby="pathway-module-title" hidden>
+          <div class="pathway-module-head">
+            <div>
+              <p class="kicker">Disposition Pathway</p>
+              <h3 id="pathway-module-title">处置通路</h3>
+            </div>
+            <span class="pathway-module-note">I相 → II相 → 转运体 → 步骤链</span>
+          </div>
+          <div class="pathway-module-body" id="pathway-module-body"></div>
+        </section>
+
+        <section class="learning-tools" aria-label="学习工具">
+          <article class="quiz-card" aria-labelledby="quiz-title">
+            <div class="learning-tools-head">
+              <div>
+                <p class="kicker">Self Check</p>
+                <h3 id="quiz-title">三问自测</h3>
+              </div>
+              <span>先作答，再展开</span>
+            </div>
+            <ol class="quiz-list">
+              <li>
+                <p><strong>Q1　该药的主代谢酶是？</strong></p>
+                <details><summary>看答案</summary><p id="quiz-answer-enzyme"></p></details>
+              </li>
+              <li>
+                <p><strong>Q2　它在相互作用中的角色是？</strong></p>
+                <details><summary>看答案</summary><p id="quiz-answer-role"></p></details>
+              </li>
+              <li>
+                <p><strong>Q3　主酶被抑制后的后果是？</strong></p>
+                <details><summary>看答案</summary><p id="quiz-answer-effect"></p></details>
+              </li>
+            </ol>
+            <div class="teach-quiz" id="teach-quiz"></div>
+            <p class="quiz-notebook-link-wrap"><a class="quiz-notebook-link" href="index.html#mistake-notebook">查看错题本<span aria-hidden="true">→</span></a></p>
+            <button class="primary-button" id="quiz-highlight-button" type="button">回到通路图查看主酶</button>
+          </article>
+
+          <article class="summary-entry" aria-labelledby="summary-entry-title">
+            <p class="kicker">Study Summary</p>
+            <h3 id="summary-entry-title">一键带走本药重点</h3>
+            <p>主次代谢酶、药物角色、产物活性与抑制后果汇总为一张总结卡，可复制后整理进笔记。</p>
+            <button class="primary-button" id="summary-open-button" type="button">查看总结卡</button>
+            <div class="inhibition-note">注：主酶被抑制时，次要通路可部分代偿，但通常不足以完全抵消。</div>
+            <p class="teaching-small-print">仅作教学推演，不可用于临床用药参考。</p>
+          </article>
+        </section>
+
+        <section class="next-up" id="next-up" aria-labelledby="next-up-title">
+          <div class="next-up-head">
+            <p class="kicker">Keep Exploring</p>
+            <h3 id="next-up-title">接下来看</h3>
+          </div>
+          <div class="next-up-list" id="next-up-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <footer class="source-footer" role="contentinfo">
+    <p>数据来源：DrugBank / FDA 指南 / CPIC 指南 / 国家药监局说明书 · v1.1 · 更新于 2026-12</p>
+  </footer>
+
+  <dialog class="term-dialog" id="term-dialog" aria-labelledby="term-dialog-title">
+    <div class="dialog-heading">
+      <h3 id="term-dialog-title"></h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="关闭术语解释">×</button>
+    </div>
+    <p id="term-dialog-definition"></p>
+  </dialog>
+
+  <dialog class="summary-dialog" id="summary-dialog" aria-labelledby="summary-dialog-title">
+    <div class="dialog-heading">
+      <div>
+        <p class="kicker">Metabolism Summary</p>
+        <h3 id="summary-dialog-title">药物代谢总结卡</h3>
+      </div>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="关闭总结卡">×</button>
+    </div>
+    <div class="summary-content" id="summary-content"></div>
+    <div class="summary-actions">
+      <button class="primary-button" id="summary-copy-button" type="button">复制总结卡</button>
+      <button class="secondary-button" type="button" data-close-dialog>关闭</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <p class="sr-only" id="live-status" aria-live="polite"></p>
+
+  <aside class="export-card" id="export-card" aria-hidden="true">
+    <div class="export-top">
+      <div class="export-brand">
+        <span class="export-brand-mark">SH</span>
+        <span><strong>StudyHack</strong><small>药学学习实验室</small></span>
+      </div>
+      <div class="export-series">
+        <span>Drug Metabolism Atlas</span>
+        <strong id="export-case-code">PATHWAY 01</strong>
+      </div>
+    </div>
+
+    <div class="export-heading">
+      <p>药物代谢知识卡 / Metabolism Note</p>
+      <div class="export-title-row">
+        <div>
+          <h2 id="export-drug-name">奥美拉唑</h2>
+          <span id="export-drug-en">Omeprazole</span>
+        </div>
+        <span class="export-role" id="export-role">CYP2C19 抑制剂</span>
+      </div>
+    </div>
+
+    <div class="export-meta">
+      <div><span>主代谢酶</span><strong id="export-main-enzyme">CYP2C19</strong></div>
+      <div><span>次要代谢酶</span><strong id="export-sub-enzymes">CYP3A4</strong></div>
+      <div><span>图示情景</span><strong id="export-state-label">正常代谢</strong></div>
+    </div>
+
+    <div class="export-diagram-section">
+      <div class="export-section-label"><span>Pathway</span><span>药物 → 酶 → 产物</span></div>
+      <div class="export-diagram" id="export-diagram"></div>
+    </div>
+
+    <div class="export-detail-grid">
+      <div class="export-meaning">
+        <div class="export-section-label"><span>Clinical relevance</span><span>临床意义</span></div>
+        <p id="export-clinical-meaning"></p>
+      </div>
+      <div class="export-example">
+        <div class="export-section-label"><span>Interaction</span><span>经典案例</span></div>
+        <ul id="export-examples"></ul>
+      </div>
+    </div>
+
+    <div class="export-source">
+      <span>数据核验</span>
+      <p>本卡数据参照 DrugBank 数据库与官方药品说明书人工核验，仅展示主要代谢通路，供课堂与文献学习参考，不用于临床决策。</p>
+    </div>
+
+    <div class="export-footer">
+      <span>StudyHack · 药物代谢通路可视化助手</span>
+      <span>Pharm.D Study Companion / Static &amp; Verified</span>
+    </div>
+  </aside>
+
+  <footer class="disclaimer-bar" role="note" aria-label="免责声明">
+    <span class="disclaimer-label">免责声明</span>
+    <p class="disclaimer-text">本工具仅作为药学本科生学习科研辅助工具，输出内容仅供课堂、文献学习参考，不用于临床用药、诊断，不能替代药典、官方药品说明书与临床指南。<span class="scope-disclaimer">本站仅覆盖 32 种示例药物 / 5 种 CYP450 酶与 6 个 II 相酶、转运体、水解酶节点，不构成完整代谢谱系，不可用于临床或真实查询。</span></p>
+    <button class="disclaimer-toggle" type="button" aria-expanded="false">展开</button>
+  </footer>
+  <script src="disclaimer.js" defer></script>
+  <script src="theme-toggle.js" defer></script>
+</body>
+</html>

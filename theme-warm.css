@@ -1,0 +1,560 @@
+/* =========================================================================
+ * theme-warm.css — 温馨纸感主题
+ * 只有在 <html class="warm"> 时才生效；不加载 / 没这个 class 时完全不影响默认样式
+ * 与 styles.css 并列引用，顺序放在 styles.css 之后
+ * ========================================================================= */
+
+html.warm {
+  /* —— 纸与墨 —— */
+  --site-bg:        #F7F3E8;
+  --site-surface:   #FFFDF7;
+  --site-fg:        #2C2A26;
+  --site-muted:     #6E6A5E;
+  --site-border:    #E3DBC6;
+  --site-accent:    #C4783E;          /* 唯一的暖强调色 */
+  --site-on-accent: #FFFDF7;
+  --site-radius:    14px;
+
+  --ink-1:#2C2A26; --ink-2:#4A463D; --ink-3:#807A6B; --ink-4:#A9A392;
+  --ink-soft:#5B5649;
+  --paper-line:#2C2A26;
+  --paper-shadow:rgba(44,42,38,.14);
+  --shadow-card:2.5px 2.5px 0 var(--paper-shadow);
+  --shadow-soft:4px 4px 0 rgba(44,42,38,.10);
+
+  /* —— 五酶：保留区分度，换成纸感色 —— */
+  --c19:#C99C43;  --c19-bg:#FAEDCB;  --c19-line:#C99C43;  --c19-ink:#7B5A18;
+  --c3a4:#7FA3B8; --c3a4-bg:#DCE9F0; --c3a4-line:#7FA3B8; --c3a4-ink:#2F5468;
+  --c2c9:#A085BC; --c2c9-bg:#E9DFF1; --c2c9-line:#A085BC; --c2c9-ink:#503A66;
+  --c2d6:#7FA87F; --c2d6-bg:#DDEBD9; --c2d6-line:#7FA87F; --c2d6-ink:#33532F;
+  --c1a2:#8FA3AE; --c1a2-bg:#DEE5E9; --c1a2-line:#8FA3AE; --c1a2-ink:#33505E;
+
+  --neutral-tone:#A69F8B; --neutral-bg:#F0EBDA; --neutral-ink:#6B6455;
+  --danger:#A4503C; --danger-soft:#F7E3D9;
+  /* 温馨纸感主题：箭头统一使用深赭红，避免与暖色节点/纸底混在一起 */
+  --arrow-color:#BF360C;
+  --arrow-secondary:#8A3B12;
+  --arrow-minor:#7A1F4D;
+  --success:#4E7A4B; --success-soft:#E4EEDF;
+  --paper-deep:#F1EBD9;
+
+  /* 手写感小字：不用联网字体，系统楷体即可 */
+  --font-hand:"Kaiti SC","STKaiti","KaiTi","楷体",var(--font-serif);
+}
+
+html.warm body {
+  background-color:#F7F3E8;
+  background-image:radial-gradient(#DED6C0 1px, transparent 1px);
+  background-size:22px 22px;
+  background-position:0 0;
+  color:var(--ink-1);
+}
+
+html.warm ::selection { background:#F8E3C4; color:#2C2A26; }
+
+html.warm .browse-panel, html.warm .drug-index, html.warm .pathway-module, html.warm .mistake-notebook, html.warm .depth-panel, html.warm .case-import, html.warm .compare-shell, html.warm .result-card, html.warm .metabolism-depth {
+  background:var(--site-surface);
+  border:2px solid var(--paper-line);
+  border-radius:18px 13px 17px 12px;
+  box-shadow:3px 3px 0 var(--paper-shadow);
+}
+
+html.warm .fold {
+  background:var(--site-surface);
+  border:2px solid var(--paper-line);
+  border-radius:16px 12px 15px 11px;
+  box-shadow:3px 3px 0 rgba(44,42,38,.10);
+  overflow:hidden;
+}
+
+html.warm .fold[open] { box-shadow:3px 3px 0 var(--paper-shadow); }
+
+html.warm .landing h1, html.warm .browse-hero h1, html.warm h1, html.warm h2, html.warm h3 {
+  font-family:var(--font-serif);
+  color:var(--ink-1);
+}
+
+html.warm .landing h1 { font-weight:400; letter-spacing:.05em; }
+
+html.warm .landing h1 span { /* 标题第二行：像被马克笔划了一道 */
+  background:linear-gradient(transparent 62%, #F7DCC2 62%, #F7DCC2 92%, transparent 92%);
+  padding:0 .08em;
+}
+
+html.warm .browse-hero h1 span, html.warm h2 span { color:var(--site-accent); }
+
+html.warm .eyebrow {
+  font-family:var(--font-hand);
+  font-size:12.5px; letter-spacing:.14em;
+  color:var(--ink-3);
+}
+
+html.warm .eyebrow-rule {
+  background:repeating-linear-gradient(90deg,var(--ink-4) 0 4px,transparent 4px 8px);
+  height:1px;
+}
+
+html.warm .mode-btn {
+  border:2px solid var(--paper-line);
+  border-radius:16px 12px 15px 11px;
+  box-shadow:3px 3px 0 var(--paper-shadow);
+  background:#FFFDF7;
+  overflow:hidden;
+  transition:transform .16s cubic-bezier(.4,1.4,.6,1), box-shadow .16s ease;
+}
+
+html.warm .mode-btn::before { display:none; }
+
+html.warm .mode-btn:hover {
+  transform:translate(-1px,-3px) rotate(-.25deg);
+  box-shadow:5px 6px 0 var(--paper-shadow);
+  border-color:var(--paper-line);
+}
+
+html.warm .mode-btn:active {
+  transform:translate(1px,1px);
+  box-shadow:1px 1px 0 var(--paper-shadow);
+}
+
+html.warm .mode-btn:nth-child(1) { background:#F8E3CB; --mb:#C4783E; }
+
+html.warm .mode-btn:nth-child(2) { background:#DCEBD8; --mb:#5C8A5A; }
+
+html.warm .mode-btn:nth-child(3) { background:#F6DEE7; --mb:#B26A89; }
+
+html.warm .mode-btn:nth-child(4) { background:#F8ECC0; --mb:#A98A2E; }
+
+html.warm .mode-btn.is-primary {
+  background:#F8E3CB !important;
+  color:var(--ink-1) !important;
+  border:2px solid var(--paper-line) !important;
+  box-shadow:3px 3px 0 var(--paper-shadow) !important;
+}
+
+html.warm .mode-btn.is-primary .mb-icon { background:#fff; color:#C4783E; }
+
+html.warm .mode-btn.is-primary .mb-text small { color:#8A6238; }
+
+html.warm .mode-btn.is-primary .mb-arrow { color:#C4783E; opacity:.8; }
+
+html.warm .mode-btn .mb-icon {
+  width:44px; height:44px; border-radius:13px;
+  border:1.5px solid var(--paper-line);
+  background:#FFFDF7; color:var(--site-accent);
+}
+
+html.warm .mode-btn .mb-text b { font-family:var(--font-serif); font-size:18px; font-weight:400; letter-spacing:.04em; }
+
+html.warm .mode-btn .mb-text small { color:var(--ink-3); font-size:12px; }
+
+html.warm .mode-btn .mb-arrow { color:var(--paper-line); opacity:.55; }
+
+html.warm .mode-btn::after {
+  content:""; position:absolute; left:50%; top:50%;
+  width:16px; height:16px; margin:-8px 0 0 -8px;
+  border:1.5px solid var(--paper-line); border-radius:50%;
+  opacity:0; pointer-events:none;
+}
+
+html.warm .mode-btn:active::after { animation:ringOut .46s ease-out; }
+
+@keyframes ringOut {
+  from{ transform:scale(.4); opacity:.55; }
+  to  { transform:scale(9);  opacity:0; }
+}
+
+html.warm .browse-node-button {
+  border:1.6px solid var(--paper-line);
+  border-radius:12px 9px 13px 8px;
+  box-shadow:2px 2px 0 rgba(44,42,38,.10);
+  font-weight:600;
+  transition:transform .14s ease, box-shadow .14s ease;
+}
+
+html.warm .browse-node-button:hover { transform:translate(-1px,-2px); box-shadow:3px 4px 0 var(--paper-shadow); }
+
+html.warm .browse-node-button:active { transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(44,42,38,.10); }
+
+html.warm .browse-node-button small { color:rgba(44,42,38,.55); }
+
+html.warm .browse-node-button.is-active {
+  box-shadow:inset 0 0 0 2px var(--paper-line), 2px 2px 0 var(--paper-shadow);
+}
+
+html.warm .browse-node-button:not([class*="tone-"]):nth-child(8n+1) { background:#F8E3CB; color:#8A5420; }
+
+html.warm .browse-node-button:not([class*="tone-"]):nth-child(8n+2) { background:#F6DEE7; color:#8E4C6B; }
+
+html.warm .browse-node-button:not([class*="tone-"]):nth-child(8n+3) { background:#DCEBD8; color:#3F6440; }
+
+html.warm .browse-node-button:not([class*="tone-"]):nth-child(8n+4) { background:#F8ECC0; color:#7A6320; }
+
+html.warm .browse-node-button:not([class*="tone-"]):nth-child(8n+5) { background:#DCE7F2; color:#375A78; }
+
+html.warm .browse-node-button:not([class*="tone-"]):nth-child(8n+6) { background:#E9DFF1; color:#5A4278; }
+
+html.warm .browse-node-button:not([class*="tone-"]):nth-child(8n+7) { background:#F0EBDA; color:#6B6455; }
+
+html.warm .browse-node-button:not([class*="tone-"]):nth-child(8n+8) { background:#D9E9E5; color:#2F6159; }
+
+html.warm .browse-node-button.tone-c3a4, html.warm .browse-node-button.tone-c2c9, html.warm .browse-node-button.tone-c19, html.warm .browse-node-button.tone-c2d6, html.warm .browse-node-button.tone-c1a2 { border-color:var(--paper-line); }
+
+html.warm .browse-tab {
+  border:1.6px solid var(--paper-line);
+  border-radius:10px 8px 11px 7px;
+  box-shadow:2px 2px 0 rgba(44,42,38,.10);
+  font-weight:600;
+}
+
+html.warm .browse-tab:nth-child(1) { background:#F8E3CB; color:#8A5420; }
+
+html.warm .browse-tab:nth-child(2) { background:#DCEBD8; color:#3F6440; }
+
+html.warm .browse-tab:nth-child(3) { background:#DCE7F2; color:#375A78; }
+
+html.warm .browse-tab:nth-child(4) { background:#F0EBDA; color:#6B6455; }
+
+html.warm .browse-tab.is-active {
+  background:var(--paper-line); color:#FFFDF7; border-color:var(--paper-line);
+  box-shadow:2px 2px 0 rgba(44,42,38,.18);
+}
+
+html.warm .site-header { background:transparent; border-bottom:1.5px dashed #D9D1BC; }
+
+html.warm .back-link, html.warm .header-nav-link { font-family:var(--font-hand); letter-spacing:.1em; }
+
+html.warm .verified-pill {
+  background:#E4EEDF; border:1.4px solid #4E7A4B; color:#33532F;
+  border-radius:99px;
+}
+
+html.warm .page-ribbon {
+  height:5px; border-radius:99px;
+  background:repeating-linear-gradient(90deg,var(--site-accent) 0 14px,transparent 14px 24px);
+  opacity:.55;
+}
+
+html.warm .crumb { font-family:var(--font-hand); letter-spacing:.08em; color:var(--ink-3); }
+
+html.warm .crumb a { color:var(--ink-3); }
+
+html.warm .browse-table th {
+  background:#F1EBD9; border-bottom:1.5px solid var(--paper-line);
+  font-family:var(--font-hand); letter-spacing:.1em;
+}
+
+html.warm .browse-table td { border-bottom:1px dashed #E3DBC6; }
+
+html.warm .relation-badge { border:1.2px solid currentColor; border-radius:99px; font-weight:600; }
+
+html.warm .relation-badge.is-substrate { background:#F8E3CB; color:#8A5420; border-color:#C4783E; }
+
+html.warm .relation-badge.is-inhibitor { background:#F6DEE7; color:#8E4C6B; border-color:#B26A89; }
+
+html.warm .relation-badge.is-inducer { background:#E9DFF1; color:#5A4278; border-color:#8E76A8; }
+
+html.warm .pathway-teaser {
+  background:#FFFDF7;
+  border:2px solid var(--paper-line);
+  border-radius:16px 12px 15px 11px;
+  box-shadow:3px 3px 0 var(--paper-shadow);
+}
+
+html.warm .pt-arrow {
+  position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:14px; margin:22px 0;
+}
+
+/* 箭头由 SVG 绘制（.pt-big-arrow），旧版伪元素三角样式与 nudge 动画已移除 */
+html.warm .pt-enzyme {
+  color:var(--ink-1);
+  background:var(--site-surface);
+  border-color:var(--paper-line);
+}
+
+html.warm .pt-big-arrow path {
+  stroke:var(--arrow-color,#BF360C);
+  filter:drop-shadow(0 3px 3px rgba(44,42,38,.22));
+}
+
+html.warm .drug-index-card {
+  border:1.6px solid var(--paper-line);
+  border-radius:13px 10px 14px 9px;
+  box-shadow:2px 2px 0 rgba(44,42,38,.10);
+  background:#FFFDF7;
+  position:relative; overflow:hidden;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+
+html.warm .drug-index-card:hover {
+  transform:translate(-1px,-2px) rotate(-.2deg);
+  box-shadow:4px 5px 0 var(--paper-shadow);
+}
+
+html.warm .drug-index-struct {
+  pointer-events:none;
+}
+
+@media (max-width:640px) {
+
+}
+
+html.warm .drug-struct-hero {
+  display:block; width:min(100%,380px); height:auto;
+  margin:6px 0 18px; padding:14px 18px;
+  background:#FFFDF7; border:1.5px solid var(--paper-line);
+  border-radius:13px 10px 14px 9px;
+  box-shadow:2px 2px 0 rgba(44,42,38,.10);
+}
+
+html.warm .disclaimer-bar {
+  background:#F1EBD9;
+  border-top:1.5px solid var(--paper-line);
+  color:var(--ink-3);
+}
+
+html.warm .disclaimer-label { font-family:var(--font-hand); letter-spacing:.14em; color:#8A5420; }
+
+html.warm .fold > summary {
+  transition:background .16s ease;
+}
+
+html.warm .fold > summary:hover { background:rgba(247,220,194,.35); }
+
+html.warm .fold[open] > summary::after {
+  /* 指示符是「展开/收起」文字，不能旋转，只做颜色变化 */
+  background:var(--paper-line);
+  color:#FFFDF7;
+  border-color:var(--paper-line);
+}
+
+html.warm .search-button {
+  border:2px solid var(--paper-line);
+  border-radius:11px 8px 12px 7px;
+  box-shadow:2px 2px 0 var(--paper-shadow);
+  background:#F8E3CB; color:#8A5420; font-weight:600;
+}
+
+html.warm .search-button:active { transform:translate(1px,1px); box-shadow:1px 1px 0 var(--paper-shadow); }
+
+html.warm .input-shell {
+  border:1.6px solid var(--paper-line);
+  border-radius:11px 8px 12px 7px;
+  background:#FFFDF7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+html.warm *, html.warm *::before, html.warm *::after { animation:none !important; transition:none !important; }
+}
+
+html.warm .teaching-banner {
+  background:linear-gradient(180deg,#FAF4E2,#F1E9D4);
+  color:#7A6320; border-bottom:1.5px solid #E3DBC6;
+}
+
+html.warm .hero-deco::before {
+  background:radial-gradient(circle at 50% 50%, rgba(196,120,62,.13), rgba(196,120,62,0) 66%);
+}
+
+html.warm .hero-deco::after {
+  background:radial-gradient(circle at 50% 50%, rgba(178,106,137,.09), rgba(178,106,137,0) 72%);
+}
+
+html.warm .hero-deco svg { color:#B08A4E; }
+
+html.warm .fold-index a {
+  border:1.6px solid var(--paper-line);
+  border-radius:12px 9px 13px 8px;
+  box-shadow:2px 2px 0 rgba(44,42,38,.10);
+  background:#FFFDF7;
+  transition:transform .14s ease, box-shadow .14s ease, background .14s ease;
+}
+
+html.warm .fold-index a:nth-child(1) { background:#F8ECC0; }
+
+html.warm .fold-index a:nth-child(2) { background:#DCEBD8; }
+
+html.warm .fold-index a:nth-child(3) { background:#F6DEE7; }
+
+html.warm .fold-index a:nth-child(4) { background:#DCE7F2; }
+
+html.warm .fold-index a:hover {
+  transform:translate(-1px,-2px);
+  box-shadow:3px 4px 0 var(--paper-shadow);
+  background:#FFFDF7;
+}
+
+html.warm .fold-index b { color:rgba(44,42,38,.45); }
+
+html.warm .pathway-teaser { position:relative; }
+
+html.warm .pathway-teaser::before {
+  content:""; position:absolute; top:-10px; left:50%;
+  transform:translateX(-50%) rotate(-1.4deg);
+  width:98px; height:21px;
+  background:rgba(232,214,160,.72);
+  border-left:1px dashed rgba(140,120,70,.30);
+  border-right:1px dashed rgba(140,120,70,.30);
+  box-shadow:0 1px 3px rgba(44,42,38,.07);
+  z-index:2;
+}
+
+html.warm .drug-index-no {
+  font-family:var(--font-hand);
+  color:rgba(44,42,38,.4);
+}
+
+html.warm .drug-index-name { font-family:var(--font-serif); font-weight:400; letter-spacing:.03em; }
+
+html.warm .stat-strip { border-top:1.5px dashed #D9D1BC; border-bottom:1.5px dashed #D9D1BC; }
+
+html.warm .stat-strip b { color:var(--ink-1); font-family:var(--font-serif); }
+
+html.warm .ns { border:1.2px solid currentColor; }
+
+html.warm .ns.is-substrate { background:#F8E3CB; color:#8A5420; border-color:#D9A97A; }
+
+html.warm .ns.is-inhibitor { background:#F6DEE7; color:#8E4C6B; border-color:#D3A0B6; }
+
+html.warm .ns.is-inducer { background:#E9DFF1; color:#5A4278; border-color:#B9A2CE; }
+
+html.warm .page, html.warm .result-page { background:transparent; }
+
+html.warm .drug-index { padding:26px 26px 34px; }
+
+html.warm .drug-index-head { padding-bottom:4px; }
+
+html.warm .drug-index-card, html.warm .drug-index-card.c2c9, html.warm .drug-index-card.c19, html.warm .drug-index-card.c3a4, html.warm .drug-index-card.c2d6, html.warm .drug-index-card.c1a2 {
+  background:#FFFDF7;
+  border:1.6px solid var(--paper-line);
+  border-left-width:4px;
+  border-radius:12px 9px 13px 8px;
+  box-shadow:2px 2px 0 rgba(44,42,38,.10);
+}
+
+html.warm .drug-index-card.c2c9 { border-left-color:var(--c2c9); background:color-mix(in srgb,var(--c2c9-bg) 30%,#FFFDF7); }
+
+html.warm .drug-index-card.c19 { border-left-color:var(--c19);  background:color-mix(in srgb,var(--c19-bg) 30%,#FFFDF7); }
+
+html.warm .drug-index-card.c3a4 { border-left-color:var(--c3a4); background:color-mix(in srgb,var(--c3a4-bg) 30%,#FFFDF7); }
+
+html.warm .drug-index-card.c2d6 { border-left-color:var(--c2d6); background:color-mix(in srgb,var(--c2d6-bg) 30%,#FFFDF7); }
+
+html.warm .drug-index-card.c1a2 { border-left-color:var(--c1a2); background:color-mix(in srgb,var(--c1a2-bg) 30%,#FFFDF7); }
+
+html.warm .drug-index-card.ugt, html.warm .drug-index-card.nat, html.warm .drug-index-card.tpmt, html.warm .drug-index-card.pgp, html.warm .drug-index-card.oatp, html.warm .drug-index-card.ester { background:#FFFDF7; }
+
+html.warm .drug-index-card .drug-index-name, html.warm .drug-index-card .drug-index-meta { color:var(--ink-1); }
+
+html.warm .drug-index-card .drug-index-meta { color:var(--ink-3); font-size:11px; }
+
+html.warm .drug-index-struct {
+  position:static; display:block;
+  width:100%; height:80px; max-width:none;
+  margin:4px 0 9px; padding:5px 7px; box-sizing:border-box;
+  object-fit:contain; object-position:center;
+  background:#FFFDF7;
+  border:1px solid #E3DBC6; border-radius:9px;
+  opacity:1; filter:none;
+}
+
+@media (max-width:640px) {
+html.warm .drug-index-struct { height:70px; }
+}
+
+html.warm .page-ribbon { height:3px; opacity:.4; background-size:auto; }
+
+html.warm .home-main > .drug-index { padding:30px 26px 36px; }
+
+@media (max-width:760px) {
+html.warm .home-main > .drug-index { padding:22px 16px 28px; }
+}
+
+html.warm .module-relation-alt, html.warm .chain-step, html.warm .browse-drug, html.warm .browse-heterogeneity, html.warm .search-results, html.warm .node-fact, html.warm .depth-panel {
+  background:#FBF6E9 !important;
+  border:1.4px solid var(--site-border) !important;
+  border-radius:11px 8px 12px 7px !important;
+}
+
+html.warm .browse-heterogeneity { background:#F7EFD8 !important; }
+
+html.warm .page-ribbon {
+  width:110px !important;
+  height:3px !important;
+  background:repeating-linear-gradient(90deg,var(--site-accent) 0 9px,transparent 9px 15px) !important;
+  opacity:.5 !important;
+  border-radius:2px;
+}
+
+html.warm .browse-drug {
+  background:#FFFDF7 !important;
+  border:1.4px solid #E8E0CB !important;
+  border-left:3px solid #C99C43 !important;
+  border-radius:11px 8px 12px 7px !important;
+  padding:13px 16px 12px !important;
+  box-shadow:1.5px 1.5px 0 rgba(44,42,38,.05);
+}
+
+html.warm .browse-drug:has(.is-inhibitor) { border-left-color:#B26A89 !important; }
+
+html.warm .browse-drug:has(.is-inducer) { border-left-color:#8E76A8 !important; }
+
+html.warm .browse-drug:has(.is-substrate) { border-left-color:#D9A97A !important; }
+
+html.warm .browse-drug-top strong { font-family:var(--font-serif); font-weight:400; font-size:16px; letter-spacing:.02em; }
+
+html.warm .browse-drug-note { color:var(--ink-2); font-size:13px; }
+
+html.warm .browse-drug-meta { color:var(--ink-4); font-size:10.5px; }
+
+html.warm .browse-drug-role { color:var(--ink-3); font-size:10.5px; }
+
+html.warm .browse-drug-list { gap:9px; }
+
+html.warm .browse-table tbody tr:nth-child(odd) { background:#FBF6E9; }
+
+html.warm .browse-table tbody tr:hover { background:#F7EFD8; }
+
+html.warm .landing h1 > span { display:inline-block; }
+
+html.warm .hero-deco::before, html.warm .hero-deco::after { display:none; }
+
+html.warm .landing h1 > span { display:inline-block; }
+
+/* 免责条在温馨模式下改成页面末尾的一条便签，不再固定悬浮 */
+html.warm .disclaimer-bar{
+  position:static;
+  background:#F1EBD9;
+  color:var(--ink-3);
+  border-top:1.5px solid #2C2A26;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+html.warm .disclaimer-label{
+  color:#8A5420; border-color:rgba(138,84,32,.35);
+}
+html.warm .disclaimer-text,
+html.warm .scope-disclaimer{ color:var(--ink-3); }
+html.warm body{ padding-bottom:0; }
+
+html.warm .drug-index-card:hover .drug-index-struct{ border-color:#2C2A26; }
+
+/* ---------------------------------------------------------------------
+ * 以下为本地补丁（随 2026-12-14 双主题结构与颜色更新保留，原文件未含）：
+ * 1) green-polish.css 的「无 tone 按钮轮转上色」：
+ *      .browse-node-button:not([class*="tone-"]):nth-child(4n+1)  权重 (0,3,0)
+ *    高于上面 html.warm .browse-node-button (0,2,1)，会把纸感墨线边框盖成薄荷色。
+ *    用同前缀的更长选择器把 border-color 压回 paper-line（背景色 8n 轮转已天然胜出）。
+ * 2) 窄屏（≤760px）通路流程改成竖排，箭头改为 56px 的 SVG 大箭头。
+ * ------------------------------------------------------------------- */
+html.warm .browse-node-button:not([class*="tone-"]):nth-child(n){
+  border-color:var(--paper-line);
+}
+html.warm .browse-node-button.is-active:not([class*="tone-"]):nth-child(n){
+  border-color:var(--paper-line);
+}
+@media (max-width:760px){
+  html.warm .pt-arrow{ gap:10px; margin:14px 0 18px; }
+  html.warm .pt-big-arrow{ width:56px; height:56px; }
+}

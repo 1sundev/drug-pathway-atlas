@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script>try{if(localStorage.getItem("site-theme")==="warm")document.documentElement.className+=" warm";}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="底物、抑制剂、诱导剂三种角色一屏分清；收录 32 种高频教学药物的代谢通路，覆盖 CYP2C9、CYP2C19、CYP3A4、CYP2D6、CYP1A2 五大代谢酶与 II相酶、转运体节点，数据对照 DrugBank、FDA 指南与官方说明书人工核验。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyHack · 药物代谢通路可视化助手">
+  <meta property="og:title" content="药物代谢通路可视化助手｜32 种药 · 11 节点 · 代谢纵深与病例导入">
+  <meta property="og:description" content="底物、抑制剂、诱导剂三种角色一屏分清；收录 32 种高频教学药物的代谢通路，覆盖五大代谢酶与 II相酶、转运体节点。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="药物代谢通路可视化助手｜32 种药 · 11 节点 · 代谢纵深与病例导入">
+  <meta name="twitter:description" content="底物、抑制剂、诱导剂三种角色一屏分清；收录 32 种高频教学药物的代谢通路，数据对照 DrugBank 与官方说明书人工核验。">
+  <meta name="theme-color" content="#f5faf7">
+  <title>药物代谢通路可视化助手｜32 种药 · 11 节点 · 代谢纵深与病例导入</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2324312b'/%3E%3Ccircle cx='26' cy='32' r='12' fill='none' stroke='%23e5ddc6' stroke-width='3.6'/%3E%3Ccircle cx='26' cy='32' r='3.4' fill='%23d8c07d'/%3E%3Cpath d='M41 32h14M49.5 25.5 56 32l-6.5 6.5' fill='none' stroke='%23d8c07d' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="green-polish.css">
+  <link rel="stylesheet" href="theme-warm.css">
+  <script src="data.js" defer></script>
+  <script src="relations.js" defer></script>
+  <script src="home.js" defer></script>
+  <script src="teach.js" defer></script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body class="home-page">
+  <div class="teaching-banner" role="note">教学演示工具，仅用于课程学习与自测，不用于临床决策。</div>
+  <div class="page" id="top">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="StudyHack 药物代谢通路可视化助手首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="presentation">
+            <path d="M32 10 51 21v22L32 54 13 43V21Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="32" cy="23" r="4" fill="var(--c19)"/>
+            <circle cx="22" cy="41" r="4" fill="var(--c3a4)"/>
+            <circle cx="42" cy="41" r="4" fill="var(--c2c9)"/>
+            <path d="M32 27v6M29.4 36l-4.2 2.4M34.6 36l4.2 2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>StudyHack</strong>
+          <small>药学学习实验室</small>
+        </span>
+      </a>
+      <div class="header-meta">
+        <a class="header-nav-link" href="enzyme.html">按酶名</a>
+        <a class="header-nav-link" href="class.html">按药物类别</a>
+        <a class="header-nav-link" href="role.html">按角色</a>
+        <a class="header-nav-link" href="compare.html">按酶对比</a>
+        <a class="header-nav-link" href="#metabolism-depth">代谢纵深</a>
+        <a class="header-nav-link" href="#case-import">病例导入</a>
+        <a class="header-nav-link" href="#mistake-notebook">错题本<span id="notebook-header-count"></span></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">温馨模式</span></button>
+        <button class="refresh-button classroom-toggle" type="button" data-classroom-toggle aria-pressed="false" title="课堂模式：大字号、隐藏次要信息，适合投屏讲课"><span>课堂模式</span></button>
+        <button class="refresh-button" id="refresh-button" type="button" aria-label="刷新当前界面" title="刷新当前界面">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M16.2 8A6.4 6.4 0 1 0 16 13M16.2 8V3.8M16.2 8H12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>刷新</span>
+        </button>
+        <span class="header-edition">Drug Metabolism Atlas</span>
+        <span class="verified-pill"><span class="verified-dot"></span>人工核验数据</span>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <section class="landing" aria-labelledby="page-title">
+        <div class="hero-deco" aria-hidden="true">
+          <svg class="deco-molecule" viewBox="0 0 220 200" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+            <polygon points="110,52 140,70 140,106 110,124 80,106 80,70"/>
+            <path d="M110,60 L134,73.5 M134,102.5 L110,116 M86,102.5 L86,73.5"/>
+            <path d="M140,70 L172,52"/><circle cx="177" cy="49.2" r="3.4"/>
+            <path d="M110,124 L110,156"/><circle cx="110" cy="161" r="3.4"/>
+            <path d="M80,70 L48,52"/><circle cx="43" cy="49.2" r="3.4"/>
+          </svg>
+          <svg class="deco-fragment" viewBox="0 0 140 90" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+            <path d="M6,66 L34,50 L62,66 L62,34"/><circle cx="70" cy="29" r="3"/>
+            <path d="M62,66 L90,50 L118,66"/><circle cx="126" cy="70.5" r="3"/>
+          </svg>
+          <svg class="deco-leaf" viewBox="0 0 260 210" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+            <path d="M8,202 C58,166 92,122 152,96"/>
+            <path d="M62,152 C50,124 60,96 84,84 C88,112 78,136 62,152 Z"/>
+            <path d="M62,152 C66,130 72,108 84,84" stroke-width=".75" opacity=".85"/>
+            <path d="M104,118 C100,90 118,66 146,58 C142,88 126,108 104,118 Z"/>
+            <path d="M104,118 C114,98 128,76 146,58" stroke-width=".75" opacity=".85"/>
+            <path d="M152,96 C160,68 184,54 212,52 C204,80 182,94 152,96 Z"/>
+            <path d="M152,96 C170,82 190,64 212,52" stroke-width=".75" opacity=".85"/>
+          </svg>
+          <svg class="deco-dots" viewBox="0 0 1180 470" fill="currentColor">
+            <circle cx="214" cy="86" r="2.1" opacity=".5"/><circle cx="268" cy="140" r="1.5" opacity=".38"/>
+            <circle cx="168" cy="204" r="1.8" opacity=".42"/><circle cx="330" cy="64" r="1.4" opacity=".3"/>
+            <circle cx="948" cy="118" r="2.2" opacity=".45"/><circle cx="1012" cy="196" r="1.6" opacity=".34"/>
+            <circle cx="884" cy="248" r="1.7" opacity=".3"/><circle cx="1064" cy="92" r="1.4" opacity=".28"/>
+            <circle cx="742" cy="58" r="1.6" opacity=".26"/><circle cx="410" cy="300" r="1.5" opacity=".24"/>
+          </svg>
+        </div>
+        <p class="eyebrow"><span class="eyebrow-rule"></span>Pharmacology / 代谢专题 01<span class="eyebrow-rule"></span></p>
+        <h1 id="page-title">药物代谢通路<br><span>可视化助手</span></h1>
+        <p class="landing-lede">把「药物—酶—产物」的关系，变成一张可推演、可自测的代谢通路图。</p>
+
+        <form class="search-form landing-search" id="search-form" action="result.html" method="get" novalidate>
+          <label for="drug-search">输入药物名称 / Drug name</label>
+          <div class="search-row">
+            <div class="input-shell">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                <path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <input id="drug-search" name="drug" type="text" autocomplete="off" spellcheck="false" placeholder="如：华法林 / 安定" aria-describedby="search-hint search-error search-results">
+            </div>
+            <button class="search-button" type="submit">
+              查询
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <p class="search-hint" id="search-hint">支持中文、英文与常用别名，如：华法林、苄丙酮香豆素、安定</p>
+          <p class="search-error" id="search-error" role="alert" hidden>暂未收录该药物</p>
+          <div class="search-results" id="search-results" role="region" aria-label="匹配的药物" hidden>
+            <p class="search-results-title" id="search-results-title"></p>
+            <div class="search-results-list" id="search-results-list"></div>
+          </div>
+        </form>
+
+        <section class="search-mode-section" aria-labelledby="search-mode-title">
+          <div class="search-mode-head">
+            <p class="eyebrow" id="search-mode-title"><span class="eyebrow-rule"></span>Explore / 检索方式<span class="eyebrow-rule"></span></p>
+          </div>
+
+          <div class="search-mode" role="group" aria-label="检索方式">
+            <div class="search-mode-buttons">
+              <a class="mode-btn is-primary" href="drugs.html">
+                <span class="mb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.6" y="8.2" width="18.8" height="7.6" rx="3.8"/><path d="M12 8.2v7.6"/></svg></span>
+                <span class="mb-text"><b>全部药物</b><small>32 种药 · 一屏总览</small></span>
+                <span class="mb-arrow">→</span>
+              </a>
+              <a class="mode-btn" href="enzyme.html">
+                <span class="mb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.8 20.2 7.4v9.2L12 21.2 3.8 16.6V7.4Z"/><circle cx="12" cy="12" r="1.9"/></svg></span>
+                <span class="mb-text"><b>按酶</b><small>5 大 CYP + 转运体</small></span>
+                <span class="mb-arrow">→</span>
+              </a>
+              <a class="mode-btn" href="class.html">
+                <span class="mb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.2" y="3.2" width="7.4" height="7.4" rx="1.8"/><rect x="13.4" y="3.2" width="7.4" height="7.4" rx="1.8"/><rect x="3.2" y="13.4" width="7.4" height="7.4" rx="1.8"/><rect x="13.4" y="13.4" width="7.4" height="7.4" rx="1.8"/></svg></span>
+                <span class="mb-text"><b>按药物类别</b><small>他汀 / 唑类 / 苷类</small></span>
+                <span class="mb-arrow">→</span>
+              </a>
+              <a class="mode-btn" href="role.html">
+                <span class="mb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.6 11.4V5.4A1.8 1.8 0 0 1 5.4 3.6h6l9 9-7.8 7.8-9-9Z"/><circle cx="8.2" cy="8.2" r="1.3"/></svg></span>
+                <span class="mb-text"><b>按角色</b><small>底物 / 抑制剂 / 诱导剂</small></span>
+                <span class="mb-arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+        </section>
+
+        <a class="pathway-teaser" href="result.html?drug=华法林">
+          <div class="pt-head"><span>通路示意 · 华法林</span><span>查看完整通路 →</span></div>
+          <div class="pt-flow">
+            <div class="pt-node pt-drug"><b>华法林</b><small>S-体为主</small></div>
+            <div class="pt-arrow">
+              <span class="pt-enzyme">CYP2C9</span>
+              <svg class="pt-big-arrow" width="84" height="84" viewBox="0 0 48 48" role="img" aria-label="CYP2C9 向下催化代谢箭头">
+                <path d="M24 4v30M10 22l14 18 14-18" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="pt-col">
+              <div class="pt-node tone-c2c9"><b>4′-羟基华法林</b><small>主要代谢产物 · 无活性</small></div>
+              <div class="pt-node tone-c1a2"><b>其他羟基化物</b><small>经 CYP1A2 / CYP3A4</small></div>
+            </div>
+          </div>
+        </a>
+
+        <nav class="fold-index" aria-label="深入了解">
+          <a href="#fold-why"><b>01</b><span>为什么是这 32 种药</span></a>
+          <a href="#fold-depth"><b>02</b><span>不止 CYP：转化、运输与活化</span></a>
+          <a href="#fold-case"><b>03</b><span>病例导入</span></a>
+          <a href="#mistake-notebook"><b>04</b><span>错题本</span></a>
+        </nav>
+
+        <details class="fold" id="fold-why">
+          <summary>
+            <span class="fold-kicker">01 / 选药逻辑</span>
+            <span class="fold-title">为什么是这 32 种药</span>
+            <span class="fold-desc">覆盖经典模型药、探针药与高风险组合，不是凑数</span>
+          </summary>
+          <div class="fold-body">
+        <section class="selection-logic" aria-labelledby="selection-logic-title">
+          <div class="selection-logic-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span>Selection Logic / 选药逻辑<span class="eyebrow-rule"></span></p>
+              <h2 id="selection-logic-title">不是凑数，是覆盖经典模型</h2>
+            </div>
+            <p>先保证机制覆盖，再保证教学价值；不以临床用药排名替代酶学教学价值。</p>
+          </div>
+          <ol class="selection-rule-list">
+            <li>
+              <span>01</span>
+              <div><strong>覆盖 I相、II相与转运体节点</strong><p>CYP 五大酶之外，UGT1A1、NAT2、TPMT/NUDT15、P-gp、OATP1B1 均有代表药。</p></div>
+            </li>
+            <li>
+              <span>02</span>
+              <div><strong>覆盖四类药物角色</strong><p>底物、抑制剂、诱导剂、前药全部入场。</p></div>
+            </li>
+            <li>
+              <span>03</span>
+              <div><strong>优先教材必讲、机制清晰的经典药</strong><p>让每一条通路都能讲清“药物—酶—产物”。</p></div>
+            </li>
+          </ol>
+          <div class="selection-model-note">
+            <strong>教学模型优先</strong>
+            <p id="selection-model-note">辛伐他汀、地西泮、茶碱、可待因、酮康唑临床已非首选或已限用，但作为酶学教学模型更典型、机制更干净。</p>
+          </div>
+        </section>
+
+        <section class="clinical-positioning" aria-labelledby="clinical-positioning-title">
+          <div class="clinical-positioning-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span>Teaching Position / 教学定位<span class="eyebrow-rule"></span></p>
+              <h2 id="clinical-positioning-title">为什么是这 <span data-drug-total>13</span> 种药</h2>
+            </div>
+          </div>
+          <div class="teaching-banner" role="note">药学专业都会讲，而且是重点。这 <span data-drug-total>13</span> 个药覆盖《药理学》《临床药物治疗学》里“酶—药相互作用”的经典模型，没有一个是为了凑数选出来的。</div>
+
+          <div class="clinical-tier-grid" id="clinical-tier-grid"></div>
+
+          <div class="audience-panel" aria-labelledby="audience-title">
+            <div class="audience-heading">
+              <p class="kicker">Audience / 适用人群</p>
+              <h3 id="audience-title">谁适合使用</h3>
+            </div>
+            <div class="audience-grid">
+              <div><span>主要</span><p>药学、临床医学本科生<span>药理学、临床药物治疗学、临床药学课程</span></p></div>
+              <div><span>次要</span><p>执业药师、执业医师考试复习者</p></div>
+              <div><span>延伸</span><p>临床药师入门、规培生</p></div>
+              <div class="audience-excluded"><span>明确不适用</span><p>患者自我用药、任何临床决策</p></div>
+            </div>
+          </div>
+        </section>
+          </div>
+        </details>
+
+        <details class="fold" id="fold-depth">
+          <summary>
+            <span class="fold-kicker">02 / 代谢纵深</span>
+            <span class="fold-title">不止 CYP：转化、运输与活化</span>
+            <span class="fold-desc">II 相 / 转运体 / 前药活化三层观察</span>
+          </summary>
+          <div class="fold-body">
+        <section class="metabolism-depth" id="metabolism-depth" aria-labelledby="depth-title">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Metabolism Depth / 代谢纵深<span class="eyebrow-rule"></span></p>
+          <h2 id="depth-title">不止 CYP：转化、运输与活化</h2>
+          <p class="depth-intro">用现有药物补上三个观察层。II 相不一定在 I 相之后，也不一定让药物失活；转运体改变位置，不改变分子结构。</p>
+          <nav class="depth-selector" aria-label="选择代谢纵深学习层">
+            <button type="button" id="depth-button-phase2" aria-controls="depth-phase2" aria-pressed="true" data-depth-layer="phase2">II 相代谢</button>
+            <button type="button" id="depth-button-transport" aria-controls="depth-transport" aria-pressed="false" data-depth-layer="transport">转运体</button>
+            <button type="button" id="depth-button-activation" aria-controls="depth-activation" aria-pressed="false" data-depth-layer="activation">前药活化</button>
+          </nav>
+          <section class="depth-panel" id="depth-phase2" aria-labelledby="depth-button-phase2">
+            <div class="depth-concepts">
+              <p><strong>UGT · 葡萄糖醛酸化</strong><span>可直接作用于原药，也可作用于 I 相代谢物。</span></p>
+              <p><strong>NAT2 · 乙酰化</strong><span>快、慢乙酰化表型影响药物处置；本轮只讲反应类型。</span></p>
+              <p><strong>TPMT · 硫嘌呤甲基化</strong><span>与硫嘌呤代谢及毒性相关；本站另有硫唑嘌呤案例，可按药名检索。</span></p>
+            </div>
+            <div class="depth-card-list" data-depth-cards="phase2"></div>
+          </section>
+          <section class="depth-panel" id="depth-transport" aria-labelledby="depth-button-transport" hidden>
+            <p class="depth-boundary">P-糖蛋白（ABCB1）负责外排；OATP1B1（SLCO1B1）负责肝摄取。运输方向和代谢快慢是两件事，不能共用一条因果链。</p>
+            <div class="depth-card-list" data-depth-cards="transport"></div>
+          </section>
+          <section class="depth-panel" id="depth-activation" aria-labelledby="depth-button-activation" hidden>
+            <p class="depth-boundary">“单步 / 双步”数的是生成目标活性产物的化学转化次数，不是参与的酶种数，也不是药物的全部消除步骤。</p>
+            <div class="depth-card-list" data-depth-cards="activation"></div>
+          </section>
+          <details class="depth-sources">
+            <summary>依据与教学边界</summary>
+            <p>仅扩展现有案例的观察层，未为全部 32 药补齐完整 ADME 图；NAT2、TPMT 在这里只作概念介绍，完整案例见药物详情页。本区不提供剂量或用药决策。</p>
+            <ul>
+              <li>UGT / 可待因：NCBI Medical Genetics Summaries，Codeine Therapy and CYP2D6 Genotype；Smith，Opioid Metabolism，Mayo Clin Proc，2009。</li>
+              <li>地西泮下游结合：Court 等，S-oxazepam is glucuronidated by UGT2B15，2002，PMID 12386133。</li>
+              <li>NAT2 / TPMT：Babalola 等，The expanding role of gene-based prescribing for phase II drug metabolizing enzymes，2023。</li>
+              <li>OATP1B1：CPIC statin-associated musculoskeletal symptoms guideline，2022。</li>
+              <li>利福平时程：Asaumi 等，利福平诱导与摄取转运抑制的 PBPK 模型研究，2022，PMCID PMC9286720。</li>
+              <li>氯吡格雷：PharmGKB summary: clopidogrel pathway，2011，PMCID PMC3086847。</li>
+            </ul>
+          </details>
+          <noscript><p>请启用浏览器 JavaScript 查看教学链条；本区所有数据均在本地，无需联网。</p></noscript>
+        </section>
+          </div>
+        </details>
+
+        <details class="fold" id="fold-case">
+          <summary>
+            <span class="fold-kicker">03 / 练习</span>
+            <span class="fold-title">病例导入：先读病例，再判断风险</span>
+            <span class="fold-desc">三个改编情景 · 答错自动进错题本</span>
+          </summary>
+          <div class="fold-body">
+        <section class="case-import" id="case-import" aria-labelledby="case-import-title">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Clinical Cases / 病例导入<span class="eyebrow-rule"></span></p>
+          <h2 id="case-import-title">先读病例，再判断风险</h2>
+          <p class="case-import-intro">三个改编自本站教学案例的用药情景。先选「最主要的风险」，提交后看机制推演；答错自动进入下方错题本，答对自动移出。仅作教学推演，不用于临床决策。</p>
+          <div class="case-grid" id="case-grid"></div>
+          <noscript><p>请启用浏览器 JavaScript 阅读病例并作答；本区所有数据均在本地，无需联网。</p></noscript>
+        </section>
+          </div>
+        </details>
+
+        <section class="mistake-notebook" id="mistake-notebook" aria-labelledby="mistake-notebook-title">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Mistake Notebook / 错题本<span class="eyebrow-rule"></span></p>
+          <div class="notebook-head">
+            <h2 id="mistake-notebook-title">错题本<span class="notebook-count" id="notebook-count">0</span></h2>
+            <button type="button" class="notebook-clear" id="notebook-clear" hidden>清空错题</button>
+          </div>
+          <p class="notebook-note" id="notebook-note">错题只保存在本机浏览器（localStorage），不上传、不联网。详情页自测与病例导入答错会自动收进来；回到对应题目答对后自动移出。</p>
+          <div class="notebook-list" id="notebook-list"></div>
+          <p class="notebook-empty" id="notebook-empty">还没有错题。去任意药物详情页做「三题自测」，或在上方病例区判断风险，答错的题会自动收进来。</p>
+        </section>
+
+<p class="compare-entry"><a href="compare.html">易混淆？查看「按酶对比」<span aria-hidden="true">→</span></a></p>
+
+        <div class="principle-note landing-principle">
+          <span class="principle-label">产品原则</span>
+          <p>本工具不追求数量堆砌，只把每个收录药物的代谢通路画准确、画清楚，每个数据均对照 DrugBank 与官方说明书人工核验。</p>
+        </div>
+
+        <p class="landing-meta"><span>Static knowledge base</span><i aria-hidden="true"></i><span>仅收录 <span data-drug-total>13</span> 个教学案例</span><i aria-hidden="true"></i><span>无实时生成、无大模型调用</span></p>
+      </section>
+    </main>
+  </div>
+
+  <p class="sr-only" id="live-status" aria-live="polite"></p>
+
+  <footer class="disclaimer-bar" role="note" aria-label="免责声明">
+    <span class="disclaimer-label">免责声明</span>
+    <p class="disclaimer-text">本工具仅作为药学本科生学习科研辅助工具，输出内容仅供课堂、文献学习参考，不用于临床用药、诊断，不能替代药典、官方药品说明书与临床指南。<span class="scope-disclaimer">本站仅覆盖 32 种示例药物 / 5 种 CYP450 酶与 6 个 II 相酶、转运体、水解酶节点，不构成完整代谢谱系，不可用于临床或真实查询。</span></p>
+    <button class="disclaimer-toggle" type="button" aria-expanded="false">展开</button>
+  </footer>
+  <script src="disclaimer.js" defer></script>
+  <script src="theme-toggle.js" defer></script>
+</body>
+</html>

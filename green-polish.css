@@ -1,0 +1,231 @@
+/* =========================================================================
+ * green-polish.css — 简约（薄荷绿）模式的收尾修补
+ * 只修「看得见的问题」，不改布局。追加到 styles.css 末尾，或在 styles.css 之后单独引用
+ * ========================================================================= */
+
+/* ---------------------------------------------------------------------
+ * 1) 分类按钮的根因修复
+ *    症状：按药物类别 / 按角色页的 15 个、6 个按钮完全没有底色也没有边框，
+ *          看起来像一行纯文字，用户不知道能点。
+ *    原因：.browse-node-button 的背景和边框写成
+ *          color-mix(in srgb, var(--tone-bg) 55%, var(--site-surface))
+ *          而 --tone-bg / --tone-line / --tone-ink 只有 .tone-c3a4 这类类名才定义。
+ *          类别页和角色页的按钮没有 tone-* 类 → var() 取不到值 →
+ *          整条声明在计算值阶段失效 → background 和 border 一起被丢弃。
+ *    修法：给这三个变量补默认值（一行解决），再按序号轮转上色。
+ * ------------------------------------------------------------------- */
+.browse-node-button{
+  --tone-bg: var(--neutral-bg);
+  --tone-line: var(--site-border);
+  --tone-ink: var(--site-fg);
+  transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease, background .14s ease;
+}
+.browse-node-button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(29,49,41,.07);
+}
+.browse-node-button.is-active{
+  box-shadow:inset 0 0 0 1px var(--tone-line), 0 4px 12px rgba(29,49,41,.06);
+}
+
+/* 薄荷底上的四色轮转：只给没有 enzyme tone 的按钮（类别页、角色页） */
+.browse-node-button:not([class*="tone-"]):nth-child(4n+1){
+  background:#EAF4EE; border-color:#C3DACB; color:#2C5543;
+}
+.browse-node-button:not([class*="tone-"]):nth-child(4n+2){
+  background:#E8EFF6; border-color:#C6D5E5; color:#2E4A63;
+}
+.browse-node-button:not([class*="tone-"]):nth-child(4n+3){
+  background:#EFEAF6; border-color:#D6CBE7; color:#48396A;
+}
+.browse-node-button:not([class*="tone-"]):nth-child(4n+4){
+  background:#FAF2E0; border-color:#E4D5B4; color:#6A5220;
+}
+.browse-node-button:not([class*="tone-"]) small{
+  color:currentColor; opacity:.55;
+}
+
+/* ---------------------------------------------------------------------
+ * 2) 按酶页顶部四个分类 tab：上色，让「可以按」这件事有视觉提示
+ * ------------------------------------------------------------------- */
+.browse-tab{
+  border-width:1px;
+  transition:background .16s ease, color .16s ease, border-color .16s ease, transform .14s ease;
+}
+.browse-tab:nth-child(1){ background:#E7F2EC; border-color:#C3DACB; color:#2C5543; }
+.browse-tab:nth-child(2){ background:#E9F0F7; border-color:#C6D5E5; color:#2E4A63; }
+.browse-tab:nth-child(3){ background:#F0EBF7; border-color:#D6CBE7; color:#48396A; }
+.browse-tab:nth-child(4){ background:#FAF2E0; border-color:#E4D5B4; color:#6A5220; }
+.browse-tab:hover{ transform:translateY(-1px); }
+.browse-tab.is-active{
+  background:var(--site-fg); color:var(--site-on-accent);
+  border-color:var(--site-fg);
+}
+
+/* ---------------------------------------------------------------------
+ * 3) 首页四张入口卡统一成同一套语言：每张都用自己的那一色
+ *    浅底渐变（同色 8%）+ 同色 40% 描边 + 3px 同色左竖条，四张浓度一致，
+ *    不再只有第一张有颜色。悬停时描边变成本色并加深。
+ * ------------------------------------------------------------------- */
+html:not(.warm) .mode-btn,
+html:not(.warm) .mode-btn.is-primary{
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--mb) 8%, #fff),
+    #fff 64%);
+  border:1px solid color-mix(in srgb, var(--mb) 40%, var(--site-border));
+  color:var(--site-fg);
+  box-shadow:0 1px 2px rgba(29,49,41,.04);
+}
+html:not(.warm) .mode-btn::before,
+html:not(.warm) .mode-btn.is-primary::before{
+  display:block;
+  background:var(--mb);
+  opacity:.8;
+}
+html:not(.warm) .mode-btn .mb-text b,
+html:not(.warm) .mode-btn.is-primary .mb-text b{ color:var(--site-fg); }
+html:not(.warm) .mode-btn .mb-text small,
+html:not(.warm) .mode-btn.is-primary .mb-text small{ color:var(--site-muted); }
+html:not(.warm) .mode-btn .mb-arrow,
+html:not(.warm) .mode-btn.is-primary .mb-arrow{ color:var(--mb); opacity:.6; }
+html:not(.warm) .mode-btn:hover,
+html:not(.warm) .mode-btn.is-primary:hover{
+  border-color:var(--mb);
+  box-shadow:0 12px 26px rgba(29,49,41,.08);
+}
+html:not(.warm) .mode-btn::after,
+html:not(.warm) .mode-btn.is-primary::after{
+  border-color:color-mix(in srgb, var(--mb) 45%, transparent);
+}
+
+/* ---------------------------------------------------------------------
+ * 4) 结构式缩略图：不要灰度、不要压太小
+ *    线上版本是 height:96px + opacity:.95，但底色被 grayscale 洗掉了颜色，
+ *    这里改成「白纸底托 + 略大 + 保留彩色杂原子」
+ * ------------------------------------------------------------------- */
+.drug-index-struct{
+  display:block;
+  width:100%;
+  height:88px;
+  margin:4px 0 10px;
+  padding:6px 8px;
+  object-fit:contain;
+  object-position:center;
+  box-sizing:border-box;
+  background:#FFFDF7;
+  border:1px solid var(--site-border);
+  border-radius:9px;
+  opacity:1;
+}
+.drug-index-card:hover .drug-index-struct{ opacity:1; border-color:var(--site-accent); }
+@media (max-width:760px){
+  .drug-index-struct{ height:74px; padding:4px 6px; }
+}
+
+/* ---------------------------------------------------------------------
+ * 5) 面包屑下面那条通栏色带：从「两根粗线」改成一小段手绘虚线
+ * ------------------------------------------------------------------- */
+.page-ribbon{
+  width:110px;
+  height:3px;
+  border-radius:2px;
+  background:repeating-linear-gradient(90deg,
+    var(--site-accent) 0 9px, transparent 9px 15px);
+  opacity:.55;
+}
+.page-ribbon[data-tone="c2c9"],
+.page-ribbon[data-tone="c3a4"],
+.page-ribbon[data-tone="c19"],
+.page-ribbon[data-tone="c2d6"],
+.page-ribbon[data-tone="c1a2"]{
+  background:repeating-linear-gradient(90deg,
+    currentColor 0 9px, transparent 9px 15px);
+}
+
+/* ---------------------------------------------------------------------
+ * 6) 主题切换按钮（两种模式共用基础样式）
+ * ------------------------------------------------------------------- */
+.theme-toggle{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:6px 13px;
+  border:1px solid var(--site-border);
+  border-radius:999px;
+  background:var(--site-surface);
+  color:var(--site-muted);
+  font-size:12px; font-weight:500; letter-spacing:.03em;
+  cursor:pointer;
+  transition:background .16s ease, border-color .16s ease, color .16s ease;
+}
+.theme-toggle:hover{ border-color:var(--site-accent); color:var(--site-fg); }
+.theme-toggle .tt-dot{
+  width:10px; height:10px; border-radius:50%;
+  background:#CFE3D7; border:1px solid #9CBCA9;
+  transition:background .2s ease, border-color .2s ease;
+}
+.theme-toggle[aria-pressed="true"] .tt-dot{
+  background:#F1D3A8; border-color:#D9A97A;
+}
+@media (max-width:760px){
+  .theme-toggle .tt-label{ display:none; }
+  .theme-toggle{ padding:7px 9px; }
+}
+/* 面包屑色带的宽度被 .home-main/.browse-main > .page-ribbon 抢了，这里提高一级 */
+.home-main > .page-ribbon,
+.browse-main > .page-ribbon{
+  width:110px;
+  height:3px;
+  margin-bottom:22px;
+}
+
+/* 头部加了切换按钮后，1360~1500 宽度下「人工核验数据」会被挤到第二行 */
+@media (max-width:1460px){
+  .header-edition{ display:none; }
+}
+
+/* 首页两团柔光会被 .hero-deco 的 overflow:hidden 裁出直角硬边，
+   干脆去掉：线上截图里标题外围那个浅色矩形就是它 */
+.hero-deco::before,
+.hero-deco::after{ display:none; }
+
+/* ---------------------------------------------------------------------
+ * 7) 四个入口图标统一为「实心色块 + 白色图标」
+ *    之前只有「全部药物」是实心深绿块，另外三个是浅色块，放在一起像两个设计。
+ *    这里把四个都做成实心：颜色各用自己那一支的深色，白描边图标。
+ * ------------------------------------------------------------------- */
+html:not(.warm) .mode-btn .mb-icon{
+  background:var(--mb);
+  color:#FFFDF7;
+  border-color:transparent;
+  box-shadow:0 2px 6px rgba(29,49,41,.14);
+}
+html:not(.warm) .mode-btn.is-primary .mb-icon{
+  background:var(--site-accent);
+  color:#F2FBF7;
+}
+html:not(.warm) .mode-btn:nth-child(2) .mb-icon{ background:var(--c3a4-ink); color:#F4F8FA; }
+html:not(.warm) .mode-btn:nth-child(3) .mb-icon{ background:var(--c2c9-ink); color:#F8F5FA; }
+html:not(.warm) .mode-btn:nth-child(4) .mb-icon{ background:var(--c19-ink);  color:#FBF6EA; }
+
+/* ---------------------------------------------------------------------
+ * 8) 详情页那张大结构式收一收：440px 宽会把左栏撑满、把文字挤下去
+ * ------------------------------------------------------------------- */
+.drug-struct-hero{
+  width:100%;
+  max-width:300px;
+  height:auto;
+  margin:2px 0 18px;
+  padding:12px 14px;
+  box-sizing:border-box;
+  background:#FFFDF7;
+  border:1px solid var(--site-border);
+  border-radius:12px;
+}
+@media (max-width:760px){
+  .drug-struct-hero{ max-width:100%; }
+}
+
+/* 9) 详情页头部长、外加切换按钮后会折行，窄屏只留图标 */
+@media (max-width:1460px){
+  .theme-toggle .tt-label{ display:none; }
+  .theme-toggle{ padding:7px 10px; }
+}

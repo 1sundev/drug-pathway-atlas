@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script>try{if(localStorage.getItem("site-theme")==="warm")document.documentElement.className+=" warm";}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="一屏总览 32 种教学药物的主代谢酶与角色标签，点卡片直达该药的代谢通路详情。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyHack · 药物代谢通路可视化助手">
+  <meta property="og:title" content="全部 32 种药｜药物代谢通路可视化助手">
+  <meta property="og:description" content="32 种高频教学药物一屏总览：主代谢酶与角色标签，点卡片进入代谢通路详情。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="全部 32 种药｜药物代谢通路可视化助手">
+  <meta name="twitter:description" content="32 种高频教学药物一屏总览：主代谢酶与角色标签，点卡片进入代谢通路详情。">
+  <meta name="theme-color" content="#f5faf7">
+  <title>全部 32 种药｜药物代谢通路可视化助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2324312b'/%3E%3Ccircle cx='26' cy='32' r='12' fill='none' stroke='%23e5ddc6' stroke-width='3.6'/%3E%3Ccircle cx='26' cy='32' r='3.4' fill='%23d8c07d'/%3E%3Cpath d='M41 32h14M49.5 25.5 56 32l-6.5 6.5' fill='none' stroke='%23d8c07d' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="green-polish.css">
+  <link rel="stylesheet" href="theme-warm.css">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body class="browse-page">
+  <div class="teaching-banner" role="note">教学演示工具，仅用于课程学习与自测，不用于临床决策。</div>
+  <div class="page" id="top">
+    <header class="site-header result-header">
+      <a class="back-link" href="index.html">← 返回首页</a>
+      <span class="result-product">全部药物 / All Drugs</span>
+      <div class="header-meta">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">温馨模式</span></button>
+      </div>
+    </header>
+
+    <nav class="crumb" aria-label="面包屑">
+      <a href="index.html">首页</a><i>/</i><span>全部药物</span>
+    </nav>
+
+    <main class="home-main">
+      <div class="page-ribbon"></div>
+      <div class="drug-index">
+        <div class="drug-index-head">
+          <h2><span data-drug-total>32</span> 种药，一屏总览</h2>
+        </div>
+        <div class="stat-strip">
+          <span><b>32</b>种药</span>
+          <span><b>11</b>个处置节点</span>
+          <span><b>76</b>条药物—酶关系</span>
+        </div>
+        <div class="diagram-legend drug-index-legend" id="drug-index-legend"></div>
+        <div class="drug-index-grid" id="all-drugs-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="source-footer" role="contentinfo">
+    <p>数据来源：DrugBank / FDA 指南 / CPIC 指南 / 国家药监局说明书 · v1.1 · 更新于 2026-12</p>
+  </footer>
+
+  <footer class="disclaimer-bar" role="note" aria-label="免责声明">
+    <span class="disclaimer-label">免责声明</span>
+    <p class="disclaimer-text">本工具仅作为药学本科生学习科研辅助工具，输出内容仅供课堂、文献学习参考，不用于临床用药、诊断，不能替代药典、官方药品说明书与临床指南。<span class="scope-disclaimer">本站仅覆盖 32 种示例药物 / 5 种 CYP450 酶与 6 个 II 相酶、转运体、水解酶节点，不构成完整代谢谱系，不可用于临床或真实查询。</span></p>
+    <button class="disclaimer-toggle" type="button" aria-expanded="false">展开</button>
+  </footer>
+  <script src="disclaimer.js" defer></script>
+
+  <script src="data.js"></script>
+  <script src="relations.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("all-drugs-grid");
+      const legend = document.getElementById("drug-index-legend");
+      if (legend && typeof pathwayNodes !== "undefined" && typeof pathwayNodeOrder !== "undefined") {
+        legend.replaceChildren(...pathwayNodeOrder.map((id) => {
+          const node = pathwayNodes[id];
+          const item = document.createElement("span");
+          const dot = document.createElement("i");
+          dot.style.background = `var(--${node.tone})`;
+          item.append(dot, document.createTextNode(node.id));
+          return item;
+        }));
+      }
+      if (!grid || typeof drugData === "undefined") return;
+      // 分子太大的几个不放缩略图（卡片里看不清），只在详情页显示
+      const BIG = ["环孢素", "地高辛", "利福平", "伊曲康唑"];
+      const names = Object.keys(drugData).sort((a, b) => {
+        const ia = parseInt(((drugMeta[a] || {}).index) || "999", 10);
+        const ib = parseInt(((drugMeta[b] || {}).index) || "999", 10);
+        return ia - ib;
+      });
+      names.forEach((name) => {
+        const meta = (typeof drugMeta !== "undefined" && drugMeta[name]) || {};
+        const teach = (typeof drugTeaching !== "undefined" && drugTeaching[name]) || {};
+        /* 副标题：shortRole 常把酶名重复写一遍（「OATP1B1 底物」），先剥掉再拼，避免
+           「OATP1B1 · OATP1B1 底物」这种叠字 */
+        const enz = drugData[name].mainEnzyme || "";
+        let role = teach.shortRole || "";
+        if (enz && role.startsWith(enz)) {
+          role = role.slice(enz.length).replace(/^[\s·/]+/, "");
+        } else if (enz && role) {
+          /* 缩写也有重复：enz=UGT1A1 但 shortRole 写「UGT 底物」，取首词判断是否为酶名前缀 */
+          const head = role.split(/[\s·/]+/)[0];
+          if (head && head.length >= 2 && enz.toLowerCase().startsWith(head.toLowerCase())) {
+            role = role.slice(head.length).replace(/^[\s·/]+/, "");
+          }
+        }
+        const subtitle = role ? `${enz} · ${role}` : enz;
+        const a = document.createElement("a");
+        a.className = `drug-index-card ${meta.tone || "c19"}`;
+        a.href = `result.html?drug=${encodeURIComponent(name)}`;
+        a.innerHTML = `<span class="drug-index-no">${meta.index || ""}</span>
+<span class="drug-index-name">${name}</span>
+${BIG.includes(name)
+  ? `<span class="drug-index-struct is-empty">结构较大 · 见详情</span>`
+  : `<img class="drug-index-struct" src="结构式/${meta.index}_${meta.en}.svg" alt="" loading="lazy">`}
+<span class="drug-index-meta"><i class="drug-index-dot" style="background:var(--${meta.tone || "c19"})"></i>${subtitle}</span>`;
+        grid.appendChild(a);
+      });
+    });
+  </script>
+  <script src="theme-toggle.js" defer></script>
+</body>
+</html>

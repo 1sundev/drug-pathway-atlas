@@ -1,0 +1,9 @@
+{
+  "name": "药物代谢通路可视化助手",
+  "short_name": "代谢图谱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f7f5ef",
+  "lang": "zh-CN"
+}
